@@ -13,6 +13,18 @@
       "capture_context": "0.20.4 live extension capture · 29 Nov 2026"
     },
     {
+      "image": "/assets/images/projects/kicad-online/release-2026-11-29/schematic-v0204.png",
+      "title": "Schematic viewer with explorer & bus search",
+      "description": "Clean light schematic paper inside the obsidian/cobalt workspace with universal search across nets, buses, variables and properties.",
+      "alt": "KiCad Online 0.20.4 schematic viewer showing KERO schematic with obsidian sidebar and cobalt active pills.",
+      "width": 1600,
+      "height": 960,
+      "source": "https://github.com/wayri/KiCad-Online/releases/tag/v0.20.4",
+      "group": "latest",
+      "capture_version": "0.20.4",
+      "capture_context": "0.20.4 live extension capture · 29 Nov 2026"
+    },
+    {
       "image": "/assets/images/projects/kicad-online/release-2026-11-29/comments-panel-v0204.png",
       "title": "Anchored review comments",
       "description": "Read and reply to GitHub/GitLab issues directly beside the board with cleaner menus.",
@@ -35,6 +47,18 @@
       "group": "latest",
       "capture_version": "0.20.4",
       "capture_context": "0.20.4 live extension capture · 29 Nov 2026"
+    },
+    {
+      "image": "/assets/images/projects/kicad-online/release-2026-11-29/benchmark-0.20.4.svg",
+      "title": "v0.20.4 pan & zoom performance benchmarks",
+      "description": "Measured in Edge CDP (1600×960): KERO 30.12 → 59.88 FPS (1.11% jank) and ESP32-P4 p95 156.82 → 16.80 ms (9.3× faster).",
+      "alt": "KiCad Online 0.20.4 pan and zoom benchmark chart comparing p95 frame time and jank percentage.",
+      "width": 960,
+      "height": 360,
+      "source": "https://github.com/wayri/KiCad-Online/releases/tag/v0.20.4",
+      "group": "latest",
+      "capture_version": "0.20.4",
+      "capture_context": "0.20.4 Edge CDP benchmark · 29 Nov 2026"
     },
     {
       "image": "/assets/images/projects/capabilities-2026-11-19/online-sheet-explorer.jpg",

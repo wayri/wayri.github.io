@@ -1,37 +1,37 @@
 {
   "online": {
     "title": "KiCad Online in action",
-    "capture": "Screenshots from the KiCad Online 0.20.3 walkthrough using the public KERO encoder.",
+    "capture": "Live screenshots from KiCad Online 0.20.4 (obsidian/cobalt UI) using the public KERO encoder.",
     "features": [
       {
-        "image": "online-project-chooser.webp",
-        "alt": "KiCad Online repository chooser listing the KERO projects.",
-        "title": "Find the drawing you need",
-        "detail": "Open a project from GitHub, GitLab, or a local file or folder. When a repository contains several designs, filter the chooser by project or drawing name to get to the right schematic or board."
+        "image": "online-v0204-dashboard.png",
+        "alt": "KiCad Online 0.20.4 project dashboard in obsidian dark theme.",
+        "title": "Open from GitHub, GitLab, or locally",
+        "detail": "Launch directly from a repository page or open a local KiCad folder or ZIP archive in the unified obsidian workspace with full offline support."
       },
       {
-        "image": "online-sheet-overview.webp",
-        "alt": "KERO schematic overview showing connected sheets and the highlighted signal.",
-        "title": "Follow a signal across sheets and layers",
-        "detail": "Use the all-sheets overview to see where a signal crosses the hierarchy. Carry the selection to the layout, isolate a copper layer, or inspect matching pads in 3D."
+        "image": "online-v0204-schematic.png",
+        "alt": "KiCad Online 0.20.4 schematic viewer with explorer and universal search.",
+        "title": "Search nets, buses, variables & properties",
+        "detail": "Use the universal top search to locate parts, pins, nets, ${VAR} text variables (var:), and properties (prop:), expand KiCad bus notations (DATA[0..7]), and highlight entire groups in one click."
       },
       {
-        "image": "online-review-draft.webp",
-        "alt": "Highlighted KERO battery net in the PCB beside an open review draft.",
-        "title": "Attach the finding to the drawing",
-        "detail": "Anchor a note to the affected part, net, or region so another reviewer can open the same context. The KERO example shows a local draft. Supported GitHub issues can be reviewed and replied to from the viewer."
+        "image": "online-v0204-pcb.png",
+        "alt": "KiCad Online 0.20.4 PCB viewer running at 60 FPS with obsidian dark UI.",
+        "title": "60 FPS pan & zoom on dense PCBs",
+        "detail": "Zero-stall gesture caching keeps pan and zoom smooth at 59.88 FPS with 16.80 ms p95 frame time across multi-layer copper, pads, zones, and silkscreen."
       },
       {
-        "image": "online-fabrication.webp",
-        "alt": "Fabrication viewer showing saved copper and drill geometry from KERO.",
-        "title": "Check fabrication files before handoff",
-        "detail": "Inspect Gerber copper and outlines alongside Excellon drills to check what the manufacturer receives. Open saved simulation traces separately to compare waveform samples with the cursor tools."
+        "image": "online-v0204-comments.png",
+        "alt": "KiCad Online 0.20.4 anchored review comments sidebar beside the KERO PCB.",
+        "title": "Attach findings & reply to GitHub/GitLab threads",
+        "detail": "Anchor point or area notes to the affected part, net, or region with revision metadata, and browse or reply to supported GitHub and GitLab Issues directly beside the drawing."
       }
     ]
   },
   "webview": {
     "title": "KiCad WebView in action",
-    "capture": "Screenshots from the KiCad WebView 1.2.0 walkthrough. The live examples use the current SDK where indicated.",
+    "capture": "Screenshots from KiCad WebView 1.2.x. The live examples below run the current 1.2.2 SDK.",
     "features": [
       {
         "image": "webview-worksheet.webp",
