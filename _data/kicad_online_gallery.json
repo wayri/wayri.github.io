@@ -1,6 +1,42 @@
 {
   "slides": [
     {
+      "image": "/assets/images/projects/kicad-online/release-2026-11-29/pcb-viewer-v0204.png",
+      "title": "60 FPS PCB viewer & all-thing search",
+      "description": "Obsidian/cobalt UI with zero-stall pan/zoom, bus expansion and 1-click group highlighting.",
+      "alt": "KiCad Online 0.20.4 PCB viewer showing KERO board in obsidian dark theme with cobalt active explorer tabs.",
+      "width": 1600,
+      "height": 960,
+      "source": "https://github.com/wayri/KiCad-Online/releases/tag/v0.20.4",
+      "group": "latest",
+      "capture_version": "0.20.4",
+      "capture_context": "0.20.4 live extension capture · 29 Nov 2026"
+    },
+    {
+      "image": "/assets/images/projects/kicad-online/release-2026-11-29/comments-panel-v0204.png",
+      "title": "Anchored review comments",
+      "description": "Read and reply to GitHub/GitLab issues directly beside the board with cleaner menus.",
+      "alt": "KiCad Online 0.20.4 comments sidebar showing GitHub issues alongside the KERO PCB.",
+      "width": 1600,
+      "height": 960,
+      "source": "https://github.com/wayri/KiCad-Online/releases/tag/v0.20.4",
+      "group": "review",
+      "capture_version": "0.20.4",
+      "capture_context": "0.20.4 live extension capture · 29 Nov 2026"
+    },
+    {
+      "image": "/assets/images/projects/kicad-online/release-2026-11-29/dashboard-v0204.png",
+      "title": "Project dashboard",
+      "description": "Open GitHub/GitLab repositories or local KiCad folders from one workspace.",
+      "alt": "KiCad Online 0.20.4 project dashboard in obsidian dark theme.",
+      "width": 1600,
+      "height": 960,
+      "source": "https://github.com/wayri/KiCad-Online/releases/tag/v0.20.4",
+      "group": "latest",
+      "capture_version": "0.20.4",
+      "capture_context": "0.20.4 live extension capture · 29 Nov 2026"
+    },
+    {
       "image": "/assets/images/projects/capabilities-2026-11-19/online-sheet-explorer.jpg",
       "title": "Navigate the saved sheet hierarchy",
       "description": "Follow the root, saved page numbers and six-sheet structure in the refreshed explorer and all-sheet map.",

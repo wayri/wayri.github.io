@@ -34,23 +34,23 @@
   },
   "kicad_online": {
     "name": "KiCad Online",
-    "version": "0.20.3",
+    "version": "0.20.4",
     "android": "1.105",
     "channel": "GitHub preview",
-    "released_on": "2026-11-25",
+    "released_on": "2026-11-29",
     "repo": "wayri/KiCad-Online",
-    "summary": "Find designs in larger repositories, manage drawing comments, and switch PCB layer focus without leaving the review.",
+    "summary": "Obsidian/cobalt dark UI refresh, zero-stall 60 FPS pan/zoom, all-thing top search, bus expansion and 1-click group highlighting.",
     "changes": [
-      "Search repositories for projects and standalone drawings by name or folder. On GitHub, the browser extension can use revision-pinned tree metadata when the page listing is incomplete.",
-      "Toggle markers to clear the drawing while keeping the review conversation available. Reply to existing GitHub issues in the viewer when the connected account and repository policy allow it.",
-      "Press L to open the compact PCB layer picker, use brackets to cycle copper layers, and press Shift+L to switch between highlighting and isolation. Dense layouts retain more board detail during a pan.",
-      "Open saved EMerge GUI and Quick EMerge results or Touchstone 1.x networks from the Simulation library. The preceding 0.20.2 update added saved KiCad workbook browsing and cross-probing for compatible results."
+      "Unified obsidian/slate/cobalt dark styling across the viewer, inner menus, popups, sidebars, commenting panel, dashboard and tool pages.",
+      "Zero-stall Canvas2D gesture caching keeps pan/zoom locked near 60 FPS even on dense multi-megabyte boards while restoring crisp vector geometry on settle.",
+      "All-thing top search indexes parts, nets, buses (vector and group syntax), values, text variables (var:) and properties (prop:) with 1-click group highlighting.",
+      "Relaxed background review-sync polling to 30 seconds to reduce API churn and UI interruption."
     ],
     "note": "GitHub includes browser packages, the VS Code VSIX, and the Android 1.105 development APK for manual installation. Chrome, Firefox and VS Code store listings follow their own release schedules.",
-    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.20.3",
+    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.20.4",
     "distribution": {
-      "checked_on": "2026-11-26",
-      "github": "0.20.3 preview, Android 1.105 development APK, browser ZIPs and VSIX available",
+      "checked_on": "2026-11-29",
+      "github": "0.20.4 preview, browser ZIPs on GitHub Releases (store/VSIX/Android packages follow separate channels)",
       "vscode": "See the Marketplace version history",
       "chrome": "See the Chrome Web Store listing",
       "firefox": "See the Mozilla Add-ons version history"
@@ -59,16 +59,16 @@
   "webview": {
     "name": "KiCad WebView",
     "channel": "Stable self-hosted SDK",
-    "released_on": "2026-11-25",
+    "released_on": "2026-11-29",
     "repo": "wayri/kicad-webview",
-    "version": "1.2.1",
-    "summary": "Navigate dense drawings and 3D assemblies more smoothly, inspect saved schematic classes, and locate parts from a linked bill of materials.",
+    "version": "1.2.2",
+    "summary": "Obsidian/cobalt dark viewer chrome and zero-stall 2D pan/zoom gesture caching.",
     "changes": [
-      "The viewer reuses the current drawing during 2D gestures and reduces 3D render work during camera motion, then restores full detail when motion stops.",
-      "Inspect saved component classes and schematic rule-area directives. Highlight the nets assigned to a class in the loaded sheet.",
-      "Hover in a linked 2D drawing or bill of materials to preview the same component in amber. Supported embedded fonts load on demand, and the viewer decodes embedded PCB models referenced by the board."
+      "Updated dark viewer chrome, project workspace and canvas surfaces to the obsidian/slate/cobalt palette.",
+      "Prioritized GPU-composited bitmap motion frames across a wider 0.22x–4.5x pan/zoom window for smooth 60 FPS navigation.",
+      "Retains saved component classes, schematic rule-area directives, linked BoM hover preview, embedded fonts and embedded 3D PCB models."
     ],
     "note": "WebView previews saved class assignments. Dynamic PCB class rules, custom DRC expressions and cross-sheet rule resolution require native KiCad.",
-    "guide": "https://github.com/wayri/kicad-webview/releases/tag/v1.2.1"
+    "guide": "https://github.com/wayri/kicad-webview/releases/tag/v1.2.2"
   }
 }
