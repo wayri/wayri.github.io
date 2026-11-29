@@ -87,11 +87,11 @@
     "slides": [
       {
         "image": "/assets/images/projects/kicad-webview/release-2026-11-29/benchmark-1.2.2.svg",
-        "title": "v1.2.2 shared engine 60 FPS benchmarks",
-        "description": "Measured in Edge CDP (1600×960): KERO 30.12 → 59.88 FPS (1.11% jank) and ESP32-P4 p95 156.82 → 16.80 ms (9.3× faster).",
-        "alt": "KiCad WebView 1.2.2 shared engine benchmark chart showing p95 frame times and jank reduction.",
+        "title": "v1.2.2 vs. KiCanvas 60 FPS benchmarks",
+        "description": "Measured live in Edge CDP (1600×960): matches KiCanvas's 59.88 FPS / 16.80 ms p95 on KERO and ESP32-P4 while adding full 3D, Gerbers, BoM and offline HTML export.",
+        "alt": "KiCad WebView 1.2.2 vs KiCanvas benchmark chart comparing p95 frame time, jank percentage and JS heap.",
         "width": 960,
-        "height": 360,
+        "height": 430,
         "context": "Edge CDP benchmark · 29 Nov 2026 · shared owned-canvas.js",
         "source": "https://github.com/wayri/kicad-webview/releases/tag/v1.2.2"
       },
