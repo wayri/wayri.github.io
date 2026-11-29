@@ -44,6 +44,7 @@
       "Unified obsidian/slate/cobalt dark styling across the viewer, inner menus, popups, sidebars, commenting panel, dashboard and tool pages.",
       "Zero-stall Canvas2D gesture caching keeps pan/zoom locked near 60 FPS even on dense multi-megabyte boards while restoring crisp vector geometry on settle.",
       "All-thing top search indexes parts, nets, buses (vector and group syntax), values, text variables (var:) and properties (prop:) with 1-click group highlighting.",
+      "Polished PrintView mechanical drawing workspace (renamed from Draftsman) with obsidian dark styling, direct browser Print (Ctrl+P), item duplication, keyboard nudge/undo/delete shortcuts, and PDF/SVG/JSON/Git export.",
       "Relaxed background review-sync polling to 30 seconds to reduce API churn and UI interruption."
     ],
     "note": "GitHub includes browser packages, the VS Code VSIX, and the Android 1.105 development APK for manual installation. Chrome, Firefox and VS Code store listings follow their own release schedules.",
