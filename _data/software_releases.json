@@ -34,24 +34,23 @@
   },
   "kicad_online": {
     "name": "KiCad Online",
-    "version": "0.20.4",
-    "android": "1.105",
+    "version": "0.20.5",
+    "android": "1.106",
     "channel": "GitHub preview",
-    "released_on": "2026-11-29",
+    "released_on": "2026-11-30",
     "repo": "wayri/KiCad-Online",
-    "summary": "Obsidian/cobalt dark UI refresh, zero-stall 60 FPS pan/zoom, all-thing top search, bus expansion and 1-click group highlighting.",
+    "summary": "200k+ primitive board optimization (42 MB Marble at 60 FPS), polished PrintView mechanical drawing workspace, and live KiCanvas benchmarks.",
     "changes": [
-      "Unified obsidian/slate/cobalt dark styling across the viewer, inner menus, popups, sidebars, commenting panel, dashboard and tool pages.",
-      "Zero-stall Canvas2D gesture caching keeps pan/zoom locked near 60 FPS even on dense multi-megabyte boards while restoring crisp vector geometry on settle.",
-      "All-thing top search indexes parts, nets, buses (vector and group syntax), values, text variables (var:) and properties (prop:) with 1-click group highlighting.",
+      "Batched 2D via, drill, and SMD pad rendering plus 3D orbit bypass cut 42 MB Berkeley Lab Marble first draw by 2.0x, settle by 4.7x, and jank from 22.27% to 0.33% at 60 FPS.",
       "Polished PrintView mechanical drawing workspace (renamed from Draftsman) with obsidian dark styling, direct browser Print (Ctrl+P), item duplication, keyboard nudge/undo/delete shortcuts, and PDF/SVG/JSON/Git export.",
-      "Relaxed background review-sync polling to 30 seconds to reduce API churn and UI interruption."
+      "Unified obsidian/slate/cobalt dark styling across the viewer, inner menus, popups, sidebars, commenting panel, dashboard and tool pages.",
+      "All-thing top search indexes parts, nets, buses (vector and group syntax), values, text variables (var:) and properties (prop:) with 1-click group highlighting."
     ],
-    "note": "GitHub includes browser packages, the VS Code VSIX, and the Android 1.105 development APK for manual installation. Chrome, Firefox and VS Code store listings follow their own release schedules.",
-    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.20.4",
+    "note": "GitHub includes browser packages, the VS Code VSIX, and the Android 1.106 development APK for manual installation. Chrome, Firefox and VS Code store listings follow their own release schedules.",
+    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.20.5",
     "distribution": {
-      "checked_on": "2026-11-29",
-      "github": "0.20.4 preview, browser ZIPs on GitHub Releases (store/VSIX/Android packages follow separate channels)",
+      "checked_on": "2026-11-30",
+      "github": "0.20.5 preview, browser ZIPs, VSIX and Android 1.106 APK on GitHub Releases (store channels follow separate schedules)",
       "vscode": "See the Marketplace version history",
       "chrome": "See the Chrome Web Store listing",
       "firefox": "See the Mozilla Add-ons version history"
@@ -60,16 +59,16 @@
   "webview": {
     "name": "KiCad WebView",
     "channel": "Stable self-hosted SDK",
-    "released_on": "2026-11-29",
+    "released_on": "2026-11-30",
     "repo": "wayri/kicad-webview",
-    "version": "1.2.2",
-    "summary": "Obsidian/cobalt dark viewer chrome and zero-stall 2D pan/zoom gesture caching.",
+    "version": "1.2.3",
+    "summary": "200k+ primitive board batching, hover-expand Nav, top-bar 3D/download controls, and bundled agentic live-preview skill.",
     "changes": [
-      "Updated dark viewer chrome, project workspace and canvas surfaces to the obsidian/slate/cobalt palette.",
-      "Prioritized GPU-composited bitmap motion frames across a wider 0.22x–4.5x pan/zoom window for smooth 60 FPS navigation.",
-      "Retains saved component classes, schematic rule-area directives, linked BoM hover preview, embedded fonts and embedded 3D PCB models."
+      "Batched 2D via/drill/pad rendering keeps dense 42 MB boards (205k+ primitives) locked at 60 FPS with 0.33% jank.",
+      "Added bottom-right hover-expandable Nav button, top-bar Layers, Properties, 3D Display Options (Realistic/Layers/Translucent), Expand slider, and opt-in Download button (allowDownload).",
+      "Bundled kicad-webview-live-preview agentic workflow skill with a localhost SSE server for real-time PCB, schematic, and 3D previews."
     ],
-    "note": "WebView previews saved class assignments. Dynamic PCB class rules, custom DRC expressions and cross-sheet rule resolution require native KiCad.",
-    "guide": "https://github.com/wayri/kicad-webview/releases/tag/v1.2.2"
+    "note": "GitHub Release v1.2.3 is live; npm/CDN remains on 1.2.2 until npm publish is re-authenticated. WebView previews saved class assignments; dynamic DRC requires native KiCad.",
+    "guide": "https://github.com/wayri/kicad-webview/releases/tag/v1.2.3"
   }
 }
