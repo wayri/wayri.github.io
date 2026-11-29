@@ -86,7 +86,7 @@
     "url": "/kicad-webview/",
     "slides": [
       {
-        "image": "/assets/images/projects/kicad-webview/release-2026-11-29/benchmark-1.2.2.svg",
+        "image": "/assets/images/projects/kicad-webview/release-2026-11-29/benchmark-1.2.2-kicanvas.svg",
         "title": "v1.2.2 vs. KiCanvas 60 FPS benchmarks",
         "description": "Measured live in Edge CDP (1600×960): matches KiCanvas's 59.88 FPS / 16.80 ms p95 on KERO and ESP32-P4 while adding full 3D, Gerbers, BoM and offline HTML export.",
         "alt": "KiCad WebView 1.2.2 vs KiCanvas benchmark chart comparing p95 frame time, jank percentage and JS heap.",

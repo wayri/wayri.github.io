@@ -49,7 +49,7 @@
       "capture_context": "0.20.4 live extension capture · 29 Nov 2026"
     },
     {
-      "image": "/assets/images/projects/kicad-online/release-2026-11-29/benchmark-0.20.4.svg",
+      "image": "/assets/images/projects/kicad-online/release-2026-11-29/benchmark-0.20.4-kicanvas.svg",
       "title": "v0.20.4 vs. KiCanvas pan & zoom benchmarks",
       "description": "Measured live in Edge CDP (1600×960): matches KiCanvas's 59.88 FPS / 16.80 ms p95 on KERO and ESP32-P4 while adding full 3D, BoM, Gerbers and visual review.",
       "alt": "KiCad Online 0.20.4 vs KiCanvas pan and zoom benchmark chart comparing p95 frame time, jank percentage and JS heap.",

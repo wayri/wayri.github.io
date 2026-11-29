@@ -25,6 +25,25 @@ permalink: /kicad-webview/
 
     {% include webview-latest.html %}
 
+    <section id="benchmarks" class="wv-capabilities" aria-labelledby="webview-benchmarks-title">
+        <div class="wv-section-heading"><div><p class="wv-eyebrow">Performance benchmarks · v1.2.2 vs. KiCanvas</p><h2 id="webview-benchmarks-title">60 FPS pan &amp; zoom — compared live against KiCanvas</h2></div><p>Shared <code>owned-canvas.js</code> gesture engine measured live in Microsoft Edge (<code>1600×960</code>, DPR 1) via CDP over a 3-second pan + wheel-zoom sweep on public boards.</p></div>
+        <figure class="wv-study-figure" style="margin:1.25rem 0"><a href="{{ '/assets/images/projects/kicad-webview/release-2026-11-29/benchmark-1.2.2-kicanvas.svg' | relative_url }}"><img src="{{ '/assets/images/projects/kicad-webview/release-2026-11-29/benchmark-1.2.2-kicanvas.svg' | relative_url }}" width="960" height="430" loading="lazy" alt="KiCad WebView v1.2.2 vs KiCanvas Pan and Zoom Performance Benchmarks comparing p95 frame time, jank percentage, and JS heap"></a><figcaption>KiCad WebView v1.2.2 matches KiCanvas (<code>kicanvas.org</code>, 2D WebGL2) at 60 FPS / 16.80 ms p95 while also supporting interactive 3D, Gerbers/Excellon, BoM, WayriCAD overlays, and offline HTML export.</figcaption></figure>
+        <div style="overflow-x:auto">
+            <table>
+                <thead><tr><th>Board</th><th>Viewer / Build</th><th>Median FPS</th><th>p95 Frame</th><th>Jank (&gt;33 ms)</th><th>JS Heap</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>wayri/KERO</strong> (726 KB)</td><td>Previous baseline</td><td>30.12 FPS</td><td>57.61 ms</td><td>51.96%</td><td>105.21 MB</td></tr>
+                    <tr><td><strong>wayri/KERO</strong> (726 KB)</td><td><strong>KiCad WebView v1.2.2</strong> (2D+3D)</td><td><strong>59.88 FPS</strong></td><td><strong>16.80 ms</strong></td><td><strong>1.11%</strong></td><td><strong>18.29 MB</strong></td></tr>
+                    <tr><td><strong>wayri/KERO</strong> (726 KB)</td><td>KiCanvas (<code>kicanvas.org</code>, 2D WebGL2)</td><td>59.88 FPS</td><td>16.80 ms</td><td>0.00%</td><td>9.12 MB</td></tr>
+                    <tr><td><strong>OLIMEX/ESP32-P4-DevKit</strong> (3.17 MB)</td><td>WebGL 1.5× overscan</td><td>59.88 FPS</td><td>156.82 ms</td><td>8.41%</td><td>32.23 MB</td></tr>
+                    <tr><td><strong>OLIMEX/ESP32-P4-DevKit</strong> (3.17 MB)</td><td><strong>KiCad WebView v1.2.2</strong> (2D+3D)</td><td><strong>59.88 FPS</strong></td><td><strong>16.80 ms</strong></td><td><strong>1.78%</strong></td><td><strong>45.59 MB</strong></td></tr>
+                    <tr><td><strong>OLIMEX/ESP32-P4-DevKit</strong> (3.17 MB)</td><td>KiCanvas (<code>kicanvas.org</code>, 2D WebGL2)</td><td>59.88 FPS</td><td>16.80 ms</td><td>0.00%</td><td>38.37 MB</td></tr>
+                    <tr><td><strong>BerkeleyLab/Marble</strong> (42 MB, 205k prims)</td><td><strong>KiCad WebView v1.2.2</strong> (batched 2D+3D)</td><td><strong>59.88 FPS</strong></td><td><strong>16.80 ms</strong></td><td><strong>0.33%</strong></td><td>—</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
     <section id="agentic-workflows" class="wv-capabilities" aria-labelledby="agentic-workflows-title">
         <div class="wv-section-heading"><div><p class="wv-eyebrow">Agentic workflows / Live design skill</p><h2 id="agentic-workflows-title">Watch AI agents design PCBs in real time</h2></div><p>Use the bundled <code>kicad-webview-live-preview</code> agent skill with Antigravity, Codex, Claude Code, or Cursor to stream live PCB, schematic, and 3D edits to your browser and generate interactive demos.</p></div>
         <figure class="wv-study-figure" style="margin:1.25rem 0"><a href="{{ '/assets/images/projects/kicad-webview/release-2026-11-29/agentic-relax-osc-demo.gif' | relative_url }}"><img src="{{ '/assets/images/projects/kicad-webview/release-2026-11-29/agentic-relax-osc-demo.gif' | relative_url }}" width="960" height="570" loading="lazy" alt="Animated live preview of an AI agent designing a 10x10 mm relaxation oscillator PCB with button cell, SOT-23 transistor, LED, copper routing, GND pour, and 3D view in KiCad WebView"></a><figcaption>Recorded live with <code>live_preview.mjs</code>: 10×10 mm relaxation oscillator (<code>BT1</code> CR927 button cell, <code>Q1</code> MMBT3904, <code>R1</code>/<code>R2</code>/<code>C1</code>/<code>D1</code> LED) streaming each edit via SSE into 2D and 3D.</figcaption></figure>
