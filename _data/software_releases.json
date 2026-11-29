@@ -34,23 +34,23 @@
   },
   "kicad_online": {
     "name": "KiCad Online",
-    "version": "0.20.5",
-    "android": "1.106",
+    "version": "0.20.6",
+    "android": "1.107",
     "channel": "GitHub preview",
     "released_on": "2026-11-30",
     "repo": "wayri/KiCad-Online",
-    "summary": "200k+ primitive board optimization (42 MB Marble at 60 FPS), polished PrintView mechanical drawing workspace, and live KiCanvas benchmarks.",
+    "summary": "Polished GitHub & GitLab commenting, 200k+ primitive board optimization (42 MB Marble at 60 FPS), PrintView workspace, and live KiCanvas benchmarks.",
     "changes": [
+      "Polished GitHub and GitLab commenting: resilient GitHub React/classic issue composers, signed-in GitLab session issue/discussion readback without a PAT, Ctrl+Enter submit, 1-click website composer fallback, and obsidian focus chips.",
       "Batched 2D via, drill, and SMD pad rendering plus 3D orbit bypass cut 42 MB Berkeley Lab Marble first draw by 2.0x, settle by 4.7x, and jank from 22.27% to 0.33% at 60 FPS.",
       "Polished PrintView mechanical drawing workspace (renamed from Draftsman) with obsidian dark styling, direct browser Print (Ctrl+P), item duplication, keyboard nudge/undo/delete shortcuts, and PDF/SVG/JSON/Git export.",
-      "Unified obsidian/slate/cobalt dark styling across the viewer, inner menus, popups, sidebars, commenting panel, dashboard and tool pages.",
-      "All-thing top search indexes parts, nets, buses (vector and group syntax), values, text variables (var:) and properties (prop:) with 1-click group highlighting."
+      "Unified obsidian/slate/cobalt dark styling and all-thing top search with KiCad bus expansion and 1-click group highlighting."
     ],
-    "note": "GitHub includes browser packages, the VS Code VSIX, and the Android 1.106 development APK for manual installation. Chrome, Firefox and VS Code store listings follow their own release schedules.",
-    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.20.5",
+    "note": "GitHub includes browser packages, the VS Code VSIX, and the Android 1.107 development APK for manual installation. Chrome, Firefox and VS Code store listings follow their own release schedules.",
+    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.20.6",
     "distribution": {
       "checked_on": "2026-11-30",
-      "github": "0.20.5 preview, browser ZIPs, VSIX and Android 1.106 APK on GitHub Releases (store channels follow separate schedules)",
+      "github": "0.20.6 preview, browser ZIPs, VSIX and Android 1.107 APK on GitHub Releases (store channels follow separate schedules)",
       "vscode": "See the Marketplace version history",
       "chrome": "See the Chrome Web Store listing",
       "firefox": "See the Mozilla Add-ons version history"
