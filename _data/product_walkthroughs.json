@@ -18,8 +18,8 @@
       {
         "image": "online-v0204-pcb.png",
         "alt": "KiCad Online 0.20.4 PCB viewer running at 60 FPS with obsidian dark UI.",
-        "title": "60 FPS pan & zoom up to 42 MB / 205k-primitive PCBs",
-        "detail": "Batched via/drill/pad geometry and zero-stall gesture caching keep pan and zoom locked at 59.88 FPS (16.80 ms p95) from compact boards up to 42 MB / 205,702-primitive designs."
+        "title": "60–120 FPS WebGL2 pan, zoom & O(1) cross-probing up to 42 MB PCBs",
+        "detail": "Instanced Analytic-SDF + Stencil WebGL2 2D rendering (0.5–3.0 ms GPU draw) and O(1) GPU-masked cross-selection (0.27–5.10 ms) keep pan, zoom, and cross-probing instant from compact boards up to 42 MB / 205,702-primitive designs."
       },
       {
         "image": "online-v0204-comments.png",

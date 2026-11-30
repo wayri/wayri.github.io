@@ -86,14 +86,14 @@
     "url": "/kicad-webview/",
     "slides": [
       {
-        "image": "/assets/images/projects/kicad-webview/release-2026-11-30/benchmark-1.2.3-kicanvas.svg",
-        "title": "v1.2.3 vs. KiCanvas 60 FPS benchmarks",
-        "description": "Measured live in Edge CDP (1600×960): matches KiCanvas at 59.88 FPS / 16.80 ms p95 across KERO, ESP32-P4 and 42 MB Marble (8.23 s load vs 12.42 s KiCanvas) with full 3D, Gerbers, BoM and offline HTML export.",
-        "alt": "KiCad WebView 1.2.3 vs KiCanvas benchmark chart comparing p95 frame time, jank percentage and JS heap across KERO, ESP32-P4 and 42 MB Marble.",
+        "image": "/assets/images/projects/kicad-webview/release-2026-11-30/benchmark-1.2.4-kicanvas.svg",
+        "title": "v1.2.4 WebGL2 vs. KiCanvas benchmarks",
+        "description": "Measured live in Edge CDP (1600×960): 0.5–3.0 ms WebGL2 GPU draw, 0.00% jank on KERO, 44% lower JS heap than kicanvas.org on ESP32-P4, 0.27–5.10 ms O(1) cross-selection, and 2.08 s local (8.23 s remote vs 12.42 s KiCanvas) load on 42 MB Marble.",
+        "alt": "KiCad WebView 1.2.4 WebGL2 vs KiCanvas benchmark chart comparing p95 frame time, GPU draw, jank percentage, cross-selection latency and JS heap across KERO, ESP32-P4 and 42 MB Marble.",
         "width": 960,
         "height": 540,
-        "context": "1.2.3 Edge CDP benchmark · 30 Nov 2026 · shared owned-canvas.js",
-        "source": "https://github.com/wayri/kicad-webview/releases/tag/v1.2.3"
+        "context": "1.2.4 Edge CDP WebGL2 benchmark · 30 Nov 2026 · src/webgl2-2d.mjs",
+        "source": "https://github.com/wayri/kicad-webview/releases/tag/v1.2.4"
       },
       {
         "image": "/assets/images/projects/capabilities-2026-11-19/webview-photoreal.jpg",

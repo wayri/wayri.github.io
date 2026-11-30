@@ -34,23 +34,23 @@
   },
   "kicad_online": {
     "name": "KiCad Online",
-    "version": "0.20.7",
-    "android": "1.108",
+    "version": "0.20.8",
+    "android": "1.109",
     "channel": "GitHub preview",
     "released_on": "2026-11-30",
     "repo": "wayri/KiCad-Online",
-    "summary": "Zero-API private & org commenting, nested reply threads, GitHub Projects v2, People Tracker, light-theme fixes, 42 MB Marble 60 FPS batching, and PrintView.",
+    "summary": "Instanced WebGL2 SDF + stencil 2D engine (60–120 FPS), O(1) GPU-masked cross-probing, scoped Highlight change comment deltas, and major UI & chrome overhaul.",
     "changes": [
-      "Zero-API signed-in browser-session commenting for private and SAML SSO organization repositories, ETag 304 caching, nested reply threads, unread tracking, GitHub Projects v2 (+ Add issue), and People Tracker (@author/@mention filtering and org member discovery).",
-      "Fixed light-theme and VS Code Light UI contrast across headers, selected pills, linked BoM tables, universal search badges, PrintView, and VS Code drawing preference validation.",
-      "Batched 2D via, drill, and SMD pad rendering plus 3D orbit bypass cut 42 MB Berkeley Lab Marble first draw by 2.0x, settle by 4.7x, and p95 frame time by 4.0x (66.60 ms to 16.80 ms at 59.88 FPS, 8.23 s load vs 12.42 s in KiCanvas).",
-      "Polished PrintView mechanical drawing workspace (renamed from Draftsman) with obsidian dark styling, direct browser Print (Ctrl+P), item duplication, keyboard nudge/undo/delete shortcuts, and PDF/SVG/JSON/Git export."
+      "Instanced Analytic-SDF + Stencil WebGL2 2D engine (0.5–3.0 ms GPU draw, 0.00% jank on KERO, 21.45 MB heap vs 38.37 MB KiCanvas on ESP32-P4, and 2.08 s local / 8.23 s remote load on 42 MB / 205k-primitive Marble) with automatic Canvas2D fallback for PrintView exports.",
+      "O(1) WeakMap-indexed cross-selection and R8 GPU selection masks cut schematic/PCB/BoM cross-probing to 0.27 ms on KERO, 1.73 ms on ESP32-P4, and 5.10 ms on 205,702-primitive Marble.",
+      "Scoped Highlight change comment deltas lazily compare anchor revisions (0 extra requests until clicked) and render before/after copper, movement/rotation HUD callout pills, and 3D focus.",
+      "Neutral-graphite / mineral-sage Dark & Light polish, monochrome stroke icons, compact 2-row top ribbons, proportional UI scale (90%–125%), and fluid clamp() sidebar/drawer sizing."
     ],
-    "note": "GitHub includes browser packages, the VS Code VSIX, and the Android 1.108 development APK for manual installation. Chrome, Firefox and VS Code store listings follow their own release schedules.",
-    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.20.7",
+    "note": "GitHub includes browser packages, the VS Code VSIX, and the Android 1.109 development APK for manual installation. Chrome, Firefox and VS Code store listings follow their own release schedules.",
+    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.20.8",
     "distribution": {
       "checked_on": "2026-11-30",
-      "github": "0.20.7 preview, browser ZIPs, VSIX and Android 1.108 APK on GitHub Releases (store channels follow separate schedules)",
+      "github": "0.20.8 preview, browser ZIPs, VSIX and Android 1.109 APK on GitHub Releases (store channels follow separate schedules)",
       "vscode": "See the Marketplace version history",
       "chrome": "See the Chrome Web Store listing",
       "firefox": "See the Mozilla Add-ons version history"
@@ -61,14 +61,14 @@
     "channel": "Stable self-hosted SDK",
     "released_on": "2026-11-30",
     "repo": "wayri/kicad-webview",
-    "version": "1.2.3",
-    "summary": "200k+ primitive board batching, hover-expand Nav, top-bar 3D/download controls, and bundled agentic live-preview skill.",
+    "version": "1.2.4",
+    "summary": "Instanced Analytic-SDF + Stencil WebGL2 2D engine (60–120 FPS), O(1) GPU-masked cross-selection, and scalable neutral-graphite / light standalone chrome.",
     "changes": [
-      "Batched 2D via/drill/pad rendering keeps dense 42 MB boards (205k+ primitives) locked at 59.88 FPS / 16.80 ms p95 (8.23 s load vs 12.42 s in KiCanvas).",
-      "Added bottom-right hover-expandable Nav button, top-bar Layers, Properties, 3D Display Options (Realistic/Layers/Translucent), Expand slider, and opt-in Download button (allowDownload).",
-      "Bundled kicad-webview-live-preview agentic workflow skill with a localhost SSE server for real-time PCB, schematic, and 3D previews."
+      "Instanced WebGL2 SDF + stencil non-zero winding zone engine (0.5–3.0 ms GPU draw) keeps KERO at 0.00% jank (10.76 MB heap), ESP32-P4 at 21.45 MB heap (44% lower than kicanvas.org), and 42 MB / 205k-primitive Marble at 2.08 s local load while keeping dist/lite under 350 KB raw.",
+      "O(1) indexed part/net/UUID lookups and R8 GPU selection masks deliver 0.27–5.10 ms cross-selection across linked schematic, PCB, and 3D views.",
+      "Refined standalone viewer toolbar clusters, neutral-graphite & mineral-sage Dark/Light themes, monochrome stroke icons, proportional --ui-scale sizing, and symmetric schematic worksheet framing."
     ],
-    "note": "GitHub Release v1.2.3 is live; npm/CDN remains on 1.2.2 until npm publish is re-authenticated. WebView previews saved class assignments; dynamic DRC requires native KiCad.",
-    "guide": "https://github.com/wayri/kicad-webview/releases/tag/v1.2.3"
+    "note": "GitHub Release v1.2.4 is live. WebView previews saved class assignments; dynamic DRC requires native KiCad.",
+    "guide": "https://github.com/wayri/kicad-webview/releases/tag/v1.2.4"
   }
 }
