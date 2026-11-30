@@ -34,23 +34,23 @@
   },
   "kicad_online": {
     "name": "KiCad Online",
-    "version": "0.20.8",
-    "android": "1.109",
+    "version": "0.20.9",
+    "android": "1.110",
     "channel": "GitHub preview",
     "released_on": "2026-11-30",
     "repo": "wayri/KiCad-Online",
-    "summary": "Instanced WebGL2 SDF + stencil 2D engine (60–120 FPS), O(1) GPU-masked cross-probing, scoped Highlight change comment deltas, and major UI & chrome overhaul.",
+    "summary": "Instanced WebGL2 SDF + stencil 2D engine (60–120 FPS), O(1) GPU-masked cross-probing, scoped Highlight change comment deltas, and neutral-graphite / mineral-sage workspace with 90%–125% UI scaling.",
     "changes": [
       "Instanced Analytic-SDF + Stencil WebGL2 2D engine (0.5–3.0 ms GPU draw, 0.00% jank on KERO, 21.45 MB heap vs 38.37 MB KiCanvas on ESP32-P4, and 2.08 s local / 8.23 s remote load on 42 MB / 205k-primitive Marble) with automatic Canvas2D fallback for PrintView exports.",
       "O(1) WeakMap-indexed cross-selection and R8 GPU selection masks cut schematic/PCB/BoM cross-probing to 0.27 ms on KERO, 1.73 ms on ESP32-P4, and 5.10 ms on 205,702-primitive Marble.",
       "Scoped Highlight change comment deltas lazily compare anchor revisions (0 extra requests until clicked) and render before/after copper, movement/rotation HUD callout pills, and 3D focus.",
-      "Neutral-graphite / mineral-sage Dark & Light polish, monochrome stroke icons, compact 2-row top ribbons, proportional UI scale (90%–125%), and fluid clamp() sidebar/drawer sizing."
+      "Neutral-graphite / mineral-sage Dark & Light polish, monochrome stroke icons, compact 2-row top ribbons, proportional UI scale (90%–125%), fluid clamp() sidebars/drawers, and refreshed 1280×800 gallery screenshots."
     ],
-    "note": "GitHub includes browser packages, the VS Code VSIX, and the Android 1.109 development APK for manual installation. Chrome, Firefox and VS Code store listings follow their own release schedules.",
-    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.20.8",
+    "note": "GitHub includes browser packages, the VS Code VSIX, and the Android 1.110 development APK for manual installation. Chrome, Firefox and VS Code store listings follow their own release schedules.",
+    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.20.9",
     "distribution": {
       "checked_on": "2026-11-30",
-      "github": "0.20.8 preview, browser ZIPs, VSIX and Android 1.109 APK on GitHub Releases (store channels follow separate schedules)",
+      "github": "0.20.9 preview, browser ZIPs, VSIX and Android 1.110 APK on GitHub Releases (store channels follow separate schedules)",
       "vscode": "See the Marketplace version history",
       "chrome": "See the Chrome Web Store listing",
       "firefox": "See the Mozilla Add-ons version history"
