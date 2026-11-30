@@ -36,7 +36,7 @@ const project = {
   entry: 'Encoder.kicad_pcb',
   worksheet: 'review.kicad_wks',
   files: [
-    { path: 'Encoder.kicad_pcb', url: '{{ "/assets/lib/kicad-webview/releases/1.2.0/demo/Encoder.kicad_pcb" | relative_url }}' },
+    { path: 'Encoder.kicad_pcb', url: '{{ "/assets/lib/kicad-webview/releases/" | append: site.data.webview_release.self_hosted | append: "/demo/Encoder.kicad_pcb" | relative_url }}' },
     { path: 'review.kicad_wks', url: template }
   ]
 };

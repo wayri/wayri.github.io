@@ -20,11 +20,11 @@ PCB and schematic geometry extraction and connectivity each admit up to 1.5 mill
 A focused synthetic check covers the last of 20,001 saved parts and geometry after 1.2 million frame entries on a 32-layer board. That proves late lookup in the bounded index, not full drawing speed for 1.2 million distinct primitives. Large files can use substantially more browser memory than their source size during parsing and rendering. The final 1.1.0 Marble and IRCA checks below qualify those retained fixtures; they do not establish complete fidelity at every acceptance ceiling.
 
 
-## 1.2.0 large-board rendering
+## 1.2.4 WebGL2 large-board rendering
 
-Saved fills use shared typed coordinates for drawing and picking. Dense views batch copper strokes and restore full detail when movement stops. See the [1.2.0 release measurements](/kicad-webview/docs/releases/#webview-120).
+Instanced Analytic-SDF + Stencil WebGL2 2D rendering (`KiCadWebGL2`) draws copper tracks, pads, vias, drills and non-zero winding zone fills directly on the GPU (`0.5–3.0 ms` draw) with `O(1)` `R8` GPU selection masks (`5.10 ms` cross-selection and `2.08 s` local load on 205,702-primitive Marble). See the [1.2.4 release measurements](/kicad-webview/docs/releases/#webview-124).
 
-[Large-board lab](/assets/lib/kicad-webview/releases/1.2.0/large-projects.html) · [Narrow embed lab](/assets/lib/kicad-webview/releases/1.2.0/large-projects-embed.html)
+[Large-board lab](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/large-projects.html) · [Narrow embed lab](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/large-projects-embed.html)
 
 ## 1.1.0 measured large-board checks
 

@@ -26,7 +26,7 @@ Self-host the [versioned distribution](/assets/lib/kicad-webview/releases/{{ sit
 
 ## Design provenance
 
-KERO Encoder drawings are pinned to [wayri/KERO revision 7be8fef](https://github.com/wayri/KERO/tree/7be8fef589bc28eee149323e3790ef95b0873032/encoder), supplied by Yawar Badri (wayri). The [provenance manifest](/assets/lib/kicad-webview/releases/1.2.0/demo/PROVENANCE.json) records exact paths, sizes and hashes. External component models are not bundled; labelled stand-ins are not original mechanical models. Consult upstream for hardware terms. Viewer software is MPL-2.0. [Development acknowledgements, including AI assistance](/kicad-webview/docs/acknowledgements/).
+KERO Encoder drawings are pinned to [wayri/KERO revision 7be8fef](https://github.com/wayri/KERO/tree/7be8fef589bc28eee149323e3790ef95b0873032/encoder), supplied by Yawar Badri (wayri). The [provenance manifest](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/demo/PROVENANCE.json) records exact paths, sizes and hashes. External component models are not bundled; labelled stand-ins are not original mechanical models. Consult upstream for hardware terms. Viewer software is MPL-2.0. [Development acknowledgements, including AI assistance](/kicad-webview/docs/acknowledgements/).
 
 
 ## Camera-preserving net focus in 1.0.0

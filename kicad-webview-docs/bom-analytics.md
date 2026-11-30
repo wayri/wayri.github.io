@@ -12,13 +12,13 @@ The [0.6 viewer refresh](/kicad-webview/docs/extension-refresh/) retains these B
 
 ## Link the drawing and panel
 
-The example below uses the self-hosted 1.0.0 module path; host that release and its dependencies together. Give the drawing an explicit height. `BOMViewer` listens for the viewer's native-source `ready` event, so it updates when a supported drawing changes. A schematic has BoM data; board statistics are available for PCBs only.
+The example below uses the self-hosted {{ site.data.webview_release.self_hosted }} module path; host that release and its dependencies together. Give the drawing an explicit height. `BOMViewer` listens for the viewer's native-source `ready` event, so it updates when a supported drawing changes. A schematic has BoM data; board statistics are available for PCBs only.
 
 ```html
 <div id="board" style="height:500px"></div>
 <div id="bom"></div>
 <script type="module">
-import {Viewer, BOMViewer} from '/assets/lib/kicad-webview/releases/1.1.0/kivi-viewer.js';
+import {Viewer, BOMViewer} from '/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/kivi-viewer.js';
 const board = new Viewer('#board', {theme:'dark'});
 const bom = new BOMViewer('#bom', {viewer:board, theme:'dark'});
 await board.load('/assets/demos/public-hardware/olimex-p4-project.json', {view:'pcb'});

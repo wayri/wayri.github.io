@@ -5,7 +5,7 @@
     <div id="webview-card-picture">{% include product-capability-gallery.html product='webview' compact=true %}</div>
     <div id="webview-card-board" class="webview-card-board" aria-label="Interactive IRCA project-card viewer" hidden></div>
     <div class="webview-card-controls" role="group" aria-label="IRCA embedded viewer controls">
-        <button id="webview-card-toggle" type="button" aria-expanded="false" aria-controls="webview-card-board" data-runtime="{{ '/assets/lib/kicad-webview/kicad-webview.min.js' | relative_url }}?v={{ site.time | date: '%s' }}">Try interactive viewer</button>
+        <button id="webview-card-toggle" type="button" aria-expanded="false" aria-controls="webview-card-board" data-runtime="{{ '/assets/lib/kicad-webview/releases/' | append: site.data.webview_release.self_hosted | append: '/kicad-webview.min.js' | relative_url }}?v={{ site.time | date: '%s' }}">Try interactive viewer</button>
         <button type="button" data-card-view="pcb">PCB layout</button>
         <button type="button" data-card-view="3d">3D assembly</button>
         <button id="webview-card-inspect" type="button">Inspect U1</button>

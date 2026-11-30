@@ -6,11 +6,25 @@ doc_section: releases
 description: KiCad WebView release notes, WayriCAD saved results, layer inspection and mobile integrations.
 ---
 
+<span id="webview-124"></span>
+
+## 1.2.4 — WebGL2 instanced SDF + stencil 2D engine, O(1) cross-selection and neutral-graphite chrome
+
+**1.2.4 is the current self-hosted SDK and npm/CDN release.** The core embed API remains 1.0-compatible.
+
+- **Instanced Analytic-SDF + Stencil WebGL2 2D engine (`KiCadWebGL2`):** `#version 300 es` instanced round-cap capsules for copper tracks/wires/arcs, analytic signed-distance-field (`SDF`) shaders for pads/vias/drills, two-pass `INCR_WRAP`/`DECR_WRAP` stencil non-zero winding polygons directly from `Float64Array` `packedZones`, and an `R8` GPU selection/dimming mask (`0.5–3.0 ms` GPU draw, `60–120 FPS`). Automatic lossless fallback to `Canvas2D` keeps `dist/lite` under `350 KB` raw (`349,228` bytes raw / `121,397` bytes gzip).
+- **O(1) cross-selection & linked viewer fast-paths:** Indexed part/UUID/net/schematic-UUID lookups deliver `0.27 ms` cross-selection on `KERO` (`10.76 MB` JS heap), `1.73 ms` on `OLIMEX ESP32-P4-DevKit` (`21.45 MB` JS heap — 44% lower than `kicanvas.org`), and `5.10 ms` on `205,702`-primitive `BerkeleyLab Marble` (`2.08 s` local load).
+- **Neutral-graphite & mineral-sage chrome + proportional `--ui-scale` sizing:** Calm neutral-graphite Dark (`#181a1d` / `#202327` / `#79d7c0`) and clean Light (`#f4f5f7` / `#ffffff` / `#2a7b68`) standalone chrome, crisp `1.75px` monochrome stroke icons, proportional `--ui-scale` `em` sizing, fluid `clamp()` picker and inspector widths, and symmetric A4 worksheet framing.
+
+Validation: **753 automated tests**, canonical ESM/IIFE/lite builds, and live Edge CDP pan/zoom/selection benchmarks passed.
+
+[GitHub release and ZIP](https://github.com/wayri/kicad-webview/releases/tag/v1.2.4) · [Hosted file checksums](/assets/lib/kicad-webview/releases/1.2.4/RELEASE.json) · [npm 1.2.4](https://www.npmjs.com/package/@wayrisignals/kicad-webview/v/1.2.4) · [Try KERO with 1.2.4](/assets/lib/kicad-webview/releases/1.2.4/embed.html?src=demo%2Fproject.json) · [Large-board lab](/assets/lib/kicad-webview/releases/1.2.4/large-projects.html)
+
 <span id="webview-121"></span>
 
 ## 1.2.1 — motion, saved classes and linked BoM
 
-**1.2.1 is the current self-hosted SDK and npm/CDN release.**
+**1.2.1 remains available on this site, GitHub and npm.**
 
 - Pan or zoom a dense 2D drawing with the current frame reused during the gesture. The viewer also reduces work during 3D camera movement. Both restore full detail when movement stops.
 - Inspect saved component classes and schematic rule-area directives. Highlight nets assigned to a class in the current sheet.
