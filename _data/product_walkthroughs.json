@@ -18,8 +18,8 @@
       {
         "image": "online-v0204-pcb.png",
         "alt": "KiCad Online 0.20.4 PCB viewer running at 60 FPS with obsidian dark UI.",
-        "title": "60 FPS pan & zoom on dense PCBs",
-        "detail": "Zero-stall gesture caching keeps pan and zoom smooth at 59.88 FPS with 16.80 ms p95 frame time across multi-layer copper, pads, zones, and silkscreen."
+        "title": "60 FPS pan & zoom up to 42 MB / 205k-primitive PCBs",
+        "detail": "Batched via/drill/pad geometry and zero-stall gesture caching keep pan and zoom locked at 59.88 FPS (16.80 ms p95) from compact boards up to 42 MB / 205,702-primitive designs."
       },
       {
         "image": "online-v0204-comments.png",

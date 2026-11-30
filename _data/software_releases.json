@@ -43,7 +43,7 @@
     "changes": [
       "Zero-API signed-in browser-session commenting for private and SAML SSO organization repositories, ETag 304 caching, nested reply threads, unread tracking, GitHub Projects v2 (+ Add issue), and People Tracker (@author/@mention filtering and org member discovery).",
       "Fixed light-theme and VS Code Light UI contrast across headers, selected pills, linked BoM tables, universal search badges, PrintView, and VS Code drawing preference validation.",
-      "Batched 2D via, drill, and SMD pad rendering plus 3D orbit bypass cut 42 MB Berkeley Lab Marble first draw by 2.0x, settle by 4.7x, and jank from 22.27% to 0.33% at 60 FPS.",
+      "Batched 2D via, drill, and SMD pad rendering plus 3D orbit bypass cut 42 MB Berkeley Lab Marble first draw by 2.0x, settle by 4.7x, and p95 frame time by 4.0x (66.60 ms to 16.80 ms at 59.88 FPS, 8.23 s load vs 12.42 s in KiCanvas).",
       "Polished PrintView mechanical drawing workspace (renamed from Draftsman) with obsidian dark styling, direct browser Print (Ctrl+P), item duplication, keyboard nudge/undo/delete shortcuts, and PDF/SVG/JSON/Git export."
     ],
     "note": "GitHub includes browser packages, the VS Code VSIX, and the Android 1.108 development APK for manual installation. Chrome, Firefox and VS Code store listings follow their own release schedules.",
@@ -64,7 +64,7 @@
     "version": "1.2.3",
     "summary": "200k+ primitive board batching, hover-expand Nav, top-bar 3D/download controls, and bundled agentic live-preview skill.",
     "changes": [
-      "Batched 2D via/drill/pad rendering keeps dense 42 MB boards (205k+ primitives) locked at 60 FPS with 0.33% jank.",
+      "Batched 2D via/drill/pad rendering keeps dense 42 MB boards (205k+ primitives) locked at 59.88 FPS / 16.80 ms p95 (8.23 s load vs 12.42 s in KiCanvas).",
       "Added bottom-right hover-expandable Nav button, top-bar Layers, Properties, 3D Display Options (Realistic/Layers/Translucent), Expand slider, and opt-in Download button (allowDownload).",
       "Bundled kicad-webview-live-preview agentic workflow skill with a localhost SSE server for real-time PCB, schematic, and 3D previews."
     ],

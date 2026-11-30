@@ -49,16 +49,16 @@
       "capture_context": "0.20.4 live extension capture · 29 Nov 2026"
     },
     {
-      "image": "/assets/images/projects/kicad-online/release-2026-11-29/benchmark-0.20.4-kicanvas.svg",
-      "title": "v0.20.4 vs. KiCanvas pan & zoom benchmarks",
-      "description": "Measured live in Edge CDP (1600×960): matches KiCanvas's 59.88 FPS / 16.80 ms p95 on KERO and ESP32-P4 while adding full 3D, BoM, Gerbers and visual review.",
-      "alt": "KiCad Online 0.20.4 vs KiCanvas pan and zoom benchmark chart comparing p95 frame time, jank percentage and JS heap.",
+      "image": "/assets/images/projects/kicad-online/release-2026-11-30/benchmark-0.20.7-kicanvas.svg",
+      "title": "v0.20.7 vs. KiCanvas pan & zoom benchmarks",
+      "description": "Measured live in Edge CDP (1600×960): matches KiCanvas at 59.88 FPS / 16.80 ms p95 across KERO, ESP32-P4 and 42 MB Marble (8.23 s load vs 12.42 s KiCanvas) with full 3D, BoM and review.",
+      "alt": "KiCad Online 0.20.7 vs KiCanvas pan and zoom benchmark chart comparing p95 frame time, jank percentage and JS heap across KERO, ESP32-P4 and 42 MB Marble.",
       "width": 960,
-      "height": 430,
-      "source": "https://github.com/wayri/KiCad-Online/releases/tag/v0.20.4",
+      "height": 540,
+      "source": "https://github.com/wayri/KiCad-Online/releases/tag/v0.20.7",
       "group": "latest",
-      "capture_version": "0.20.4",
-      "capture_context": "0.20.4 Edge CDP benchmark · 29 Nov 2026"
+      "capture_version": "0.20.7",
+      "capture_context": "0.20.7 Edge CDP benchmark · 30 Nov 2026"
     },
     {
       "image": "/assets/images/projects/capabilities-2026-11-19/online-sheet-explorer.jpg",
