@@ -1,7 +1,7 @@
 ---
 layout: product
-title: KiCad WebView
-description: Inspect KiCad schematics, PCB layouts, 3D assemblies and saved engineering results with a read-only, self-hosted browser library.
+title: "KiCad WebView | Embed an interactive KiCad PCB and schematic viewer"
+description: "Embed KiCad schematics, PCB layouts, 3D boards, Gerbers, and Excellon drill files in a website or documentation. Self-host the MPL-2.0 JavaScript SDK or export portable HTML."
 permalink: /kicad-webview/
 ---
 
@@ -10,8 +10,8 @@ permalink: /kicad-webview/
         <div class="wv-hero-copy">
         <p class="wv-eyebrow"><span>Open-source browser library · MPL-2.0</span></p>
         <h1>KiCad WebView</h1>
-        <p class="wv-hero-tagline">Explore the board.</p>
-        <p class="wv-lead">Schematics, PCB layouts and selectable 3D assemblies in your browser. Link design views, present interactive displays, and bring the saved design into your documentation.</p>
+        <p class="wv-hero-tagline">Embed interactive KiCad designs.</p>
+        <p class="wv-lead">Use KiCad WebView to embed interactive schematics, PCB layouts, and selectable 3D assemblies in websites and documentation. Load saved KiCad files with the JavaScript SDK, or export a standalone HTML viewer.</p>
         {% include software-release.html product='webview' compact=true %}
         <nav class="wv-actions" aria-label="KiCad WebView actions"><a class="wv-action" href="#agentic-workflows"><i class="fa-solid fa-robot" aria-hidden="true"></i> Agentic workflows ↓</a><a class="wv-action" href="#wayricad-results">WayriCAD results ↓</a><a class="wv-action" href="#release-021">Inspection controls ↓</a><a class="wv-action" href="#capability-demos">Demo panels ↓</a><a class="wv-action" href="https://github.com/wayri/kicad-webview"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub source ↗</a><a class="wv-action wv-action-primary" href="#workspace"><i class="fa-solid fa-table-columns" aria-hidden="true"></i> Advanced workspace <span aria-hidden="true">↓</span></a><a class="wv-action" href="#embed"><i class="fa-solid fa-code" aria-hidden="true"></i> Embed it yourself <span aria-hidden="true">↓</span></a><a class="wv-action" href="{{ '/kicad-webview/docs/' | relative_url }}"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Documentation</a><a class="wv-action" href="#distribution"><i class="fa-solid fa-download" aria-hidden="true"></i> Downloads &amp; integration <span aria-hidden="true">↓</span></a><a class="wv-action" href="#licensing"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Licensing <span aria-hidden="true">↓</span></a></nav>
         <p class="wv-caption">Self-hosted SDK {{ site.data.webview_release.self_hosted }} · npm/CDN {{ site.data.webview_release.npm }} · <a href="{{ '/kicad-webview/docs/releases/' | relative_url }}">Release details ↗</a></p>
@@ -19,6 +19,13 @@ permalink: /kicad-webview/
         </div>
         <section class="wv-irca-showcase" aria-label="IRCA assembly and Fast PI demonstration">{% include irca-demo.html %}</section>
     </header>
+    <section class="wv-section" aria-labelledby="webview-start-title">
+        <div class="wv-section-heading">
+            <div><h2 id="webview-start-title">Embed a KiCad PCB or schematic on a website</h2></div>
+            <p>Install <code>@wayrisignals/kicad-webview</code> from npm or use the CDN build on a static site. Use the portable HTML exporter when you need one file you can share or open offline.</p>
+        </div>
+        <p><a href="{{ '/kicad-webview/docs/quick-start/' | relative_url }}">KiCad WebView quick start</a> · <a href="{{ '/kicad-viewer/' | relative_url }}">Compare embedding and review options</a></p>
+    </section>
     {% include product-walkthrough.html product='webview' %}
 <section class="wv-capabilities" aria-label="KiCad WebView capability screenshots">{% include product-capability-gallery.html product='webview' %}</section>
 
@@ -292,3 +299,29 @@ await viewer.load('https://wayri.github.io/assets/demos/public-hardware/olimex-p
 
 <script src="{{ '/assets/js/webview-bom-panel.js' | relative_url }}" defer></script>
 
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://wayri.github.io/kicad-webview/#software",
+  "name": "KiCad WebView",
+  "description": "Self-hosted JavaScript SDK and portable HTML viewer for embedding interactive KiCad designs.",
+  "url": "https://wayri.github.io/kicad-webview/",
+  "applicationCategory": "EngineeringApplication",
+  "featureList": [
+    "Interactive schematic, PCB layout and 3D embeds",
+    "Gerber and Excellon viewing",
+    "npm, CDN and standalone HTML distribution"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Yawar Badri",
+    "url": "https://wayri.github.io/about/"
+  },
+  "sameAs": [
+    "https://github.com/wayri/kicad-webview",
+    "https://www.npmjs.com/package/@wayrisignals/kicad-webview"
+  ]
+}
+</script>

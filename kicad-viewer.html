@@ -1,0 +1,27 @@
+---
+layout: product
+title: "KiCad viewer guide | Open PCB files online or embed them on a website"
+description: "Choose a browser viewer for KiCad PCB and schematic files. Use KiCad Online to review designs and KiCad WebView to embed interactive boards and schematics."
+permalink: /kicad-viewer/
+---
+<link rel="stylesheet" href="{{ '/assets/css/software-project.css' | relative_url }}">
+<main class="software-project">
+    <header>
+        <h1>View KiCad schematics and PCBs in a browser</h1>
+        <p class="software-lead">Open saved KiCad design files for review, or publish an interactive schematic and PCB on your website.</p>
+    </header>
+    <section aria-labelledby="review-kicad">
+        <h2 id="review-kicad">Review a local KiCad project or a Git repository</h2>
+        <p><a href="{{ '/kicad-online/' | relative_url }}">KiCad Online</a> opens saved <code>.kicad_sch</code> and <code>.kicad_pcb</code> files as schematics, PCB layouts, and interactive 3D boards. Use it to inspect parts and nets, review the BoM, or compare revisions from GitHub or GitLab. For projects with hierarchical sheets, open the project or folder so the viewer can find the related files.</p>
+        <p><a href="https://github.com/wayri/KiCad-Online/blob/main/docs/INSTALL.md">Install KiCad Online</a> · <a href="https://github.com/wayri/KiCad-Online">Browse the KiCad Online repository</a></p>
+    </section>
+    <section aria-labelledby="embed-kicad">
+        <h2 id="embed-kicad">Embed KiCad schematics and 3D PCBs on a website</h2>
+        <p><a href="{{ '/kicad-webview/' | relative_url }}">KiCad WebView</a> is an MPL-2.0 JavaScript library for read-only embeds. Use it in a documentation site, project page, or web app. Browser rendering also supports Gerber layers and Excellon drill files. Install it from npm, use a CDN build, or export a self-contained HTML file.</p>
+        <p><a href="{{ '/kicad-webview/docs/quick-start/' | relative_url }}">Follow the embed quick start</a> · <a href="https://www.npmjs.com/package/@wayrisignals/kicad-webview">View the npm package</a></p>
+    </section>
+    <section aria-labelledby="kicad-editing">
+        <h2 id="kicad-editing">Can I edit the design in either viewer?</h2>
+        <p>Both viewers read saved design files. Use the KiCad desktop tools when you need to edit a schematic or PCB, or run native design-rule checks.</p>
+    </section>
+</main>

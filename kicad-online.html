@@ -1,13 +1,22 @@
 ---
 layout: product
-title: "KiCad Online — review across browser, VS Code and Android"
-description: "KiCad schematic and PCB review across browser extensions, VS Code and Android."
+title: "KiCad Online | KiCad schematic and PCB viewer for GitHub and GitLab"
+description: "Open KiCad schematics, PCB layouts, and 3D boards from GitHub, GitLab, or local files. Inspect nets, review design changes, and comment from Chrome, Firefox, or VS Code."
 permalink: /kicad-online/
 ---
 <link rel="stylesheet" href="{{ '/assets/css/software-project.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <main class="software-project kicad-online-page">
-    <header id="next-preview"><div class="kicad-online-intro"><p class="software-kicker"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Browser · VS Code · Android</p><h1>KiCad Online<small>Formerly KiView / KiCad Visual Review</small></h1><p class="software-lead">Review schematics and PCB layouts, inspect parts and nets, work through assembly data, and carry review notes between devices.</p></div><nav class="software-actions" aria-label="KiCad Online downloads"><a href="https://chromewebstore.google.com/detail/klfdjlbngpoopegjmbajaidgodpmjaoc"><i class="fa-brands fa-chrome" aria-hidden="true"></i> Chrome Web Store</a><a href="https://addons.mozilla.org/en-US/firefox/addon/pocket-kiview-kicad-review/"><i class="fa-brands fa-firefox-browser" aria-hidden="true"></i> Mozilla Add-ons</a><a href="https://marketplace.visualstudio.com/items?itemName=wayri.kicad-visual-review"><i class="fa-solid fa-code" aria-hidden="true"></i> VS Code</a><a href="#android"><i class="fa-brands fa-android" aria-hidden="true"></i> Android preview</a><a href="https://github.com/wayri/KiCad-Online"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub repository ↗</a></nav><p class="software-note">Independent of the KiCad project. Features and release versions may differ between hosts.</p>{% include kicad-online-gallery.html %}</header>
+    <header id="next-preview"><div class="kicad-online-intro"><p class="software-kicker"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Browser · VS Code · Android</p><h1>KiCad Online<small>Formerly KiView / KiCad Visual Review</small></h1><p class="software-lead">Open KiCad schematics, PCB layouts, and 3D boards from GitHub, GitLab, or local files. Cross-probe components and nets, inspect the bill of materials, and review changes between saved revisions.</p></div><nav class="software-actions" aria-label="KiCad Online downloads"><a href="https://chromewebstore.google.com/detail/klfdjlbngpoopegjmbajaidgodpmjaoc"><i class="fa-brands fa-chrome" aria-hidden="true"></i> Chrome Web Store</a><a href="https://addons.mozilla.org/en-US/firefox/addon/pocket-kiview-kicad-review/"><i class="fa-brands fa-firefox-browser" aria-hidden="true"></i> Mozilla Add-ons</a><a href="https://marketplace.visualstudio.com/items?itemName=wayri.kicad-visual-review"><i class="fa-solid fa-code" aria-hidden="true"></i> VS Code</a><a href="#android"><i class="fa-brands fa-android" aria-hidden="true"></i> Android preview</a><a href="https://github.com/wayri/KiCad-Online"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub repository ↗</a></nav><p class="software-note">Independent of the KiCad project. Features and release versions may differ between hosts.</p>{% include kicad-online-gallery.html %}</header>
 
+    <section aria-labelledby="online-start-title">
+        <h2 id="online-start-title">Open and review a KiCad project in your browser</h2>
+        <ol>
+            <li>Install KiCad Online from the Chrome Web Store or Firefox Add-ons.</li>
+            <li>Open a KiCad repository on GitHub or GitLab and select the extension, or choose a local project folder from the dashboard.</li>
+            <li>Switch between the schematic, PCB layout, and 3D view. Select a net or part to follow it across views.</li>
+        </ol>
+        <p><a href="https://github.com/wayri/KiCad-Online/blob/main/docs/INSTALL.md">Installation guide</a> · <a href="{{ '/kicad-viewer/' | relative_url }}">Compare review and embedding options</a></p>
+    </section>
     {% include product-walkthrough.html product='online' %}
     {% include software-release.html product='kicad_online' %}
     <section id="benchmarks" aria-labelledby="online-benchmarks-title">
@@ -62,3 +71,32 @@ permalink: /kicad-online/
     <p><a href="{{ '/assets/demos/wayricad-results.html' | relative_url }}?gallery=public">Public-board WayriCAD results in WebView ↗</a> · <a href="{{ '/kicad-webview/docs/wayricad-results/' | relative_url }}">Saved-result integration and source-identity guide ↗</a>. This separate WebView example displays retained results; it does not establish feature parity across KiCad Online hosts or run a solver in the browser.</p>
     {% include software-project-links.html %}
 </main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://wayri.github.io/kicad-online/#software",
+  "name": "KiCad Online",
+  "description": "Browser, VS Code and Android viewer for saved KiCad designs and visual revision review.",
+  "url": "https://wayri.github.io/kicad-online/",
+  "applicationCategory": "EngineeringApplication",
+  "featureList": [
+    "KiCad schematic, PCB layout and 3D viewing",
+    "GitHub and GitLab project review",
+    "Component and net cross-probing",
+    "Visual revision comparison"
+  ],
+  "creator": {
+    "@type": "Person",
+    "name": "Yawar Badri",
+    "url": "https://wayri.github.io/about/"
+  },
+  "sameAs": [
+    "https://github.com/wayri/KiCad-Online",
+    "https://chromewebstore.google.com/detail/kicad-online/klfdjlbngpoopegjmbajaidgodpmjaoc",
+    "https://addons.mozilla.org/en-US/firefox/addon/pocket-kiview-kicad-review/",
+    "https://marketplace.visualstudio.com/items?itemName=wayri.kicad-visual-review"
+  ]
+}
+</script>
