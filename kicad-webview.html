@@ -1,10 +1,27 @@
 ---
 layout: product
 title: "KiCad WebView | Embed an interactive KiCad PCB and schematic viewer"
-description: "Embed KiCad schematics, PCB layouts, 3D boards, Gerbers, and Excellon drill files in a website or documentation. Self-host the MPL-2.0 JavaScript SDK or export portable HTML."
+description: "Embed interactive KiCad schematics, PCB layouts and 3D boards with the open-source JavaScript SDK. Try mobile embeds, direct CDN scripts and 3D performance demos."
 permalink: /kicad-webview/
 ---
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": {{ '/kicad-webview/#software' | absolute_url | jsonify }},
+  "name": "KiCad WebView",
+  "description": {{ page.description | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "softwareVersion": {{ site.data.webview_release.npm | jsonify }},
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Web browser",
+  "isAccessibleForFree": true,
+  "license": "https://www.mozilla.org/MPL/2.0/",
+  "downloadUrl": "https://github.com/wayri/kicad-webview/releases/tag/v{{ site.data.webview_release.self_hosted }}",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
 <main class="webview-product" data-assets="{{ '/assets/lib/kicad-webview/' | relative_url }}">
     <header class="wv-hero">
         <div class="wv-hero-copy">
@@ -13,7 +30,7 @@ permalink: /kicad-webview/
         <p class="wv-hero-tagline">Embed interactive KiCad designs.</p>
         <p class="wv-lead">Use KiCad WebView to embed interactive schematics, PCB layouts, and selectable 3D assemblies in websites and documentation. Load saved KiCad files with the JavaScript SDK, or export a standalone HTML viewer.</p>
         {% include software-release.html product='webview' compact=true %}
-        <nav class="wv-actions" aria-label="KiCad WebView actions"><a class="wv-action" href="#agentic-workflows"><i class="fa-solid fa-robot" aria-hidden="true"></i> Agentic workflows ↓</a><a class="wv-action" href="#wayricad-results">WayriCAD results ↓</a><a class="wv-action" href="#release-021">Inspection controls ↓</a><a class="wv-action" href="#capability-demos">Demo panels ↓</a><a class="wv-action" href="https://github.com/wayri/kicad-webview"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub source ↗</a><a class="wv-action wv-action-primary" href="#workspace"><i class="fa-solid fa-table-columns" aria-hidden="true"></i> Advanced workspace <span aria-hidden="true">↓</span></a><a class="wv-action" href="#embed"><i class="fa-solid fa-code" aria-hidden="true"></i> Embed it yourself <span aria-hidden="true">↓</span></a><a class="wv-action" href="{{ '/kicad-webview/docs/' | relative_url }}"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Documentation</a><a class="wv-action" href="#distribution"><i class="fa-solid fa-download" aria-hidden="true"></i> Downloads &amp; integration <span aria-hidden="true">↓</span></a><a class="wv-action" href="#licensing"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Licensing <span aria-hidden="true">↓</span></a></nav>
+        <nav class="wv-actions" aria-label="KiCad WebView actions"><a class="wv-action" href="#agentic-workflows"><i class="fa-solid fa-robot" aria-hidden="true"></i> Agentic workflows ↓</a><a class="wv-action" href="#wayricad-results">WayriCAD results ↓</a><a class="wv-action" href="#release-021">Inspection controls ↓</a><a class="wv-action" href="#capability-demos">Demo panels ↓</a><a class="wv-action" href="#benchmarks">3D performance ↓</a><a class="wv-action" href="https://github.com/wayri/kicad-webview"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub source ↗</a><a class="wv-action wv-action-primary" href="#workspace"><i class="fa-solid fa-table-columns" aria-hidden="true"></i> Advanced workspace <span aria-hidden="true">↓</span></a><a class="wv-action" href="#embed"><i class="fa-solid fa-code" aria-hidden="true"></i> Embed it yourself <span aria-hidden="true">↓</span></a><a class="wv-action" href="{{ '/kicad-webview/docs/' | relative_url }}"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Documentation</a><a class="wv-action" href="#distribution"><i class="fa-solid fa-download" aria-hidden="true"></i> Downloads &amp; integration <span aria-hidden="true">↓</span></a><a class="wv-action" href="#licensing"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Licensing <span aria-hidden="true">↓</span></a></nav>
         <p class="wv-caption">Self-hosted SDK {{ site.data.webview_release.self_hosted }} · npm/CDN {{ site.data.webview_release.npm }} · <a href="{{ '/kicad-webview/docs/releases/' | relative_url }}">Release details ↗</a></p>
         <ul class="wv-facts"><li>Read-only</li><li>Self-hosted</li><li>No rendering server</li><li>KiCad · Gerber · Excellon</li></ul>
         </div>
@@ -32,8 +49,10 @@ permalink: /kicad-webview/
 
     {% include webview-latest.html %}
 
-    <section id="benchmarks" class="wv-capabilities" aria-labelledby="webview-benchmarks-title">
-        <div class="wv-section-heading"><div><p class="wv-eyebrow">Performance benchmarks · v1.2.4 WebGL2 vs. KiCanvas</p><h2 id="webview-benchmarks-title">60–120 FPS WebGL2 pan, zoom &amp; O(1) cross-selection — compared live against KiCanvas</h2></div><p>Instanced Analytic-SDF + Stencil WebGL2 2D engine (<code>src/webgl2-2d.mjs</code>) measured live in Microsoft Edge (<code>1600×960</code>, DPR 1) via CDP over a 3-second pan + wheel-zoom sweep on public boards.</p></div>
+    {% include webview-jumperless-benchmarks.html %}
+
+    <section id="benchmarks-124" class="wv-capabilities" aria-labelledby="webview-benchmarks-title">
+        <div class="wv-section-heading"><div><p class="wv-eyebrow">Archived benchmarks · v1.2.4 WebGL2 vs. KiCanvas</p><h2 id="webview-benchmarks-title">60–120 FPS WebGL2 pan, zoom &amp; O(1) cross-selection — compared live against KiCanvas</h2></div><p>Instanced Analytic-SDF + Stencil WebGL2 2D engine (<code>src/webgl2-2d.mjs</code>) measured live in Microsoft Edge (<code>1600×960</code>, DPR 1) via CDP over a 3-second pan + wheel-zoom sweep on public boards.</p></div>
         <figure class="wv-study-figure" style="margin:1.25rem 0"><a href="{{ '/assets/images/projects/kicad-webview/release-2026-11-30/benchmark-1.2.4-kicanvas.svg' | relative_url }}"><img src="{{ '/assets/images/projects/kicad-webview/release-2026-11-30/benchmark-1.2.4-kicanvas.svg' | relative_url }}" width="960" height="540" loading="lazy" alt="KiCad WebView v1.2.4 WebGL2 vs KiCanvas Pan, Zoom, Memory and Cross-Selection Benchmarks across KERO, ESP32-P4-DevKit, and 42 MB Marble"></a><figcaption>KiCad WebView v1.2.4 delivers <code>0.5–3.0 ms</code> GPU draw times, <code>0.00%</code> jank on KERO, <code>44%</code> lower JS heap than <code>kicanvas.org</code> on ESP32-P4, <code>0.27–5.10 ms</code> <code>O(1)</code> cross-selection, and loads the 42 MB / 205k-primitive Berkeley Lab Marble PCB in <code>2.08 s</code> locally (<code>8.23 s</code> remote vs <code>12.42 s</code> KiCanvas) while also supporting interactive 3D, Gerbers/Excellon, BoM, WayriCAD overlays, and offline HTML export.</figcaption></figure>
         <div style="overflow-x:auto">
             <table>

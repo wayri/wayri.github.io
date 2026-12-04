@@ -8,9 +8,17 @@ description: KiCad WebView release notes, WayriCAD saved results, layer inspecti
 
 <span id="webview-124"></span>
 
+## 1.2.7 — 3D net inspection, Layout motion and portable reviews
+
+**1.2.7 is available as the self-hosted SDK and on npm, jsDelivr and UNPKG.** The core embed API remains 1.0-compatible.
+
+- Dense 3D net inspection keeps selected copper visible during wheel zoom and touch pinch. Clearing the selection restores the configured post-processing preset.
+- Layout defers net labels and reuses a bounded render frame during dense pan and zoom. Portable reviews support saved location links across schematic, PCB and 3D views.
+- [Jumperless zoom and pinch results](/kicad-webview/docs/performance/) · [Interactive board](/assets/demos/jumperless.html) · [Pinned CDN links](/kicad-webview/docs/quick-start/#verified-cdn-builds) · [GitHub release and ZIP](https://github.com/wayri/kicad-webview/releases/tag/v1.2.7)
+
 ## 1.2.4 — WebGL2 instanced SDF + stencil 2D engine, O(1) cross-selection and neutral-graphite chrome
 
-**1.2.4 is the current self-hosted SDK and npm/CDN release.** The core embed API remains 1.0-compatible.
+**Historical 1.2.4 release.** These WebGL2 measurements describe the earlier build.
 
 - **Instanced Analytic-SDF + Stencil WebGL2 2D engine (`KiCadWebGL2`):** `#version 300 es` instanced round-cap capsules for copper tracks/wires/arcs, analytic signed-distance-field (`SDF`) shaders for pads/vias/drills, two-pass `INCR_WRAP`/`DECR_WRAP` stencil non-zero winding polygons directly from `Float64Array` `packedZones`, and an `R8` GPU selection/dimming mask (`0.5–3.0 ms` GPU draw, `60–120 FPS`). Automatic lossless fallback to `Canvas2D` keeps `dist/lite` under `350 KB` raw (`349,228` bytes raw / `121,397` bytes gzip).
 - **O(1) cross-selection & linked viewer fast-paths:** Indexed part/UUID/net/schematic-UUID lookups deliver `0.27 ms` cross-selection on `KERO` (`10.76 MB` JS heap), `1.73 ms` on `OLIMEX ESP32-P4-DevKit` (`21.45 MB` JS heap — 44% lower than `kicanvas.org`), and `5.10 ms` on `205,702`-primitive `BerkeleyLab Marble` (`2.08 s` local load).

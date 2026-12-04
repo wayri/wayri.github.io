@@ -1,0 +1,46 @@
+---
+layout: product
+title: "Jumperless V5 interactive KiCad 3D viewer"
+description: "Orbit, pan and pinch the pinned Jumperless V5 KiCad PCB with GND highlighted. See KiCad WebView 1.2.7 mobile touch and desktop zoom benchmarks."
+permalink: /assets/demos/jumperless.html
+---
+<main class="webview-product">
+  {% include webview-breadcrumbs.html section_url='/kicad-webview/docs/performance/' section_label='3D performance' %}
+  <header class="wv-section">
+    <h1>Jumperless V5 3D PCB viewer</h1>
+    <p>Explore the same saved PCB used in the WebView 1.2.7 benchmark. The viewer highlights GND when the board opens. Drag to orbit, use Pan to move the board, and pinch or scroll to zoom.</p>
+    <button class="wv-action wv-action-primary" id="load-jumperless" type="button">Load 3D board · 34.5 MB</button>
+    <p id="jumperless-status" role="status">The board loads when you choose Load.</p>
+    <div id="jumperless-viewer" aria-label="Interactive Jumperless V5 PCB with GND highlighted" style="height:clamp(360px,65dvh,650px)" hidden></div>
+    <p class="wv-caption">Hardware by Architeuthis-Flux. The demo reads the public, revision-pinned PCB directly from GitHub. Unresolved components may use labeled stand-ins. <a href="https://github.com/Architeuthis-Flux/JumperlessV5/tree/743e2af7b3ee332aaa7ebcf9ba2af20f62c32568">Upstream source and credits</a></p>
+  </header>
+  {% include webview-demo-update.html %}
+  {% include webview-jumperless-benchmarks.html %}
+</main>
+<script type="module">
+const load = document.getElementById('load-jumperless');
+const host = document.getElementById('jumperless-viewer');
+const status = document.getElementById('jumperless-status');
+const source = 'https://raw.githubusercontent.com/Architeuthis-Flux/JumperlessV5/743e2af7b3ee332aaa7ebcf9ba2af20f62c32568/Jumperless23V50/MainBoard/JumperlessV5r7/JumperlessV5r7.kicad_pcb';
+load.addEventListener('click', async () => {
+  load.disabled = true;
+  status.textContent = 'Loading the saved Jumperless PCB…';
+  let viewer;
+  try {
+    const { Viewer } = await import('https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kivi-viewer.js');
+    host.hidden = false;
+    viewer = new Viewer(host, { theme: 'dark', inspectOnSelect: false });
+    if (!await viewer.load(source, { view: '3d' })) throw new Error('The board could not be loaded.');
+    const ground = viewer.getNets().find(net => net.name === 'GND');
+    if (!ground || !viewer.selectNet(ground.id)) throw new Error('GND could not be selected.');
+    status.textContent = 'Jumperless V5 loaded · GND highlighted';
+    load.hidden = true;
+    window.addEventListener('pagehide', event => { if (!event.persisted) viewer.dispose(); });
+  } catch (error) {
+    viewer?.dispose();
+    host.hidden = true;
+    load.disabled = false;
+    status.textContent = error.message;
+  }
+});
+</script>

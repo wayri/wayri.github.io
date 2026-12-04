@@ -1,5 +1,6 @@
 {
-  "self_hosted": "1.2.4",
-  "npm": "1.2.4",
+  "self_hosted": "1.2.7",
+  "npm": "1.2.7",
+  "npm_classic_sri": "sha384-Oc60n1xLGEhz5q+EksG08rS0ViP48q8+15hKDcSMbrW2/IjDDfkoqmwjbAZNtcAM",
   "embed_contract": "1.0"
 }

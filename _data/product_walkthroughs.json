@@ -31,7 +31,7 @@
   },
   "webview": {
     "title": "KiCad WebView in action",
-    "capture": "Screenshots from KiCad WebView 1.2.x. The live examples below run the current 1.2.2 SDK.",
+    "capture": "Screenshots span KiCad WebView 1.2.x. The live examples use the current SDK.",
     "features": [
       {
         "image": "webview-worksheet.webp",

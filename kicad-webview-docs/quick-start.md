@@ -144,6 +144,10 @@ Use an HTTP(S) page rather than opening a module page directly with `file://`. C
 
 The following version-pinned files return JavaScript with cross-origin access enabled. Check the versioned package and CDN files before deploying them in your own integration.
 
+<span id="verified-cdn-builds"></span>
+
+Verified {{ site.data.webview_release.npm }} CDN bundles. Both providers served the audited release bytes.
+
 | Entry | jsDelivr | UNPKG |
 | --- | --- | --- |
 | Classic script | [kicad-webview.min.js](https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kicad-webview.min.js) | [kicad-webview.min.js](https://unpkg.com/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kicad-webview.min.js) |

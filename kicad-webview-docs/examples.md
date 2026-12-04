@@ -9,6 +9,10 @@ The CDN examples use the **{{ site.data.webview_release.npm }}** ES module from 
 
 For a first classic-script embed, ZIP self-host or iframe, use [Quick start](/kicad-webview/docs/quick-start/). The release uses [MPL-2.0](/kicad-webview/docs/license/); input designs and model files have separate terms.
 
+## Jumperless V5 3D inspection
+
+[Open the on-demand Jumperless V5 board](/assets/demos/jumperless.html) to inspect GND with wheel zoom or touch pinch. The [benchmark guide](/kicad-webview/docs/performance/) records the test conditions and desktop and mobile-emulation results.
+
 ## Fast photoreal board presentation
 
 [Open OLIMEX and IRCA in Photoreal Fast](/assets/demos/photoreal-fast.html). The current SDK includes studio reflections, cached shadows and a background that follows the site theme. Compact controls leave the board as the focus. [Direct-script integration and limits](/kicad-webview/docs/photoreal-fast/).

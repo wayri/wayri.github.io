@@ -1,0 +1,22 @@
+<section id="benchmarks" class="wv-section" aria-labelledby="jumperless-benchmark-title">
+  <div class="wv-section-heading">
+    <div><p class="wv-eyebrow">3D performance · WebView 1.2.7</p><h2 id="jumperless-benchmark-title">Jumperless V5 zoom and pinch with GND highlighted</h2></div>
+    <p>Mobile pinch had shorter frame gaps. The slowest desktop zoom trial improved, while the median desktop trial was slightly slower.</p>
+  </div>
+  <div role="region" aria-label="Jumperless desktop and touch results" tabindex="0" style="max-width:100%;overflow:auto">
+    <table>
+      <caption>Median p95 frame gap across three paired runs. Lower is better.</caption>
+      <thead><tr><th scope="col">Gesture</th><th scope="col">Previous candidate</th><th scope="col">WebView 1.2.7</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Desktop wheel zoom</th><td>33.3 ms</td><td>38.4 ms</td></tr>
+        <tr><th scope="row">Desktop pan</th><td>16.8 ms</td><td>16.8 ms</td></tr>
+        <tr><th scope="row">Desktop orbit</th><td>16.8 ms</td><td>23.4 ms</td></tr>
+        <tr><th scope="row">Emulated touch pinch</th><td>48.3 ms</td><td>33.3 ms</td></tr>
+        <tr><th scope="row">Emulated touch pan</th><td>16.7 ms</td><td>16.8 ms</td></tr>
+        <tr><th scope="row">Emulated touch orbit</th><td>16.7 ms</td><td>16.8 ms</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The slowest desktop zoom trial’s p95 fell from <strong>86.6 to 52.4 ms</strong>. Post-GC JavaScript heap stayed near <strong>232 MiB</strong>. The touch run used Chrome at 390 × 844 on the same Intel Arc desktop GPU. Physical phone performance remains unmeasured.</p>
+  <p>{% unless page.url == '/assets/demos/jumperless.html' %}<a href="{{ '/assets/demos/jumperless.html' | relative_url }}">Open the interactive Jumperless 3D demo</a> · {% endunless %}{% unless page.doc_section == 'performance' %}<a href="{{ '/kicad-webview/docs/performance/' | relative_url }}">Benchmark methodology</a> · {% endunless %}<a href="https://github.com/wayri/kicad-webview/blob/v1.2.7/docs/RENDERER-COMPARISON.md">Release measurement record</a></p>
+</section>

@@ -21,10 +21,10 @@
     "channel": "Source-only experimental preview",
     "released_on": "2026-10-27",
     "repo": "wayri/SPIKE",
-    "summary": "A clearer power-tree overview and a Geometry \u2192 basic PI handoff to the existing PCB resistive-network solver.",
+    "summary": "A clearer power-tree overview and a Geometry → basic PI handoff to the existing PCB resistive-network solver.",
     "changes": [
       "Power-tree branches have direction, collapse, fit and zoom, with selection and evidence details. Inferred electrical paths still need review.",
-      "Geometry \u2192 basic PI passes normalized PCB copper to the existing routed DC solver and returns geometry-linked fields; it does not infer electrical properties from arbitrary STEP solids.",
+      "Geometry → basic PI passes normalized PCB copper to the existing routed DC solver and returns geometry-linked fields; it does not infer electrical properties from arbitrary STEP solids.",
       "Saved thermal studies reopen in thermal setup. Workspace search, board-net controls and axis rotation rings have been refined."
     ],
     "note": "This source-only hotfix adds no installer or numerical kernel. Numerical review remains incomplete and the full Python suite does not pass; use the release record for the exact limits.",
@@ -57,16 +57,16 @@
   "webview": {
     "name": "KiCad WebView",
     "channel": "Stable self-hosted SDK",
-    "released_on": "2026-11-30",
+    "released_on": "2026-12-04",
     "repo": "wayri/kicad-webview",
-    "version": "1.2.4",
-    "summary": "Instanced Analytic-SDF + Stencil WebGL2 2D engine (60–120 FPS), O(1) GPU-masked cross-selection, and scalable neutral-graphite / light standalone chrome.",
+    "version": "1.2.7",
+    "summary": "Smoother mobile pinch on dense highlighted 3D boards, lighter Layout motion and portable saved-location reviews.",
     "changes": [
-      "Instanced WebGL2 SDF + stencil non-zero winding zone engine (0.5–3.0 ms GPU draw) keeps KERO at 0.00% jank (10.76 MB heap), ESP32-P4 at 21.45 MB heap (44% lower than kicanvas.org), and 42 MB / 205k-primitive Marble at 2.08 s local load while keeping dist/lite under 350 KB raw.",
-      "O(1) indexed part/net/UUID lookups and R8 GPU selection masks deliver 0.27–5.10 ms cross-selection across linked schematic, PCB, and 3D views.",
-      "Refined standalone viewer toolbar clusters, neutral-graphite & mineral-sage Dark/Light themes, monochrome stroke icons, proportional --ui-scale sizing, and symmetric schematic worksheet framing."
+      "Jumperless V5 with GND highlighted improved emulated touch pinch from 48.3 to 33.3 ms p95. The worst desktop zoom trial improved, with a slightly slower median desktop trial.",
+      "Dense focus reuses a smaller motion framebuffer. Exact geometry returns when the camera settles.",
+      "Portable reviews link saved drawing locations across schematic, PCB and 3D views."
     ],
-    "note": "GitHub Release v1.2.4 is live. WebView previews saved class assignments; dynamic DRC requires native KiCad.",
-    "guide": "https://github.com/wayri/kicad-webview/releases/tag/v1.2.4"
+    "note": "Available on GitHub, npm, jsDelivr and UNPKG.",
+    "guide": "https://github.com/wayri/kicad-webview/releases/tag/v1.2.7"
   }
 }
