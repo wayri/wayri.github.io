@@ -2,18 +2,18 @@
   "checked_on": "2026-11-19",
   "wayricad": {
     "name": "WayriCAD",
-    "version": "5.1.1",
+    "version": "5.1.2",
     "channel": "Release",
     "released_on": "2026-12-04",
     "repo": "wayri/WayriCAD",
-    "summary": "Quick SI Native Live refreshes electrical results as you edit a board in KiCad 10. Lossy Channel adds a separate frequency-domain workflow for routed paths with explicit series components.",
+    "summary": "Review bundled schematics with KiCad WebView 1.2.6 and map exact pin-to-pin connections with Pin Extractor.",
     "changes": [
-      "Native Live captures the copper, stackup and reference context needed to screen the selected route after an unsaved edit.",
-      "Manual results clear when editor changes make them stale. Section findings link to the reviewed PCB objects.",
-      "The standard Quick SI workspace retains saved-board multi-net studies and adds frequency-domain lossy two-port modeling with explicit component pad mappings."
+      "Portable Web Export bundles the official KiCad WebView 1.2.6 release with a compact schematic tree, sheet search, and improved cross-selection for reused sheets.",
+      "Pin Extractor generates exact-net interface maps for selected components, with pin identifiers and an interactive offline HTML export.",
+      "Constraint Studio has an illustrated KiCad 10 layer-routing walkthrough and a six-page PDF."
     ],
-    "note": "Open Tools → External Plugins → WayriCAD Quick SI — Native Live in KiCad 10. Review model coverage and unresolved sections before relying on an electrical result.",
-    "guide": "https://github.com/wayri/WayriCAD/blob/v5.1.1/docs/RELEASE_NOTES_5.1.1.md"
+    "note": "Available in KiCad Plugin and Content Manager or as individual PCM ZIP downloads.",
+    "guide": "https://github.com/wayri/WayriCAD/blob/v5.1.2/docs/RELEASE_NOTES_5.1.2.md"
   },
   "spike": {
     "name": "SPIKE",

@@ -21,9 +21,9 @@
       {"name":"Layer Counter", "guide":"layer_counter_plugin/README.md", "description":"Add reviewed layer-identification features for fabrication and stackup communication."}
     ]},
     {"id":"documentation", "title":"Connectivity, harnesses and engineering documentation", "tools":[
-      {"name":"Pin Extractor", "guide":"extract_pins_plugin/ReadMe.md", "description":"Extract connector and component pins, net maps and supported endpoint paths for interface, firmware and test documentation."},
+      {"name":"Pin Extractor", "guide":"extract_pins_plugin/ReadMe.md", "description":"Extract connector and component pins, build exact-net pin-to-pin interface diagrams, and export net maps for firmware and test documentation."},
       {"name":"Harness Workbench", "guide":"harness_workbench_plugin/ReadMe.md", "description":"Review cross-board connector/pin mappings, external wire links and harness documentation with explicit connection rules."},
-      {"name":"Portable Web Export", "guide":"portable_web_export_plugin/README.md", "description":"Share supported schematic, PCB and model views as offline HTML, with saved-source freshness checks and separate original/embedded hashes."},
+      {"name":"Portable Web Export", "guide":"portable_web_export_plugin/README.md", "description":"Share schematic, PCB, BoM and supported 3D views in offline HTML with KiCad WebView, schematic sheet search and saved-source checks."},
       {"name":"Review Comments", "guide":"review_comments_plugin/README.md", "description":"Keep structured engineering review comments alongside supported project and review workflows."}
     ]},
     {"id":"project", "title":"Project preparation and assembly data", "tools":[
