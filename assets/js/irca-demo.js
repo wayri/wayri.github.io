@@ -30,7 +30,7 @@
     const productPreview = Boolean(host.closest('.lab-hero'));
     const more = $('.irca-more');
     let expanded = !productPreview;
-    let productCamera, productAspect = 1;
+    let productCamera, toolbarObserver, productAspect = 1;
     function setProductPose(yaw = 0) {
         if (!productPreview || expanded || !productCamera || viewer?.view !== '3d' || host.classList.contains('is-screen-active')) return;
         const frame = screen?.getPresentationFrame();
@@ -39,6 +39,47 @@
         const aspect = Math.max(.1, viewport.width / Math.max(1, viewport.height));
         viewer.setCamera3D(IRCAProductCamera.pose(frame, productCamera, yaw, 18, .74 * Math.max(1, productAspect / aspect)));
     }
+    // The pinned toolbar scrolls horizontally, which also clips its absolute menus.
+    // Wrap complete control groups and anchor the menus to the viewer instead.
+    const reviewChrome = `
+        :host { --irca-menu-top: calc(var(--irca-toolbar-height, 48px) + 5px); }
+        :host .viewer-toolbar {
+            flex-wrap: wrap; overflow: visible; gap: 4px; padding: 5px 7px;
+            min-height: 0; z-index: 12;
+        }
+        :host .viewer-toolbar > .viewer-picker {
+            flex: 1 0 145px; min-width: min(145px, 100%);
+            max-width: min(235px, 100%);
+        }
+        :host .viewer-toolbar > .viewer-actions { display: contents; }
+        :host .viewer-toolbar :is(.viewer-cluster, .viewer-display-group) {
+            flex-wrap: wrap; max-width: 100%; gap: 2px;
+        }
+        :host .viewer-toolbar :is(button, summary, select) { min-height: 32px; }
+        :host .viewer-toolbar :is(.viewer-cluster, .viewer-actions) > .viewer-layers { position: static; }
+        :host .viewer-toolbar :is(.viewer-cluster, .viewer-actions) > .viewer-layers > .viewer-layer-list {
+            right: 7px; top: var(--irca-menu-top);
+            width: min(330px, calc(100% - 14px));
+            max-height: min(320px, calc(100% - var(--irca-menu-top) - 7px));
+        }
+        :host .viewer-toolbar .viewer-more-panel {
+            right: 7px; top: var(--irca-menu-top); width: min(275px, calc(100% - 14px));
+            max-height: min(320px, calc(100% - var(--irca-menu-top) - 7px));
+        }
+        :host .viewer-toolbar .viewer-more-panel .viewer-layer-list {
+            position: static; width: 100%; max-height: none; overflow: visible;
+            margin-top: 4px; box-shadow: none;
+        }
+        :host .viewer-inspector { top: var(--irca-menu-top); }
+        :host .viewer-notes {
+            z-index: 13; top: var(--irca-menu-top);
+            max-height: calc(100% - var(--irca-menu-top) - 7px);
+        }
+    `;
+    const assemblyChrome = `
+        :host .bar .tools-more { position: static; }
+        :host .bar .tools-panel { left: 0; right: auto; width: min(230px, calc(100cqw - 12px)); }
+    `;
     function syncPresentation() {
         host.classList.toggle('is-advanced', expanded);
         more.hidden = !productPreview;
@@ -51,12 +92,20 @@
         // virtual-screen interactions remain active. No renderer files change.
         const surface = stage.firstElementChild;
         if (!surface?.shadowRoot) return;
+        const toolbar = surface.shadowRoot.querySelector('.viewer-toolbar');
+        if (toolbar && !toolbarObserver) {
+            const updateMenuOffset = () => surface.style.setProperty('--irca-toolbar-height', toolbar.offsetHeight + 'px');
+            toolbarObserver = new ResizeObserver(updateMenuOffset);
+            toolbarObserver.observe(toolbar);
+            updateMenuOffset();
+        }
         const surfaces = [surface, ...[...surface.shadowRoot.querySelectorAll('*')].filter(node => node.shadowRoot)];
         for (const node of surfaces) {
             if (!node.shadowRoot.querySelector('style[data-irca-product-chrome]')) {
                 const style = document.createElement('style');
                 style.dataset.ircaProductChrome = '';
                 style.textContent = ':host([data-irca-product-preview]) :is(.viewer-toolbar,.viewer-navigation,.viewer-notes,.viewer-inspector,.bar,.inspector,.menu,.visibility-options,.measurement-panel,.measurement-label,.hint,.notice){display:none!important}';
+                style.textContent += node === surface ? reviewChrome : assemblyChrome;
                 node.shadowRoot.append(style);
             }
             node.toggleAttribute('data-irca-product-preview', !expanded);
@@ -168,6 +217,7 @@
         } catch (error) {
             if (!disposed) {
                 host.classList.add('irca-load-error');
+                toolbarObserver?.disconnect(); toolbarObserver = null;
                 carousel?.dispose(); carousel = null; screen?.dispose(); screen = null; viewer?.dispose(); viewer = null;
                 stage.hidden = true; preview.hidden = false; start.hidden = false; start.textContent = 'Retry interactive IRCA';
                 status.textContent = 'IRCA could not load: ' + error.message;
@@ -254,7 +304,7 @@
             carousel?.pause(); screen?.exit();
             return;
         }
-        disposed = true; stopRotation(); observer.disconnect(); carousel?.dispose(); screen?.dispose(); viewer?.dispose();
+        disposed = true; stopRotation(); observer.disconnect(); toolbarObserver?.disconnect(); carousel?.dispose(); screen?.dispose(); viewer?.dispose();
     });
     window.addEventListener('pageshow', event => {
         if (!event.persisted || disposed) return;
