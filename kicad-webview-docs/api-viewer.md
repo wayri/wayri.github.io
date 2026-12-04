@@ -5,20 +5,20 @@ permalink: /kicad-webview/docs/api-viewer/
 doc_section: api
 ---
 
-The base API below applies from 0.3.0 onward. Native 3D result registration was added in 0.4.0; the current self-hosted SDK is {{ site.data.webview_release.self_hosted }} and npm/CDN is {{ site.data.webview_release.npm }}. See the [export index](/kicad-webview/docs/api/) for the full library surface.
+This reference covers SDK **{{ site.data.webview_release.npm }}** on npm and the CDNs. See the [export index](/kicad-webview/docs/api/) for the full library surface.
 
 ## Exploded 3D inspection
 
-The [0.6.0 refresh](/kicad-webview/docs/extension-refresh/) adds these methods to a matching self-hosted build. npm/CDN availability is tracked separately above.
+Use expansion to inspect the assembly and copper stack in a loaded 3D view.
 
 | Method | Return and constraints |
 | --- | --- |
-| `setExplode(value: number)` | Returns the active numeric explode amount. Requires a loaded 3D board and a finite value from 0 to 100; invalid values or incompatible views throw. Zero restores assembly. |
-| `getExplode()` | Current numeric value, or zero outside 3D. Throws after disposal. |
+| `setExpand(value: number, options?: {animate?: boolean})` | Returns the current expansion amount. Use a finite value from 0 to 100. Zero restores the assembly. Animation defaults to on. Pass `{animate: false}` for immediate restoration. |
+| `getExpand()` | Current numeric value, or zero outside 3D. Throws after disposal. |
 
-Spacing is display-only. Registered result overlays and their probes are hidden while exploded and restored at zero; measurement is disabled during exploded display. Unsupported blind/buried-via geometry is not inferred. Four in-memory camera/explode snapshots may be restored only for matching exact source bytes, path and view; this does not extend the shareable view-state schema.
+Spacing is display-only. Registered result overlays and their probes are hidden while exploded and restored at zero; measurement is disabled during exploded display. Unsupported blind/buried-via geometry is not inferred. Four in-memory camera/explode snapshots may be restored only for matching exact source bytes, path and view; the [shareable view-state format](/kicad-webview/docs/api-project/#view-state) also supports an optional expansion amount. `setExplode` and `getExplode` remain compatibility aliases.
 
-## Self-hosted 0.4.0 additions
+## Saved positions and 3D result probes
 
 ```js
 const position = viewer.getSelectionPosition();
@@ -110,7 +110,7 @@ These controls are available in the [hosted {{ site.data.webview_release.self_ho
 | `setHighlightStyle(mode, {color}?)` | Returns copied settings; mode is `dim`, `bright` or `isolate`, color is `accent` or `source`. |
 | `getHighlightStyle()` | Copied `{mode, color}`. Constructor options `highlightStyle` and `highlightColor` set initial values. |
 | `getLayerState()` | Copied `{layers, visible, focused, focusMode, canFocus, canRestore}`. |
-| `setLayerPreset(preset)` | Returns layer state; preset is `all`, `none`, `front`, `back` or `copper`. |
+| `setLayerPreset(preset)` | Returns layer state; preset is `all`, `none`, `front`, `back`, `copper`, `outline` or `overview`. Outline and Overview apply to PCB Layout. |
 | `focusLayer(layer, {mode, fit}?)` | Focuses a saved PCB layer, with `dim` or `isolate` mode and optional fit. |
 | `fitFocusedLayer()` | Fits focused PCB geometry; returns a boolean. |
 | `clearLayerFocus()` / `restoreLayerView()` | Clear focus or restore the saved pre-focus/preset visibility; each returns layer state. |
@@ -188,6 +188,11 @@ See [analysis types and limits](/kicad-webview/docs/api-utilities/#archives-cam-
 | `camerachange` | `{view, path, camera: Camera2D}`; copied 2D snapshot. |
 | `analysis` | `{fields: {id, name, unit}[], provenance}`. |
 | `measure` | Manufacturing measurement detail; its detailed shape remains beta-specific. |
+| `layerschange` | `LayerState`. |
+| `highlightstylechange` | `HighlightStyle`. |
+| `panelchange` | `PanelState`. |
+| `themechange` | `{theme}`. |
+| `analysisprobe` | `{probe, path, view: "3d"}` for a registered result field. |
 | `dispose` | `null`. |
 
 `dispose(): void` is idempotent. It aborts pending source/model work, removes the mounted component and listeners, and releases renderer ownership/resources. Other methods generally throw after disposal. Dispose companion carousel/link/demo controllers first where practical, then the viewer.
@@ -215,7 +220,7 @@ Supported attributes are `src`, `theme`, `view`, `file`, `ref` and `inspect-on-s
 
 ## 3D appearance and statistics
 
-`setAppearance(mode)` requires a loaded 3D view and returns the active mode. `getAppearance()` returns that mode or `null` outside 3D. `getRenderStats()` returns a copied snapshot or `null` outside 3D, including appearance, draw calls, render count, loaded model and component counts, and model update counts and CPU milliseconds.
+`setAppearance(mode)` requires a loaded 3D view and returns the active mode. `getAppearance()` returns that mode or `null` outside 3D. `getRenderStats()` returns a copied snapshot or `null` outside 3D, including appearance, draw calls, render count, loaded model and component counts, model update timing and renderer memory counters. These counters cover viewer-owned resources. See the [benchmark methodology](/kicad-webview/docs/performance/#layout-comparison) for browser-wide memory measurements.
 
 Translucent mode shows the board and models transparently, copper in layer colors, and faint fills. Saved XY positions are exact; internal elevations are illustrative when stackup data is unavailable, with a diagnostic. Transparent raster sorting can produce visual ordering artifacts. Layers remain independently hideable and clearing a selection restores translucency.
 

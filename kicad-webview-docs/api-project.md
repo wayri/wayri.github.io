@@ -96,7 +96,8 @@ captureViewState(viewers: KiCadViewer[], settings?: {
 restoreViewState(viewers: KiCadViewer[], state: ViewState, options?: {
   signal?: AbortSignal;
   current?: () => boolean;
-  openFile?: (index: number, path: string, signal?: AbortSignal) => boolean | Promise<boolean>;
+  openFile?: (index: number, path: string, signal?: AbortSignal,
+    options?: {instancePath?: string}) => boolean | Promise<boolean>;
 }): Promise<boolean>
 
 validateViewState(state: unknown): ViewState
@@ -113,6 +114,8 @@ type SavedView = {
   view: 'pcb' | 'schematic' | '3d';
   camera?: Camera2D;
   camera3D?: Camera3D;
+  instancePath?: string | null;
+  expand?: number;
   layers?: string[];
   selection?: ViewSelection | null;
 };
@@ -126,7 +129,7 @@ type SavedView = {
 | `parseViewLink` | Returns `null` for ordinary fragments; otherwise returns validated state. Malformed encoded state throws rather than becoming a best-effort camera instruction. |
 | `restoreViewState` | Verifies each exact saved source hash, kind, layers and identities before applying saved camera/selection. Returns `true`, or `false` when a viewer is disposed, `current()` becomes false, or a loader/view switch declines. Validation/mismatch/current errors reject; pre-aborted caller signals reject with `AbortError`. |
 
-Hosts load the project before restoration. `openFile(index, path, signal)` may open a different **already listed** project file; confine it to that project, and honor cancellation. A fragment never authorizes arbitrary network loading. Source hashes prevent replaying selections against a different revision.
+Hosts load the project before restoration. `openFile(index, path, signal, options)` may open a different **already listed** project file. Forward the signal and `options.instancePath` to the project viewer so repeated schematic sheets open at the saved instance. A fragment never authorizes arbitrary network loading. Source hashes prevent replaying selections against a different revision.
 
 Restoration is not transactional: earlier file openings or pane changes may have occurred before a later failure. Hash mismatch never applies saved camera/selection. Neither view state nor URLs contain design bytes, models or credentials; paths and selection metadata are still visible to recipients. CAM and Altium provider state are outside this native schema.
 

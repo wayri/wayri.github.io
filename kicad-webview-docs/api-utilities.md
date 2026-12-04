@@ -172,6 +172,24 @@ The actual committed implementation exposes `load(url, {view?, views?} = {}): th
 
 `mount` detail is `{provider: 'altium365', view, views}`. `providerload` detail is `{provider: 'altium365'}` and confirms bootstrap script loading only. `error` detail is an `Error` for provider script failure. The opaque sandbox isolates the embed; it does not establish end-to-end design processing, model fidelity, offline operation or mobile provider support.
 
+## Review comments
+
+`parseReview(input)` normalizes saved review data to a versioned review document. `attachReviewPanel(viewer, {review, open, send})` mounts the panel on a full viewer and returns a handle with `show(open)`, `setReview(input)` and `dispose()`.
+
+```js
+import {Viewer, attachReviewPanel} from
+  'https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kivi-viewer.js';
+
+const viewer = new Viewer('#drawing');
+if (await viewer.load('./project.json')) {
+  attachReviewPanel(viewer, {review: savedReview, open: true});
+}
+```
+
+Supply `savedReview` as a comment array, review JSON, or a supported KiCad Online export or sidecar. A numbered location can open the saved schematic instance, PCB Layout or 3D view. Missing or mismatched targets stay readable with an unavailable-location message. Disposing the viewer removes the attached panel.
+
+For writing, the host supplies `send({text, severity, anchor})` and returns the persisted comment with its ID. The host owns authentication and storage. See the [review data and anchor contract](https://github.com/wayri/kicad-webview/blob/main/docs/PUBLIC-API.md#review-comments).
+
 ## Standalone HTML module
 
 Use the main module or the `/html` package entry:
@@ -188,9 +206,12 @@ createStandaloneHTML(options: {
   title?: string; view?: 'pcb' | 'schematic' | '3d' | 'manufacturing';
   theme?: 'dark' | 'light'; appearance?: 'realistic' | 'layers' | 'translucent';
   highlightStyle?: 'dim' | 'bright' | 'isolate'; highlightColor?: 'accent' | 'source';
+  review?: ReviewInput;
 }): string
 ```
 
 Returns a complete HTML document string. Defaults are title `'Interactive design'`, theme `'dark'` and automatic view selection. Supply the full classic script plus the complete viewer license and dependency notices. No upload occurs in this builder. The generated document bundles bytes and blocks external network connections through its CSP; include saved model assets inside a project ZIP or accept labelled unresolved-model proxies.
+
+Pass `review` to include a read-only comments panel. An empty array enables local review JSON import so readers can add a sidecar after opening the HTML.
 
 Input checks throw `TypeError` / `RangeError`: script up to 8 MiB of characters, nonempty license/notices up to 1 MiB of characters, 1–256 nonempty `Uint8Array` files, safe unique relative paths and at most 64 MiB total input bytes. Supply a ZIP alone or individual files, never both. HTML export contains the design and is not an access-control mechanism. Review it before sharing. For an interface that obtains the script/notices and downloads the result, use the [browser exporter](/assets/demos/export.html).

@@ -3,9 +3,10 @@ layout: webview-docs
 title: API reference
 permalink: /kicad-webview/docs/api/
 doc_section: api
+description: KiCad WebView JavaScript API reference for browser embeds, linked views, review comments, BoM and saved results.
 ---
 
-This reference describes the **0.3.0** base API and later self-hosted additions. The [0.4.0 additions](/kicad-webview/docs/wayricad-results/#layers-and-linked-views) include native 3D result registration, saved layers and linked probes; [0.5.0](/kicad-webview/docs/bom-analytics/) adds saved BoM and board data. The current npm/CDN package is **{{ site.data.webview_release.npm }}**. The separately maintained IRCA demonstrations may have additional site-specific capabilities. Import from the versioned module or use the same names on the classic `KiCadWebView` global.
+This reference covers the published **KiCad WebView {{ site.data.webview_release.npm }}** package and its stable **embed API 1.0**. Use ESM or the classic `KiCadWebView` global in ordinary web pages. See [API stability and upgrades](/kicad-webview/docs/api-stability/) for version and compatibility details.
 
 ```js
 import { Viewer, EMBED_API_VERSION } from
@@ -17,7 +18,7 @@ No package manager is required. Types in this reference use TypeScript notation 
 
 ## Public exports
 
-The table includes the base exports and identifies later additions by version. Types and interfaces describe data, not additional runtime exports.
+The table lists the full browser entry point. The npm package also provides focused `/lite`, `/hierarchy`, `/bom`, `/results` and `/html` imports and experimental `/integrations` and `/slack` adapters.
 
 | Export | Purpose and detailed contract |
 | --- | --- |
@@ -25,6 +26,8 @@ The table includes the base exports and identifies later additions by version. T
 | `Viewer`, `KiCadViewer` | The same compact viewer class. [Construction, loading, inspection, cameras, layers, analysis and events](/kicad-webview/docs/api-viewer/#viewer). |
 | `registerKiCadViewer` | Register the optional HTML custom element. [Signature and attributes](/kicad-webview/docs/api-viewer/#registerkicadviewer). |
 | `ProjectViewer`, `AdvancedKiCadViewer` | The same two-pane project wrapper. [Methods, options and events](/kicad-webview/docs/api-project/#projectviewer). |
+| `ViewerInset` | [Mount a contextual drawing inside a host-controlled panel](/kicad-webview/docs/panels-and-insets/). |
+| `attachReviewPanel`, `parseReview` | [Mount and validate saved review comments](/kicad-webview/docs/api-utilities/#review-comments). |
 | `EMBED_API_VERSION` | [Contract identifier](#embed-api-version). |
 | `ViewerCarousel` | [Explicit, cancellable drawing presentations](/kicad-webview/docs/api-project/#viewercarousel). |
 | `linkViewers` | [Saved-identity selection linking](/kicad-webview/docs/api-project/#linkviewers). |
@@ -38,7 +41,10 @@ The table includes the base exports and identifies later additions by version. T
 | `buildProjectHierarchy` | [Build hierarchy data from saved source strings](/kicad-webview/docs/api-utilities/#hierarchy). |
 | `loadProjectHierarchy` | [Load a bounded project hierarchy](/kicad-webview/docs/api-utilities/#hierarchy). |
 | `hierarchyToSVG` | [Export a script-free hierarchy diagram](/kicad-webview/docs/api-utilities/#hierarchy). |
-| `AltiumViewer` | [Opt-in online provider adapter, not native parsing](/kicad-webview/docs/api-utilities/#altiumviewer). |
+| `AltiumViewer` | [Opt-in online provider adapter](/kicad-webview/docs/api-utilities/#altiumviewer). |
+| `isAltiumPath`, `parsePrjPcb`, `convertSchDoc`, `convertPcbDoc`, `convertAltiumFileSet` | Experimental local Altium import helpers. |
+| `extractPowerTree`, `renderPowerTreePanel`, `powerTreeToSVG` | Extract, display and export a saved-board power-tree estimate. |
+| `findDifferentialPair`, `parseBusSpecification`, `buildSchematicBusIndex` | Inspect saved differential-pair names and schematic bus data. |
 | `readZip` | [Validated in-memory archive reader](/kicad-webview/docs/api-utilities/#archives-cam-and-analysis). |
 | `parseManufacturing` | [Gerber/Excellon parser dispatch](/kicad-webview/docs/api-utilities/#archives-cam-and-analysis). |
 | `parseAnalysis` | [Validate imported scalar fields](/kicad-webview/docs/api-utilities/#archives-cam-and-analysis). |
@@ -61,7 +67,7 @@ The table includes the base exports and identifies later additions by version. T
 const EMBED_API_VERSION: '1.0'
 ```
 
-This legacy embedding-contract identifier is retained for compatibility. It is separate from the SDK/package release version. Reading it has no side effects and does not test browser capabilities, source compatibility or solver validity. Pin the complete release directory when integrating; this identifier alone does not freeze every future beta implementation.
+This identifier tracks the stable core embed contract. Pin the SDK package version to reproduce a particular implementation. Check the relevant feature and browser requirements independently.
 
 ## Shared conventions
 
@@ -75,6 +81,6 @@ This legacy embedding-contract identifier is retained for compatibility. It is s
 
 ## Release boundaries
 
-This release does not expose the later `modelsready` event, `setDemoInteraction` method, or display anchor `faceSelection` / `minFaceAreaMm2` options used by newer site code. Use only the methods documented for your pinned copy.
+The IRCA showcase uses a site-specific runtime for `modelsready`, `setDemoInteraction` and display anchor `faceSelection` / `minFaceAreaMm2`. These are outside the published SDK {{ site.data.webview_release.npm }}. See [release notes](/kicad-webview/docs/releases/) for published features and subsequent source improvements.
 
 The downloadable release uses [MPL-2.0](/kicad-webview/docs/license/); commercial use and integration need no individual approval. Keep its notices and matching-source link when distributing builds. The [source repository](https://github.com/wayri/kicad-webview) is public; input designs and third-party dependencies have separate terms.

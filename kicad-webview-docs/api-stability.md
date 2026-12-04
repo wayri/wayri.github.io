@@ -1,15 +1,17 @@
 ---
 layout: webview-docs
-title: API stability and 1.0 migration
+title: API stability and upgrades
 permalink: /kicad-webview/docs/api-stability/
 doc_section: api-stability
 ---
 
-# Core embed API 1.0
-
-KiCad WebView 1.0.0 establishes the documented core embed API as version `1.0`. Use the package entry points and shipped declarations; internal renderer globals, source-module internals and generated chunk filenames are not public contracts.
+KiCad WebView **{{ site.data.webview_release.npm }}** is the published SDK release covered by this guide. Its stable core embed contract is **1.0**, reported by `EMBED_API_VERSION`. For integrations, pin the SDK version and use the [public package entry points and declarations](/kicad-webview/docs/api/). The [website API reference](https://wayri.github.io/kicad-webview/docs/api/) includes browser examples. Renderer internals and generated chunk names can change between releases.
 
 Within 1.x, removing or incompatibly changing a documented stable method, option, event or typed core export requires a new major version. Minor releases can add backward-compatible capabilities; patch releases can correct bugs. Rendering fidelity, diagnostics and bounded input validation can improve without preserving an earlier incorrect picture or accepting malformed files.
+
+## Upgrading from 1.0 or 1.1
+
+The core contract remains `1.0`. Version 1.2.7 includes project review panels, compact hierarchy navigation, and support for saved worksheet templates and PCB outlines. The full entry exposes `attachReviewPanel` and `parseReview`. Standalone HTML supports read-only review data. A writable host provides its own send adapter. See the [review API](/kicad-webview/docs/api-utilities/#review-comments) and [worksheet and outline API](/kicad-webview/docs/api-viewer/#worksheets-and-pcb-outlines).
 
 ## Upgrading from 0.8.0
 
@@ -17,7 +19,7 @@ Within 1.x, removing or incompatibly changing a documented stable method, option
 - Existing `Viewer` / `KiCadViewer`, `ProjectViewer`, custom-element and iframe integrations retain their current method signatures. `setExplode` / `getExplode` remain compatibility aliases for `setExpand` / `getExpand`.
 - Saved view-state and retained-result schema versions are unchanged. Restore operations still validate their source identities and hashes; a package upgrade does not authorize guessed cross-project matches.
 - Balanced rendering caps its framebuffer at two million pixels, or one million on constrained devices. Photoreal Fast caps at one million to retain its memory ceiling while smoothing resolved color with SMAA. Low renders directly. Pixel limits are allocation policies, not FPS guarantees.
-- In assembled and expanded Dim net focus, matching vias stay gold; unrelated copper, all model bodies and structures become gray/translucent. Clear restores original materials and colors. Net and pad selection retain the 3D camera. Explicit part focus and Bright/Isolate styles remain available.
+- In expanded Dim net focus, matching vias stay gold and unrelated vias become gray/translucent. Clear restores original materials and colors. Assembled-board plating and explicit Bright/Isolate styles remain available.
 
 ## Experimental and host-specific surfaces
 
@@ -30,3 +32,21 @@ Native file compatibility and numerical visualization remain bounded by their do
 Classic scripts, ES modules, the lightweight entry point, iframes and self-contained HTML remain available. Node.js is a development/build requirement, not a requirement for website visitors. Pin a package version or host an exact reviewed bundle, keep its source revision and legal notices, and verify CDN bytes after publication.
 
 MPL-2.0 permits free use, including commercially. Paid integration, customization, maintenance and support are optional. Hardware examples and third-party model assets retain separate terms and attribution.
+
+
+## Layer presets, saved views and expansion
+
+The core API identifier remains `1.0`. Layer preset/state types add `overview` and `preset`; manual edits, focus, restore and source replacement clear explicit preset state. Overview is offered only for 2D PCB.
+
+Saved views add optional schematic `instancePath` and 3D `expand`. Old links without these fields retain their prior behavior. Forward the fourth restore callback argument when resolving files:
+
+```js
+await restoreViewState(viewers, state, {
+  openFile: (index, path, signal, options) =>
+    viewers[index].openFile(path, {signal, ...options})
+});
+```
+
+`setExpand(amount)` remains animated. The additive `{animate:false}` option immediately restores a pose and cancels pending expansion frames. Read-only memory counters are available through `getRenderStats()`; they are renderer estimates/counters, not total process memory. Input acceptance ceilings are unchanged.
+
+For version-pinned browser URLs and installation examples, see the [quick start](https://wayri.github.io/kicad-webview/docs/quick-start/). Subsequent source changes and site-specific demo controls have their own compatibility boundaries.

@@ -16,6 +16,10 @@ description: KiCad WebView release notes, WayriCAD saved results, layer inspecti
 - Layout defers net labels and reuses a bounded render frame during dense pan and zoom. Portable reviews support saved location links across schematic, PCB and 3D views.
 - [PCB viewer comparison](/kicad-webview/docs/performance/#layout-comparison) · [Jumperless zoom and pinch results](/kicad-webview/docs/performance/#benchmarks) · [Interactive board](/assets/demos/jumperless.html) · [Pinned CDN links](/kicad-webview/docs/quick-start/#verified-cdn-builds) · [GitHub release and ZIP](https://github.com/wayri/kicad-webview/releases/tag/v1.2.7)
 
+[API reference](/kicad-webview/docs/api/) and [upgrade guide](/kicad-webview/docs/api-stability/) cover the published package. The [worksheet and outline demo](/assets/demos/worksheets.html) shows saved drawing templates and PCB outlines.
+
+The [current-source benchmark](/kicad-webview/docs/performance/#layout-comparison) reports the adaptive wheel redraw and dense-board memory work separately from the 1.2.7 row. The compact toolbar and popup positioning on the IRCA showcase are website changes.
+
 ## 1.2.4 — WebGL2 instanced SDF + stencil 2D engine, O(1) cross-selection and neutral-graphite chrome
 
 **Historical 1.2.4 release.** These WebGL2 measurements describe the earlier build.
