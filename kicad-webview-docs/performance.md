@@ -1,10 +1,29 @@
 ---
 layout: webview-docs
-title: "PCB viewer benchmarks and 3D performance"
-description: "Compare KiCad WebView 1.2.7, KiCanvas, Huaqiu ECAD Viewer and Prism on KERO and Marble. See PCB load and zoom timings plus separate 3D touch tests."
+title: "KiCad PCB Viewer Benchmarks | WebView, KiCanvas and Prism"
+description: "Compare PCB load time, zoom response, GPU draw time and RAM across KiCad WebView, KiCanvas, Huaqiu ECAD Viewer and KiCad Prism on three boards."
 permalink: /kicad-webview/docs/performance/
 doc_section: performance
 ---
+
+{% assign matrix = site.data.webview_layout_benchmark %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": {{ '/kicad-webview/docs/performance/#layout-dataset' | absolute_url | jsonify }},
+  "name": "KiCad PCB Layout viewer benchmark",
+  "description": {{ page.description | jsonify }},
+  "url": {{ '/kicad-webview/docs/performance/#layout-comparison' | absolute_url | jsonify }},
+  "creator": {"@type": "Person", "name": {{ site.author | jsonify }}},
+  "distribution": {
+    "@type": "DataDownload",
+    "encodingFormat": "application/json",
+    "contentUrl": {{ matrix.raw | jsonify }}
+  },
+  "citation": {{ matrix.method | jsonify }}
+}
+</script>
 
 {% include webview-layout-comparison.html %}
 

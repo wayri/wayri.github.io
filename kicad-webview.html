@@ -1,7 +1,8 @@
 ---
 layout: product
-title: "KiCad WebView | Embed an interactive KiCad PCB and schematic viewer"
-description: "Embed interactive KiCad schematics, PCB layouts and 3D boards with the open-source JavaScript SDK. Try mobile embeds and direct CDN scripts. Compare PCB viewer performance with KiCanvas, ECAD Viewer and Prism."
+title: "KiCad WebView | Embeddable KiCad PCB, Schematic and 3D Viewer"
+description: "Embed interactive KiCad schematics, PCB layouts, 3D boards and Gerbers. Try live demos or use the open-source viewer with npm, a CDN script or an iframe."
+image: /assets/demos/irca/assembly-preview.png
 permalink: /kicad-webview/
 ---
 
@@ -15,6 +16,17 @@ permalink: /kicad-webview/
   "url": {{ page.url | absolute_url | jsonify }},
   "softwareVersion": {{ site.data.webview_release.npm | jsonify }},
   "applicationCategory": "DesignApplication",
+  "image": {{ page.image | absolute_url | jsonify }},
+  "creator": {"@type": "Person", "name": {{ site.author | jsonify }}},
+  "featureList": [
+    "Interactive KiCad schematic, PCB layout and 3D embeds",
+    "Gerber and Excellon viewing",
+    "npm, CDN and standalone HTML distribution"
+  ],
+  "sameAs": [
+    "https://github.com/wayri/kicad-webview",
+    "https://www.npmjs.com/package/@wayrisignals/kicad-webview"
+  ],
   "operatingSystem": "Web browser",
   "isAccessibleForFree": true,
   "license": "https://www.mozilla.org/MPL/2.0/",
@@ -319,30 +331,3 @@ await viewer.load('https://wayri.github.io/assets/demos/public-hardware/olimex-p
 <script src="{{ '/assets/js/webview-capability-gallery.js' | relative_url }}?v=110-release" defer></script>
 
 <script src="{{ '/assets/js/webview-bom-panel.js' | relative_url }}" defer></script>
-
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "@id": "https://wayri.github.io/kicad-webview/#software",
-  "name": "KiCad WebView",
-  "description": "Self-hosted JavaScript SDK and portable HTML viewer for embedding interactive KiCad designs.",
-  "url": "https://wayri.github.io/kicad-webview/",
-  "applicationCategory": "EngineeringApplication",
-  "featureList": [
-    "Interactive schematic, PCB layout and 3D embeds",
-    "Gerber and Excellon viewing",
-    "npm, CDN and standalone HTML distribution"
-  ],
-  "creator": {
-    "@type": "Person",
-    "name": "Yawar Badri",
-    "url": "https://wayri.github.io/about/"
-  },
-  "sameAs": [
-    "https://github.com/wayri/kicad-webview",
-    "https://www.npmjs.com/package/@wayrisignals/kicad-webview"
-  ]
-}
-</script>

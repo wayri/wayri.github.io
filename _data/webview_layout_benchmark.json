@@ -1,0 +1,159 @@
+{
+  "trials": 45,
+  "source_revision": "d80c5bfa501d03a7e62e8e8e5f8986bd894a7f54",
+  "report": "https://github.com/wayri/kicad-webview/blob/d80c5bfa501d03a7e62e8e8e5f8986bd894a7f54/docs/benchmarks/webview-layout-trials.md",
+  "method": "https://github.com/wayri/kicad-webview/blob/d80c5bfa501d03a7e62e8e8e5f8986bd894a7f54/docs/RENDERER-COMPARISON.md#complete-layout-matrix",
+  "raw": "https://raw.githubusercontent.com/wayri/kicad-webview/d80c5bfa501d03a7e62e8e8e5f8986bd894a7f54/docs/benchmarks/webview-layout-matrix.json",
+  "boards": [
+    {
+      "name": "KERO Encoder",
+      "rows": [
+        {
+          "name": "WebView optimized candidate",
+          "ready": "207 ms",
+          "wheel": "23.7 ms",
+          "final_draw": "107 ms",
+          "js_heap": "10.1 MiB",
+          "peak_ram": "800.8 MiB",
+          "final_gpu": "2.86 ms"
+        },
+        {
+          "name": "WebView 1.2.7",
+          "ready": "191 ms",
+          "wheel": "16.9 ms",
+          "final_draw": "143 ms",
+          "js_heap": "10.1 MiB",
+          "peak_ram": "827.7 MiB",
+          "final_gpu": "0.71 ms"
+        },
+        {
+          "name": "KiCanvas",
+          "ready": "305 ms",
+          "wheel": "17.4 ms",
+          "final_draw": "17 ms",
+          "js_heap": "5.0 MiB",
+          "peak_ram": "807.0 MiB",
+          "final_gpu": "0.39 ms"
+        },
+        {
+          "name": "Huaqiu ECAD Viewer SDK",
+          "ready": "170 ms",
+          "wheel": "17.3 ms",
+          "final_draw": "11 ms",
+          "js_heap": "7.2 MiB",
+          "peak_ram": "847.2 MiB",
+          "final_gpu": "0.83 ms"
+        },
+        {
+          "name": "KiCad Prism browser engine",
+          "ready": "267 ms",
+          "wheel": "17.5 ms",
+          "final_draw": "10 ms",
+          "js_heap": "9.0 MiB",
+          "peak_ram": "901.0 MiB",
+          "final_gpu": "0.91 ms"
+        }
+      ]
+    },
+    {
+      "name": "OLIMEX ESP32-P4-DevKit Rev D1",
+      "rows": [
+        {
+          "name": "WebView optimized candidate",
+          "ready": "356 ms",
+          "wheel": "16.9 ms",
+          "final_draw": "105 ms",
+          "js_heap": "23.9 MiB",
+          "peak_ram": "954.4 MiB",
+          "final_gpu": "3.83 ms"
+        },
+        {
+          "name": "WebView 1.2.7",
+          "ready": "401 ms",
+          "wheel": "16.9 ms",
+          "final_draw": "140 ms",
+          "js_heap": "23.9 MiB",
+          "peak_ram": "917.0 MiB",
+          "final_gpu": "2.41 ms"
+        },
+        {
+          "name": "KiCanvas",
+          "ready": "670 ms",
+          "wheel": "17.5 ms",
+          "final_draw": "17 ms",
+          "js_heap": "10.4 MiB",
+          "peak_ram": "995.0 MiB",
+          "final_gpu": "3.42 ms"
+        },
+        {
+          "name": "Huaqiu ECAD Viewer SDK",
+          "ready": "449 ms",
+          "wheel": "17.3 ms",
+          "final_draw": "13 ms",
+          "js_heap": "11.6 MiB",
+          "peak_ram": "952.9 MiB",
+          "final_gpu": "2.00 ms"
+        },
+        {
+          "name": "KiCad Prism browser engine",
+          "ready": "483 ms",
+          "wheel": "16.9 ms",
+          "final_draw": "9 ms",
+          "js_heap": "20.6 MiB",
+          "peak_ram": "967.4 MiB",
+          "final_gpu": "2.80 ms"
+        }
+      ]
+    },
+    {
+      "name": "Berkeley Lab Marble",
+      "rows": [
+        {
+          "name": "WebView optimized candidate",
+          "ready": "2.38 s",
+          "wheel": "16.9 ms",
+          "final_draw": "107 ms",
+          "js_heap": "204.2 MiB",
+          "peak_ram": "1590.3 MiB",
+          "final_gpu": "11.47 ms"
+        },
+        {
+          "name": "WebView 1.2.7",
+          "ready": "2.06 s",
+          "wheel": "17 ms",
+          "final_draw": "294 ms",
+          "js_heap": "256.6 MiB",
+          "peak_ram": "1699.9 MiB",
+          "final_gpu": "12.59 ms"
+        },
+        {
+          "name": "KiCanvas",
+          "ready": "8.06 s",
+          "wheel": "18 ms",
+          "final_draw": "12 ms",
+          "js_heap": "97.5 MiB",
+          "peak_ram": "1787.5 MiB",
+          "final_gpu": "13.96 ms"
+        },
+        {
+          "name": "Huaqiu ECAD Viewer SDK",
+          "ready": "7.22 s",
+          "wheel": "17.4 ms",
+          "final_draw": "13 ms",
+          "js_heap": "94.5 MiB",
+          "peak_ram": "1737.2 MiB",
+          "final_gpu": "17.05 ms"
+        },
+        {
+          "name": "KiCad Prism browser engine",
+          "ready": "2.94 s",
+          "wheel": "17.7 ms",
+          "final_draw": "14 ms",
+          "js_heap": "100.2 MiB",
+          "peak_ram": "2243.2 MiB",
+          "final_gpu": "20.91 ms"
+        }
+      ]
+    }
+  ]
+}
