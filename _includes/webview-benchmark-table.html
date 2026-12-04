@@ -1,0 +1,11 @@
+<div role="region" aria-label="{{ include.label | escape }}" tabindex="0" style="max-width:100%;overflow:auto">
+  <table>
+    <caption>{{ include.label | escape }}</caption>
+    <thead><tr>{% for heading in include.headings %}<th scope="col">{{ heading | escape }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for row in include.rows %}
+      <tr>{% for value in row %}{% if forloop.first %}<th scope="row">{{ value | escape }}</th>{% else %}<td>{{ value | escape }}</td>{% endif %}{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>

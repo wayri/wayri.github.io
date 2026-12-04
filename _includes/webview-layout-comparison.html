@@ -1,29 +1,47 @@
 {% assign comparison = site.data.webview_layout_benchmark %}
+{% assign show_detail = false %}
+{% if page.doc_section == 'performance' %}{% assign show_detail = true %}{% endif %}
 <section id="layout-comparison" class="wv-section" aria-labelledby="layout-comparison-title">
   <div class="wv-section-heading">
     <div><h2 id="layout-comparison-title">KiCad PCB viewer benchmarks</h2></div>
     <p>{{ comparison.trials }} trials on KERO, OLIMEX and Marble compare two WebView builds, KiCanvas, Huaqiu ECAD Viewer and KiCad Prism.</p>
   </div>
-  <p><a href="{{ comparison.report }}">See every trial and all metrics</a> · <a href="{{ comparison.raw }}">Download the raw benchmark data</a> · <a href="{{ comparison.method }}">Read the methodology</a></p>
-  {% for board in comparison.boards %}
-  <div role="region" aria-label="{{ board.name | escape }} benchmark results" tabindex="0" style="max-width:100%;overflow:auto">
-    <table>
-      <caption>{{ board.name | escape }} · Median of three trials per build</caption>
-      <thead><tr><th scope="col">Viewer</th><th scope="col">Ready</th><th scope="col">Wheel response p95</th><th scope="col">Final draw</th><th scope="col">JS heap</th><th scope="col">Sampled peak RAM</th><th scope="col">Final GPU draw</th></tr></thead>
-      <tbody>
-      {% for row in board.rows %}
-        <tr><th scope="row">{{ row.name | escape }}</th><td>{{ row.ready }}</td><td>{{ row.wheel }}</td><td>{{ row.final_draw }}</td><td>{{ row.js_heap }}</td><td>{{ row.peak_ram }}</td><td>{{ row.final_gpu }}</td></tr>
+  <p>
+    {% if show_detail %}
+      <a href="#layout-individual-trials">See individual trials</a>
+    {% else %}
+      <a href="{{ '/kicad-webview/docs/performance/#layout-comparison' | relative_url }}">See all metrics and individual trials</a>
+    {% endif %}
+    | <a href="{{ comparison.raw }}">Download the raw timing data</a> | <a href="{{ comparison.method }}">Read the methodology</a>
+  </p>
+  {% for item in comparison.sections %}
+    {% if forloop.first or show_detail %}
+      <h3>{{ item.title | escape }}</h3>
+      {% for board in item.groups %}
+        {% assign label = board.name | append: ' / ' | append: item.title | append: ' / median of three trials' %}
+        {% include webview-benchmark-table.html label=label headings=item.headings rows=board.rows %}
       {% endfor %}
-      </tbody>
-    </table>
-  </div>
+    {% endif %}
   {% endfor %}
-  <p>On Marble, the candidate took <strong>2.38 s</strong> to open the board versus <strong>2.06 s</strong> for the published WebView 1.2.7 build. The final post-zoom draw came <strong>107 ms</strong> after input versus <strong>294 ms</strong> on 1.2.7. KiCanvas finished drawing soonest at <strong>12 ms</strong>, and Huaqiu retained the least JavaScript heap at <strong>94.5 MiB</strong>.</p>
+  <p>{{ comparison.marble_summary | escape }}</p>
   <details>
     <summary>Test setup and metric definitions</summary>
     <p>The tests used identical local PCB inputs, each viewer's default layers and fit, and rotated trial order in headless Chrome 158 on Intel Arc 140T. Ready covers local load and the first draw followed by two animation frames. Wheel response measures input to the next animation frame. Final draw measures elapsed time from the last input to the final observed drawing call. Final GPU draw uses an asynchronous WebGL query.</p>
     <p>JavaScript heap was measured after garbage collection. Sampled peak RAM sums Chrome process working sets and can count shared pages more than once. The WebView candidate is a source build. The comparison uses the Huaqiu PCB SDK and Prism's raw-PCB browser engine. Prepared server bundles and physical phone performance have separate costs.</p>
-    <p><a href="{{ '/assets/demos/webview-1.2.7-layout-benchmark.json' | relative_url }}">Download the earlier two-board benchmark data</a></p>
+    <p><a href="{{ comparison.previous_report }}">Compare the earlier fixed-delay run</a> | <a href="{{ comparison.report }}">View the current trial report on GitHub</a></p>
   </details>
+  {% if show_detail %}
+    <h3 id="layout-individual-trials">All {{ comparison.trials }} individual PCB Layout trials</h3>
+    <p>Each board has three rounds in execution order. A dash marks an unmeasured value.</p>
+    {% for board in comparison.individualTrials %}
+      <details class="wv-benchmark-trials">
+        <summary>{{ board.name | escape }} (15 trials)</summary>
+        {% for item in board.groups %}
+          {% assign label = board.name | append: ' / ' | append: item.title | append: ' / individual trials' %}
+          {% include webview-benchmark-table.html label=label headings=item.headings rows=item.rows %}
+        {% endfor %}
+      </details>
+    {% endfor %}
+  {% endif %}
   <p><a href="#benchmarks">See separate WebView 3D zoom and pinch tests</a></p>
 </section>
