@@ -14,7 +14,7 @@ description: KiCad WebView release notes, WayriCAD saved results, layer inspecti
 
 - Dense 3D net inspection keeps selected copper visible during wheel zoom and touch pinch. Clearing the selection restores the configured post-processing preset.
 - Layout defers net labels and reuses a bounded render frame during dense pan and zoom. Portable reviews support saved location links across schematic, PCB and 3D views.
-- [Jumperless zoom and pinch results](/kicad-webview/docs/performance/) · [Interactive board](/assets/demos/jumperless.html) · [Pinned CDN links](/kicad-webview/docs/quick-start/#verified-cdn-builds) · [GitHub release and ZIP](https://github.com/wayri/kicad-webview/releases/tag/v1.2.7)
+- [PCB viewer comparison](/kicad-webview/docs/performance/#layout-comparison) · [Jumperless zoom and pinch results](/kicad-webview/docs/performance/#benchmarks) · [Interactive board](/assets/demos/jumperless.html) · [Pinned CDN links](/kicad-webview/docs/quick-start/#verified-cdn-builds) · [GitHub release and ZIP](https://github.com/wayri/kicad-webview/releases/tag/v1.2.7)
 
 ## 1.2.4 — WebGL2 instanced SDF + stencil 2D engine, O(1) cross-selection and neutral-graphite chrome
 

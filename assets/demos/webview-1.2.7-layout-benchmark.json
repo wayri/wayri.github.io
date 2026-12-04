@@ -1,0 +1,323 @@
+{
+  "release": "1.2.7",
+  "date": "2026-12-05",
+  "runtime": "Headless Chrome 158.0.8127.107, Intel Arc 140T, ANGLE D3D11",
+  "viewport": {
+    "width": 1280,
+    "height": 760,
+    "devicePixelRatio": 1
+  },
+  "method": "Same local board bytes, HTTP cache disabled, default viewer layers and fit, three runs with rotated viewer order. Alternating wheel deltas of ±32 CSS pixels with at least 28 ms between submissions. Last draw observed within 650 ms of the end of the wheel sequence.",
+  "driver": "https://github.com/wayri/kicad-webview/blob/v1.2.7/scripts/benchmark-browser-viewers.mjs",
+  "driverChanges": "D3D11 hardware instead of SwiftShader, rotated engine order, verified drawing activity and renderer identity.",
+  "fixtures": {
+    "kero": {
+      "name": "KERO Encoder",
+      "sourceRevision": "7be8fef589bc28eee149323e3790ef95b0873032",
+      "bytes": 726156,
+      "sha256": "08437dcfd8f304786d4f3444a26bd56c443661ea22bd25d69c3900906c6ef109",
+      "wheelEventsPerTrial": 16
+    },
+    "marble": {
+      "name": "Berkeley Lab Marble",
+      "sourceRevision": "a426777d92c0f22a546d4740b419a3937e0c1f90",
+      "bytes": 44059775,
+      "sha256": "482850dbaaef9157e2e98af765a3c0d4d9c9f800daae224a54bf10e0621f52b0",
+      "wheelEventsPerTrial": 8
+    }
+  },
+  "engines": {
+    "candidate": {
+      "name": "WebView 1.2.7",
+      "source": "https://www.npmjs.com/package/@wayrisignals/kicad-webview/v/1.2.7",
+      "sha256": "5b20d6d2e0363dfaae6376e1999dbada81dea4e304321a6ed544a880e62c1c5f"
+    },
+    "kicanvas": {
+      "name": "KiCanvas",
+      "source": "https://kicanvas.org/embedding/",
+      "sha256": "ca910f25276c3efb9aacb3a5d6341d4d9af4736d4c875fb0440d2cc856865ab7"
+    },
+    "huaqiu": {
+      "name": "Huaqiu ECAD Viewer SDK 0.2.6",
+      "source": "https://github.com/Huaqiu-Electronics/ecad-viewer",
+      "parserVersion": "0.1.1"
+    },
+    "prism": {
+      "name": "KiCad Prism browser engine",
+      "source": "https://github.com/krishna-swaroop/KiCAD-Prism/blob/d262236964c3f754d17494213ddfc7f04654c45d/frontend/public/ecad-viewer.manifest.json",
+      "sourceRevision": "d262236964c3f754d17494213ddfc7f04654c45d"
+    }
+  },
+  "trials": [
+    {
+      "name": "candidate",
+      "fixture": "kero",
+      "trial": 0,
+      "readyMs": 772,
+      "backend": "WebGL2",
+      "wheelEvents": 16,
+      "nextFrameMedianMs": 8.9,
+      "nextFrameP95Ms": 9.5,
+      "framesWithDrawCalls": 17,
+      "lastObservableDrawAfterWheelMs": 137
+    },
+    {
+      "name": "kicanvas",
+      "fixture": "kero",
+      "trial": 0,
+      "readyMs": 365,
+      "wheelEvents": 16,
+      "nextFrameMedianMs": 8.9,
+      "nextFrameP95Ms": 16.2,
+      "framesWithDrawCalls": 16,
+      "lastObservableDrawAfterWheelMs": 10
+    },
+    {
+      "name": "huaqiu",
+      "fixture": "kero",
+      "trial": 0,
+      "readyMs": 370,
+      "wheelEvents": 16,
+      "nextFrameMedianMs": 8.9,
+      "nextFrameP95Ms": 15.1,
+      "framesWithDrawCalls": 16,
+      "lastObservableDrawAfterWheelMs": 11
+    },
+    {
+      "name": "prism",
+      "fixture": "kero",
+      "trial": 0,
+      "readyMs": 661,
+      "wheelEvents": 16,
+      "nextFrameMedianMs": 8.8,
+      "nextFrameP95Ms": 16.7,
+      "framesWithDrawCalls": 17,
+      "lastObservableDrawAfterWheelMs": 9
+    },
+    {
+      "name": "kicanvas",
+      "fixture": "kero",
+      "trial": 1,
+      "readyMs": 404,
+      "wheelEvents": 16,
+      "nextFrameMedianMs": 9.2,
+      "nextFrameP95Ms": 18.4,
+      "framesWithDrawCalls": 16,
+      "lastObservableDrawAfterWheelMs": 17
+    },
+    {
+      "name": "huaqiu",
+      "fixture": "kero",
+      "trial": 1,
+      "readyMs": 323,
+      "wheelEvents": 16,
+      "nextFrameMedianMs": 8.3,
+      "nextFrameP95Ms": 15.8,
+      "framesWithDrawCalls": 16,
+      "lastObservableDrawAfterWheelMs": 11
+    },
+    {
+      "name": "prism",
+      "fixture": "kero",
+      "trial": 1,
+      "readyMs": 534,
+      "wheelEvents": 16,
+      "nextFrameMedianMs": 9.1,
+      "nextFrameP95Ms": 18.1,
+      "framesWithDrawCalls": 17,
+      "lastObservableDrawAfterWheelMs": 16
+    },
+    {
+      "name": "candidate",
+      "fixture": "kero",
+      "trial": 1,
+      "readyMs": 362,
+      "backend": "WebGL2",
+      "wheelEvents": 16,
+      "nextFrameMedianMs": 8.6,
+      "nextFrameP95Ms": 16.2,
+      "framesWithDrawCalls": 17,
+      "lastObservableDrawAfterWheelMs": 141
+    },
+    {
+      "name": "huaqiu",
+      "fixture": "kero",
+      "trial": 2,
+      "readyMs": 320,
+      "wheelEvents": 16,
+      "nextFrameMedianMs": 8.1,
+      "nextFrameP95Ms": 12.5,
+      "framesWithDrawCalls": 16,
+      "lastObservableDrawAfterWheelMs": 13
+    },
+    {
+      "name": "prism",
+      "fixture": "kero",
+      "trial": 2,
+      "readyMs": 613,
+      "wheelEvents": 16,
+      "nextFrameMedianMs": 8.9,
+      "nextFrameP95Ms": 15.4,
+      "framesWithDrawCalls": 17,
+      "lastObservableDrawAfterWheelMs": 15
+    },
+    {
+      "name": "candidate",
+      "fixture": "kero",
+      "trial": 2,
+      "readyMs": 303,
+      "backend": "WebGL2",
+      "wheelEvents": 16,
+      "nextFrameMedianMs": 8.3,
+      "nextFrameP95Ms": 15.4,
+      "framesWithDrawCalls": 17,
+      "lastObservableDrawAfterWheelMs": 143
+    },
+    {
+      "name": "kicanvas",
+      "fixture": "kero",
+      "trial": 2,
+      "readyMs": 353,
+      "wheelEvents": 16,
+      "nextFrameMedianMs": 9.1,
+      "nextFrameP95Ms": 16.3,
+      "framesWithDrawCalls": 16,
+      "lastObservableDrawAfterWheelMs": 10
+    },
+    {
+      "name": "candidate",
+      "fixture": "marble",
+      "trial": 0,
+      "readyMs": 2994,
+      "backend": "WebGL2",
+      "wheelEvents": 8,
+      "nextFrameMedianMs": 14.8,
+      "nextFrameP95Ms": 17.1,
+      "framesWithDrawCalls": 9,
+      "lastObservableDrawAfterWheelMs": 301
+    },
+    {
+      "name": "kicanvas",
+      "fixture": "marble",
+      "trial": 0,
+      "readyMs": 15661,
+      "wheelEvents": 8,
+      "nextFrameMedianMs": 8.2,
+      "nextFrameP95Ms": 10.9,
+      "framesWithDrawCalls": 8,
+      "lastObservableDrawAfterWheelMs": 10
+    },
+    {
+      "name": "huaqiu",
+      "fixture": "marble",
+      "trial": 0,
+      "readyMs": 13958,
+      "wheelEvents": 8,
+      "nextFrameMedianMs": 9.1,
+      "nextFrameP95Ms": 16.3,
+      "framesWithDrawCalls": 8,
+      "lastObservableDrawAfterWheelMs": 8
+    },
+    {
+      "name": "prism",
+      "fixture": "marble",
+      "trial": 0,
+      "readyMs": 5251,
+      "wheelEvents": 8,
+      "nextFrameMedianMs": 10,
+      "nextFrameP95Ms": 475,
+      "framesWithDrawCalls": 9,
+      "lastObservableDrawAfterWheelMs": 10
+    },
+    {
+      "name": "kicanvas",
+      "fixture": "marble",
+      "trial": 1,
+      "readyMs": 15668,
+      "wheelEvents": 8,
+      "nextFrameMedianMs": 7.7,
+      "nextFrameP95Ms": 14,
+      "framesWithDrawCalls": 8,
+      "lastObservableDrawAfterWheelMs": 4
+    },
+    {
+      "name": "huaqiu",
+      "fixture": "marble",
+      "trial": 1,
+      "readyMs": 13945,
+      "wheelEvents": 8,
+      "nextFrameMedianMs": 9.2,
+      "nextFrameP95Ms": 28.3,
+      "framesWithDrawCalls": 8,
+      "lastObservableDrawAfterWheelMs": 9
+    },
+    {
+      "name": "prism",
+      "fixture": "marble",
+      "trial": 1,
+      "readyMs": 6111,
+      "wheelEvents": 8,
+      "nextFrameMedianMs": 9.1,
+      "nextFrameP95Ms": 16.6,
+      "framesWithDrawCalls": 9,
+      "lastObservableDrawAfterWheelMs": 3
+    },
+    {
+      "name": "candidate",
+      "fixture": "marble",
+      "trial": 1,
+      "readyMs": 4122,
+      "backend": "WebGL2",
+      "wheelEvents": 8,
+      "nextFrameMedianMs": 9.6,
+      "nextFrameP95Ms": 18.3,
+      "framesWithDrawCalls": 9,
+      "lastObservableDrawAfterWheelMs": 298
+    },
+    {
+      "name": "huaqiu",
+      "fixture": "marble",
+      "trial": 2,
+      "readyMs": 14705,
+      "wheelEvents": 8,
+      "nextFrameMedianMs": 7,
+      "nextFrameP95Ms": 10.7,
+      "framesWithDrawCalls": 8,
+      "lastObservableDrawAfterWheelMs": 9
+    },
+    {
+      "name": "prism",
+      "fixture": "marble",
+      "trial": 2,
+      "readyMs": 5754,
+      "wheelEvents": 8,
+      "nextFrameMedianMs": 9.1,
+      "nextFrameP95Ms": 16.4,
+      "framesWithDrawCalls": 9,
+      "lastObservableDrawAfterWheelMs": 8
+    },
+    {
+      "name": "candidate",
+      "fixture": "marble",
+      "trial": 2,
+      "readyMs": 4445,
+      "backend": "WebGL2",
+      "wheelEvents": 8,
+      "nextFrameMedianMs": 8,
+      "nextFrameP95Ms": 109.8,
+      "framesWithDrawCalls": 9,
+      "lastObservableDrawAfterWheelMs": 372
+    },
+    {
+      "name": "kicanvas",
+      "fixture": "marble",
+      "trial": 2,
+      "readyMs": 16369,
+      "wheelEvents": 8,
+      "nextFrameMedianMs": 9.5,
+      "nextFrameP95Ms": 14.4,
+      "framesWithDrawCalls": 8,
+      "lastObservableDrawAfterWheelMs": 10
+    }
+  ]
+}

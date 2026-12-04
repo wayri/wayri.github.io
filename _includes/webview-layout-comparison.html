@@ -1,0 +1,39 @@
+<section id="layout-comparison" class="wv-section" aria-labelledby="layout-comparison-title">
+  <div class="wv-section-heading">
+    <div><h2 id="layout-comparison-title">PCB viewer benchmark</h2></div>
+    <p>KiCad WebView 1.2.7, KiCanvas, Huaqiu ECAD Viewer and KiCad Prism on the same two KiCad boards.</p>
+  </div>
+  <div role="region" aria-label="KERO Encoder benchmark results" tabindex="0" style="max-width:100%;overflow:auto">
+    <table>
+      <caption>KERO Encoder · 726,156 bytes</caption>
+      <thead><tr><th scope="col">Viewer</th><th scope="col">Ready</th><th scope="col">Wheel p95</th><th scope="col">Final draw</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://www.npmjs.com/package/@wayrisignals/kicad-webview/v/1.2.7">WebView 1.2.7</a></th><td>362 ms</td><td>15.4 ms</td><td>141 ms</td></tr>
+        <tr><th scope="row"><a href="https://kicanvas.org/embedding/">KiCanvas</a></th><td>365 ms</td><td>16.3 ms</td><td>10 ms</td></tr>
+        <tr><th scope="row"><a href="https://github.com/Huaqiu-Electronics/ecad-viewer">Huaqiu ECAD Viewer SDK 0.2.6</a></th><td>323 ms</td><td>15.1 ms</td><td>11 ms</td></tr>
+        <tr><th scope="row"><a href="https://github.com/krishna-swaroop/KiCAD-Prism/blob/d262236964c3f754d17494213ddfc7f04654c45d/frontend/public/ecad-viewer.manifest.json">KiCad Prism browser engine</a></th><td>613 ms</td><td>16.7 ms</td><td>15 ms</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div role="region" aria-label="Berkeley Lab Marble benchmark results" tabindex="0" style="max-width:100%;overflow:auto">
+    <table>
+      <caption>Berkeley Lab Marble · 44,059,775 bytes</caption>
+      <thead><tr><th scope="col">Viewer</th><th scope="col">Ready</th><th scope="col">Wheel p95</th><th scope="col">Final draw</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://www.npmjs.com/package/@wayrisignals/kicad-webview/v/1.2.7">WebView 1.2.7</a></th><td>4.12 s</td><td>18.3 ms</td><td>301 ms</td></tr>
+        <tr><th scope="row"><a href="https://kicanvas.org/embedding/">KiCanvas</a></th><td>15.67 s</td><td>14.0 ms</td><td>10 ms</td></tr>
+        <tr><th scope="row"><a href="https://github.com/Huaqiu-Electronics/ecad-viewer">Huaqiu ECAD Viewer SDK 0.2.6</a></th><td>13.96 s</td><td>16.3 ms</td><td>9 ms</td></tr>
+        <tr><th scope="row"><a href="https://github.com/krishna-swaroop/KiCAD-Prism/blob/d262236964c3f754d17494213ddfc7f04654c45d/frontend/public/ecad-viewer.manifest.json">KiCad Prism browser engine</a></th><td>5.75 s</td><td>16.6 ms</td><td>8 ms</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>WebView reached the first Marble view in <strong>4.12 s</strong>, the shortest median in this test. Huaqiu reached the first KERO view fastest at <strong>323 ms</strong>. WebView’s final observed draw arrived later after wheel input on both boards.</p>
+  <p><strong>Ready</strong> measures viewer initialization, the local board load, and the first drawing plus two animation frames. <strong>Wheel p95</strong> is the time from a wheel input to the next animation frame, reported as the median of each run’s p95. <strong>Final draw</strong> is the time from the last wheel input to the final observed drawing call. Lower times are better.</p>
+  <details>
+    <summary>Test setup and limits</summary>
+    <p>Measured December 5, 2026 with Chrome 158, ANGLE D3D11 and Intel Arc 140T in a 1280 × 760 desktop viewport at DPR 1. Three runs per board and viewer in rotated order, with each engine’s default layer visibility and fit. All four viewers read identical local KiCad PCB bytes with HTTP caching disabled. The driver sent 16 wheel inputs on KERO and eight on Marble.</p>
+    <p>This test covers browser-only PCB Layout. Huaqiu used its interactive PCB SDK and KiCad parser. Prism used its pinned raw-PCB browser runtime. Hosted conversions or prepared design bundles, 3D, GPU completion, phone performance and total RAM are outside these measurements.</p>
+    <p><a href="{{ '/assets/demos/webview-1.2.7-layout-benchmark.json' | relative_url }}">Trial data and input checksums</a> · <a href="https://github.com/wayri/kicad-webview/blob/v1.2.7/scripts/benchmark-browser-viewers.mjs">Benchmark driver</a> · <a href="https://github.com/wayri/kicad-webview/blob/v1.2.7/docs/RENDERER-COMPARISON.md#scope-and-reproduction">Engine versions and setup</a></p>
+  </details>
+  <p><a href="#benchmarks">See the separate WebView 3D zoom and pinch tests</a></p>
+</section>

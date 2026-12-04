@@ -1,7 +1,7 @@
 ---
 layout: product
 title: "KiCad WebView | Embed an interactive KiCad PCB and schematic viewer"
-description: "Embed interactive KiCad schematics, PCB layouts and 3D boards with the open-source JavaScript SDK. Try mobile embeds, direct CDN scripts and 3D performance demos."
+description: "Embed interactive KiCad schematics, PCB layouts and 3D boards with the open-source JavaScript SDK. Try mobile embeds and direct CDN scripts. Compare PCB viewer performance with KiCanvas, ECAD Viewer and Prism."
 permalink: /kicad-webview/
 ---
 
@@ -30,7 +30,7 @@ permalink: /kicad-webview/
         <p class="wv-hero-tagline">Embed interactive KiCad designs.</p>
         <p class="wv-lead">Use KiCad WebView to embed interactive schematics, PCB layouts, and selectable 3D assemblies in websites and documentation. Load saved KiCad files with the JavaScript SDK, or export a standalone HTML viewer.</p>
         {% include software-release.html product='webview' compact=true %}
-        <nav class="wv-actions" aria-label="KiCad WebView actions"><a class="wv-action" href="#agentic-workflows"><i class="fa-solid fa-robot" aria-hidden="true"></i> Agentic workflows ↓</a><a class="wv-action" href="#wayricad-results">WayriCAD results ↓</a><a class="wv-action" href="#release-021">Inspection controls ↓</a><a class="wv-action" href="#capability-demos">Demo panels ↓</a><a class="wv-action" href="#benchmarks">3D performance ↓</a><a class="wv-action" href="https://github.com/wayri/kicad-webview"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub source ↗</a><a class="wv-action wv-action-primary" href="#workspace"><i class="fa-solid fa-table-columns" aria-hidden="true"></i> Advanced workspace <span aria-hidden="true">↓</span></a><a class="wv-action" href="#embed"><i class="fa-solid fa-code" aria-hidden="true"></i> Embed it yourself <span aria-hidden="true">↓</span></a><a class="wv-action" href="{{ '/kicad-webview/docs/' | relative_url }}"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Documentation</a><a class="wv-action" href="#distribution"><i class="fa-solid fa-download" aria-hidden="true"></i> Downloads &amp; integration <span aria-hidden="true">↓</span></a><a class="wv-action" href="#licensing"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Licensing <span aria-hidden="true">↓</span></a></nav>
+        <nav class="wv-actions" aria-label="KiCad WebView actions"><a class="wv-action" href="#agentic-workflows"><i class="fa-solid fa-robot" aria-hidden="true"></i> Agentic workflows ↓</a><a class="wv-action" href="#wayricad-results">WayriCAD results ↓</a><a class="wv-action" href="#release-021">Inspection controls ↓</a><a class="wv-action" href="#capability-demos">Demo panels ↓</a><a class="wv-action" href="#layout-comparison">Compare PCB viewers ↓</a><a class="wv-action" href="#benchmarks">3D performance ↓</a><a class="wv-action" href="https://github.com/wayri/kicad-webview"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub source ↗</a><a class="wv-action wv-action-primary" href="#workspace"><i class="fa-solid fa-table-columns" aria-hidden="true"></i> Advanced workspace <span aria-hidden="true">↓</span></a><a class="wv-action" href="#embed"><i class="fa-solid fa-code" aria-hidden="true"></i> Embed it yourself <span aria-hidden="true">↓</span></a><a class="wv-action" href="{{ '/kicad-webview/docs/' | relative_url }}"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Documentation</a><a class="wv-action" href="#distribution"><i class="fa-solid fa-download" aria-hidden="true"></i> Downloads &amp; integration <span aria-hidden="true">↓</span></a><a class="wv-action" href="#licensing"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Licensing <span aria-hidden="true">↓</span></a></nav>
         <p class="wv-caption">Self-hosted SDK {{ site.data.webview_release.self_hosted }} · npm/CDN {{ site.data.webview_release.npm }} · <a href="{{ '/kicad-webview/docs/releases/' | relative_url }}">Release details ↗</a></p>
         <ul class="wv-facts"><li>Read-only</li><li>Self-hosted</li><li>No rendering server</li><li>KiCad · Gerber · Excellon</li></ul>
         </div>
@@ -48,6 +48,8 @@ permalink: /kicad-webview/
 
 
     {% include webview-latest.html %}
+
+    {% include webview-layout-comparison.html %}
 
     {% include webview-jumperless-benchmarks.html %}
 
