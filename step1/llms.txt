@@ -1,0 +1,7 @@
+# step3 CAD
+
+> This index has moved to the renamed step3 CAD documentation.
+
+- [Current LLM documentation index](https://wayri.github.io/step3-cad/llms.txt)
+- [step3 CAD documentation](https://wayri.github.io/step3-cad/)
+- [step3c WebView developer guide](https://wayri.github.io/step3-cad/webview.html)
