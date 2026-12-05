@@ -1,0 +1,40 @@
+---
+layout: product
+title: "step3 CAD — Offline STEP Viewer"
+description: "Inspect STEP assemblies and engineering drawings, save reusable inspection views, and integrate CAD review with the step3c WebView SDK, local API and MCP."
+permalink: /step1/
+image: /assets/images/projects/step3-cad.svg
+tags: [cad, step, engineering-drawings, offline, webview, mcp]
+---
+<link rel="stylesheet" href="{{ '/assets/css/software-project.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<main class="software-project">
+  <header>
+    <img src="{{ '/assets/images/projects/step3-cad.svg' | relative_url }}" width="159" height="58" alt="step3 CAD logo">
+    <p class="software-kicker">Offline CAD inspection · MPL-2.0 · Local-first</p>
+    <h1>step3 CAD</h1>
+    <p class="software-lead">Open STEP assemblies and engineering drawings. Inspect critical geometry with cross sections and measurements, then save the review as a portable project.</p>
+    <nav class="software-actions" aria-label="step3 CAD resources">
+      <a href="https://step1-cad-viewer.yawarore720.chatgpt.site/">Product site and screenshots</a>
+      <a href="https://step1-cad-viewer.yawarore720.chatgpt.site/webview.html">WebView developer guide</a>
+      <a href="https://github.com/wayri/step1">GitHub source</a>
+      <a href="https://github.com/wayri/step1/releases/latest">Releases</a>
+      <a href="https://chromewebstore.google.com/detail/step1-cad-viewer-preview/cpbagpgkkonncpljllbpcboimhcjechj">Chrome Web Store listing</a>
+    </nav>
+  </header>
+  <section aria-labelledby="step3-workflows">
+    <h2 id="step3-workflows">Inspection workflows</h2>
+    <div class="software-grid">
+      <article><h3>Look inside an assembly</h3><p>Use a movable section plane to expose internal details, isolate components, and measure geometry in the viewport.</p></article>
+      <article><h3>Save a review</h3><p>Portable <code>.step3</code> inspection projects keep a STEP source with its saved view. Reopen legacy <code>.step1</code> projects as well.</p></article>
+      <article><h3>Review drawings</h3><p>Open PDF, SVG and supported ASCII DXF drawings for inspection. The product site shows the viewer’s assembly, cutaway and drawing workflows.</p></article>
+    </div>
+  </section>
+  <section aria-labelledby="step3-webview">
+    <h2 id="step3-webview">Build with step3c WebView</h2>
+    <p>The browser embed opens local models and drawings, fits them to the viewport, and controls a model cross section. The read-only local HTTP API and MCP tool share a discoverable catalog for inspecting explicitly shared project metadata, native jobs, and existing static gap results.</p>
+    <p><code>@wayri/step3c-webview</code> is available as a local development package. The guide covers browser integration, authentication, source sharing and supported operations.</p>
+    <p><a href="https://step1-cad-viewer.yawarore720.chatgpt.site/webview.html">Read the SDK, API and MCP examples</a></p>
+    <p class="software-note">Browser previews use display meshes. Exact geometric analysis uses the separate native workspace. Editing capabilities are experimental.</p>
+  </section>
+  {% include software-project-links.html %}
+</main>
