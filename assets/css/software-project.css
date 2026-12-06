@@ -41,3 +41,9 @@
 .kicad-online-page .software-distribution dt { font-weight:600; }
 .kicad-online-page .software-distribution dd { margin:6px 0 0; color:var(--muted); }
 @media(max-width:600px) { .kicad-online-page .software-distribution { grid-template-columns:1fr; } }
+.software-project .software-question { margin:.75rem 0; padding:1rem 1.15rem; border:1px solid var(--rule); border-radius:6px; background:var(--code); }
+.software-project .software-question summary { cursor:pointer; font-weight:600; line-height:1.4; }
+.software-project .software-question summary:focus-visible { outline:2px solid var(--link); outline-offset:4px; }
+.software-project .software-question p { margin:.7rem 0 0; font-size:.95rem; }
+.software-project table { width:100%; border-collapse:collapse; font-size:.92rem; }
+.software-project th, .software-project td { padding:.65rem .75rem; border-bottom:1px solid var(--rule); text-align:left; vertical-align:top; }

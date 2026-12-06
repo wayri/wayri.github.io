@@ -1,37 +1,99 @@
 ---
 layout: product
-title: "KiCad WebView | Embeddable KiCad PCB, Schematic and 3D Viewer"
-description: "Embed interactive KiCad schematics, PCB layouts, 3D boards and Gerbers. Try live demos or use the open-source viewer with npm, a CDN script or an iframe."
+title: "KiCad WebView | Embeddable KiCad PCB, Schematic & 3D JavaScript Viewer"
+description: "Embed interactive KiCad schematics, PCB layouts, 3D boards, Gerbers and BoMs on websites with an MPL-2.0 WebGL2 JavaScript SDK, CDN script, iframe or HTML export."
 image: /assets/demos/irca/assembly-preview.png
 permalink: /kicad-webview/
+lang: en
 ---
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "@id": {{ '/kicad-webview/#software' | absolute_url | jsonify }},
-  "name": "KiCad WebView",
-  "description": {{ page.description | jsonify }},
-  "url": {{ page.url | absolute_url | jsonify }},
-  "softwareVersion": {{ site.data.webview_release.npm | jsonify }},
-  "applicationCategory": "DesignApplication",
-  "image": {{ page.image | absolute_url | jsonify }},
-  "creator": {"@type": "Person", "name": {{ site.author | jsonify }}},
-  "featureList": [
-    "Interactive KiCad schematic, PCB layout and 3D embeds",
-    "Gerber and Excellon viewing",
-    "npm, CDN and standalone HTML distribution"
-  ],
-  "sameAs": [
-    "https://github.com/wayri/kicad-webview",
-    "https://www.npmjs.com/package/@wayrisignals/kicad-webview"
-  ],
-  "operatingSystem": "Web browser",
-  "isAccessibleForFree": true,
-  "license": "https://www.mozilla.org/MPL/2.0/",
-  "downloadUrl": "https://github.com/wayri/kicad-webview/releases/tag/v{{ site.data.webview_release.self_hosted }}",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://wayri.github.io/kicad-webview/#software",
+      "name": "KiCad WebView",
+      "alternateName": "@wayrisignals/kicad-webview",
+      "description": "Embed interactive KiCad schematics, PCB layouts, 3D boards, Gerbers and BoMs on websites with an MPL-2.0 WebGL2 JavaScript SDK, CDN script, iframe or HTML export.",
+      "url": "https://wayri.github.io/kicad-webview/",
+      "applicationCategory": "DeveloperApplication",
+      "image": "https://wayri.github.io/assets/demos/irca/assembly-preview.png",
+      "author": {
+        "@type": "Person",
+        "name": "Yawar Badri",
+        "url": "https://wayri.github.io/about/"
+      },
+      "featureList": [
+        "Interactive WebGL2 KiCad schematic, PCB layout and 3D board embeds",
+        "Gerber, Excellon drill and Bill of Materials viewing",
+        "Linked multi-pane component and net cross-probing",
+        "Saved WayriCAD PI, SI and thermal field overlays",
+        "npm package, CDN script, ES module, iframe and single-file offline HTML export"
+      ],
+      "sameAs": [
+        "https://github.com/wayri/kicad-webview",
+        "https://www.npmjs.com/package/@wayrisignals/kicad-webview"
+      ],
+      "operatingSystem": "Web browser",
+      "isAccessibleForFree": true,
+      "license": "https://www.mozilla.org/MPL/2.0/",
+      "downloadUrl": "https://github.com/wayri/kicad-webview/releases",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://wayri.github.io/kicad-webview/#source",
+      "name": "KiCad WebView SDK source code",
+      "codeRepository": "https://github.com/wayri/kicad-webview",
+      "programmingLanguage": ["JavaScript", "TypeScript"],
+      "license": "https://www.mozilla.org/MPL/2.0/",
+      "targetProduct": { "@id": "https://wayri.github.io/kicad-webview/#software" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wayri.github.io/kicad-webview/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I embed an interactive KiCad PCB or schematic on a website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install @wayrisignals/kicad-webview from npm, load kicad-webview.min.js from jsDelivr or UNPKG with a single script tag, or embed embed.html in an iframe. KiCad WebView parses and renders .kicad_sch, .kicad_pcb, 3D boards, Gerbers, and BoMs directly in browser WebGL2 with no rendering server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use KiCad WebView, KiCad Online, KiCanvas, or InteractiveHtmlBom?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use KiCad WebView (MPL-2.0) to embed interactive 2D schematics, PCB layouts, 3D assemblies, Gerbers, BoMs, or saved analysis overlays in websites and docs, or to export a single-file offline HTML viewer. Use KiCad Online for GitHub/GitLab repository reviews, visual diffs, and Issue comments in Chrome, Firefox, VS Code, or Android. KiCanvas is a lightweight MIT 2D web component, and InteractiveHtmlBom targets manual bench assembly tables."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use KiCad WebView commercially in proprietary web applications?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. KiCad WebView is published under the Mozilla Public License 2.0 (MPL-2.0) and is free for personal, open-source, and commercial or proprietary applications. Preserve copyright notices and keep any modified MPL-covered files available under MPL-2.0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I export a KiCad design into a single offline HTML file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The browser-only HTML exporter bundles your saved KiCad schematic, PCB layout, or project ZIP together with the viewer runtime into one self-contained HTML file that opens offline without external servers."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <main class="webview-product" data-assets="{{ '/assets/lib/kicad-webview/' | relative_url }}">
@@ -317,7 +379,14 @@ await viewer.load('https://wayri.github.io/assets/demos/public-hardware/olimex-p
         </div><p class="wv-caption">Opening an example loads a model-path-adapted PCB from this site, pinned original schematics from raw.githubusercontent.com and available component models on demand. The software’s MPL license does not relicense upstream hardware or trademarks. These examples imply no affiliation, endorsement or engineering certification. <a href="{{ '/assets/demos/public-hardware/PROVENANCE.json' | relative_url }}">Exact drawing sources &amp; notices</a> · <a href="{{ '/assets/demos/public-hardware/MODEL-PROVENANCE.json' | relative_url }}">Model sources, coverage &amp; conversion evidence</a>.</p>
     </section>
     <section id="licensing" class="wv-section wv-license" aria-labelledby="license-title"><div><p class="wv-eyebrow">Open source / MPL-2.0</p><h2 id="license-title">License and support</h2></div><div><p><strong>KiCad WebView is free to use, including commercially, under MPL-2.0.</strong> No payment or individual commercial-use approval is required.</p><p>Need help embedding or customizing KiCad WebView? Optional paid implementation, maintenance, and support are available at <a href="mailto:support.kivi@sigharmonic.com">support.kivi@sigharmonic.com</a>. You do not need to buy these services to use or integrate the library. <a href="{{ '/kicad-webview/sponsor/' | relative_url }}">Support ongoing development through voluntary sponsorship ↗</a></p><p>The self-hosted <strong>{{ site.data.webview_release.self_hosted }} SDK</strong> and npm/CDN <strong>{{ site.data.webview_release.npm }} package</strong> are published under the <a href="https://github.com/wayri/kicad-webview/blob/v{{ site.data.webview_release.self_hosted }}/LICENSE">Mozilla Public License 2.0</a>. Commercial use and integration are permitted under its terms. MPL applies to covered source files; keep notices and make the corresponding covered source available when distributing the software.</p><p>Matching <a href="https://github.com/wayri/kicad-webview/tree/v{{ site.data.webview_release.self_hosted }}">{{ site.data.webview_release.self_hosted }} SDK source</a>, <a href="https://github.com/wayri/kicad-webview/tree/v{{ site.data.webview_release.npm }}">{{ site.data.webview_release.npm }} npm/CDN source</a> and <a href="https://github.com/wayri/kicad-webview/blob/v{{ site.data.webview_release.self_hosted }}/LICENSING.md">release licensing notes</a> are public. Third-party components, example hardware and trademarks retain their separate terms.</p><p>The approved IRCA demonstrations use the current MPL-2.0 SDK with a separately maintained review-data adapter and public display assets. Previous demonstrations used a separately maintained <a href="{{ '/assets/lib/kicad-webview/LICENSE' | relative_url }}">site-demo bundle with its supplied license</a> and additional demo APIs. Those historical demo files remain distinct from the versioned SDK; IRCA design data retains its own terms. The archived beta.1 files retain their original notices; the historical beta.2 download is preserved; the current self-hosted SDK and npm/CDN versions are listed above with matching public source. Native 3D WayriCAD field registration was introduced in the self-hosted 0.4.0 SDK.</p><div class="wv-actions"><a href="https://github.com/wayri/kicad-webview">GitHub repository ↗</a><a href="{{ '/kicad-webview/docs/license/' | relative_url }}">License &amp; release details</a><a href="{{ '/kicad-webview/docs/acknowledgements/' | relative_url }}">Credits &amp; development acknowledgements</a></div></div></section>
-    <footer class="wv-footer"><nav class="wv-related-projects" aria-label="Related product websites"><span>More engineering software</span><a href="{{ '/spike/' | relative_url }}">SPIKE ↗</a><a href="{{ '/wayricad/' | relative_url }}">WayriCAD ↗</a><a href="{{ '/kicad-online/' | relative_url }}">KiCad Online ↗</a></nav><p>IRCA design by Yawar Badri. The demonstrations share derived review geometry and display models; the original editable design and CAD model library are not offered as downloads.</p><p>Browser-loaded review data remains retrievable. Viewing this demonstration does not grant a design license. Independent of KiCad; no upstream endorsement is implied.</p><a href="{{ '/' | relative_url }}#project-webview">Back to projects</a></footer>
+    <section id="questions" class="wv-section" aria-labelledby="webview-questions-title">
+        <div class="wv-section-heading"><div><p class="wv-eyebrow">FAQ &amp; tool selection</p><h2 id="webview-questions-title">Common questions</h2></div><p>Quick answers on embedding, licensing, offline HTML exports, and choosing the right viewer.</p></div>
+        <details class="wv-advanced-code"><summary>How do I embed an interactive KiCad PCB or schematic on a website?</summary><p>Install <code>@wayrisignals/kicad-webview</code> from npm, load <code>kicad-webview.min.js</code> from jsDelivr or UNPKG with a single script tag, or embed <code>embed.html</code> in an iframe. KiCad WebView parses and renders <code>.kicad_sch</code>, <code>.kicad_pcb</code>, 3D boards, Gerbers, and BoMs directly in browser WebGL2 with no rendering server.</p></details>
+        <details class="wv-advanced-code"><summary>Should I use KiCad WebView, KiCad Online, KiCanvas, or InteractiveHtmlBom?</summary><p>Use <strong>KiCad WebView</strong> (MPL-2.0) to embed interactive 2D schematics, PCB layouts, 3D assemblies, Gerbers, BoMs, or saved analysis overlays in websites and docs, or to export a single-file offline HTML viewer. Use <a href="{{ '/kicad-online/' | relative_url }}">KiCad Online</a> for GitHub/GitLab repository reviews, visual diffs, and Issue comments in Chrome, Firefox, VS Code, or Android. KiCanvas is a lightweight MIT 2D web component, and InteractiveHtmlBom targets manual bench assembly tables. See the <a href="{{ '/kicad-viewer/' | relative_url }}">KiCad viewer comparison guide</a>.</p></details>
+        <details class="wv-advanced-code"><summary>Can I use KiCad WebView commercially in proprietary web applications?</summary><p>Yes. KiCad WebView is published under the Mozilla Public License 2.0 (MPL-2.0) and is free for personal, open-source, and commercial or proprietary applications. Preserve copyright notices and keep any modified MPL-covered files available under MPL-2.0.</p></details>
+        <details class="wv-advanced-code"><summary>Can I export a KiCad design into a single offline HTML file?</summary><p>Yes. Open the <a href="{{ '/assets/demos/export.html' | relative_url }}">browser-only HTML exporter</a> to bundle your saved KiCad schematic, PCB layout, or project ZIP together with the viewer runtime into one self-contained HTML file that opens offline without external servers.</p></details>
+    </section>
+    <footer class="wv-footer"><nav class="wv-related-projects" aria-label="Related product websites"><span>More engineering software</span><a href="{{ '/kicad-viewer/' | relative_url }}">KiCad Viewer Guide ↗</a><a href="{{ '/spike/' | relative_url }}">SPIKE ↗</a><a href="{{ '/wayricad/' | relative_url }}">WayriCAD ↗</a><a href="{{ '/kicad-online/' | relative_url }}">KiCad Online ↗</a></nav><p>IRCA design by Yawar Badri. The demonstrations share derived review geometry and display models; the original editable design and CAD model library are not offered as downloads.</p><p>Browser-loaded review data remains retrievable. Viewing this demonstration does not grant a design license. Independent of KiCad; no upstream endorsement is implied.</p><a href="{{ '/' | relative_url }}#project-webview">Back to projects</a></footer>
 </main>
 <script src="{{ '/assets/lib/kicad-webview/releases/' | append: site.data.webview_release.self_hosted | append: '/kicad-webview.min.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/irca-project.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

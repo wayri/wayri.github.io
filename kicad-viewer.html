@@ -1,28 +1,188 @@
 ---
 layout: product
-title: "KiCad viewer guide | Open PCB files online or embed them on a website"
-description: "Choose a browser viewer for KiCad PCB and schematic files. Use KiCad Online to review designs and KiCad WebView to embed interactive boards and schematics."
+title: "KiCad Viewer Guide | View KiCad Schematics & PCBs Online or Embed Them"
+description: "Compare browser KiCad viewers: open .kicad_sch and .kicad_pcb files online from GitHub, GitLab or VS Code with KiCad Online, or embed 2D/3D boards with KiCad WebView."
 permalink: /kicad-viewer/
 image: /assets/images/product-walkthroughs/webview-linked-drawings.webp
+lang: en
 ---
-<link rel="stylesheet" href="{{ '/assets/css/software-project.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/software-project.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://wayri.github.io/kicad-viewer/#page",
+      "name": "KiCad Viewer Guide — Review Online or Embed Interactive Designs",
+      "description": "Compare browser KiCad viewers: open .kicad_sch and .kicad_pcb files online from GitHub, GitLab or VS Code with KiCad Online, or embed 2D/3D boards with KiCad WebView.",
+      "url": "https://wayri.github.io/kicad-viewer/",
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "KiCad Online",
+            "url": "https://wayri.github.io/kicad-online/",
+            "description": "Browser extension, VS Code extension and Android companion for viewing KiCad schematics, PCBs, 3D boards, Gerbers and BoMs on GitHub, GitLab and local folders."
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "KiCad WebView",
+            "url": "https://wayri.github.io/kicad-webview/",
+            "description": "Open-source MPL-2.0 JavaScript/WebGL2 SDK, CDN script, iframe and offline HTML exporter for embedding interactive KiCad designs on websites."
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "WayriCAD",
+            "url": "https://wayri.github.io/wayricad/",
+            "description": "Open-source GPL-3.0 KiCad plugins and CLI automation for PCB voltage drop, signal integrity, thermal simulation, layout and portable WebView exports."
+          }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wayri.github.io/kicad-viewer/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between KiCad Online and KiCad WebView?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "KiCad Online is an end-user review workspace for Chrome, Firefox, VS Code, and Android that opens GitHub, GitLab (including private and SAML SSO repositories), and local KiCad projects with visual diffs and Issue comments. KiCad WebView is an MPL-2.0 JavaScript/WebGL2 SDK (@wayrisignals/kicad-webview) for developers and authors who want to embed interactive KiCad schematics, PCBs, 3D assemblies, Gerbers, and BoMs on their own websites or export single-file HTML previews."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do KiCad Online and KiCad WebView compare with KiCanvas and InteractiveHtmlBom?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "KiCanvas is a lightweight MIT custom element focused on 2D schematic and PCB embeds. InteractiveHtmlBom generates standalone 2D placement and BoM sheets for manual soldering. KiCad WebView adds interactive 3D assemblies, translucent copper stackups, Gerber/Excellon layers, BoM CSV export, saved PI/SI/thermal field overlays, and single-file offline HTML export under MPL-2.0, while KiCad Online adds GitHub/GitLab repository integration, visual revision diffs, PrintView drawing sheets, and coordinate-anchored Issue comments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I edit KiCad schematics or PCBs in these browser viewers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both KiCad Online and KiCad WebView are read-only viewers for saved design files. Use the native KiCad desktop suite (and WayriCAD plugins when needed) to edit schematics, route PCBs, or run native ERC/DRC checks."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <main class="software-project">
     <header>
+        <p class="software-kicker"><i class="fa-solid fa-compass" aria-hidden="true"></i> Workflow &amp; tool selection guide</p>
         <h1>View KiCad schematics and PCBs in a browser</h1>
-        <p class="software-lead">Open saved KiCad design files for review, or publish an interactive schematic and PCB on your website.</p>
+        <p class="software-lead">Choose the right browser viewer for saved <code>.kicad_sch</code> schematics, <code>.kicad_pcb</code> layouts, 3D assemblies, Gerbers, and Bills of Materials — whether you are reviewing a Git repository or embedding an interactive board on your website.</p>
+        <nav class="software-actions" aria-label="Primary KiCad viewer options">
+            <a href="{{ '/kicad-online/' | relative_url }}">KiCad Online · Review in Browser &amp; VS Code</a>
+            <a href="{{ '/kicad-webview/' | relative_url }}">KiCad WebView · Embed on Websites (MPL-2.0)</a>
+            <a href="{{ '/wayricad/' | relative_url }}">WayriCAD · KiCad Analysis Plugins</a>
+        </nav>
     </header>
+
+    <section aria-labelledby="compare-viewers">
+        <h2 id="compare-viewers">Quick comparison: which KiCad viewer fits your workflow?</h2>
+        <div style="overflow-x:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Workflow / Capability</th>
+                        <th><a href="{{ '/kicad-online/' | relative_url }}">KiCad Online</a></th>
+                        <th><a href="{{ '/kicad-webview/' | relative_url }}">KiCad WebView</a></th>
+                        <th>KiCanvas</th>
+                        <th>InteractiveHtmlBom</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Primary goal</strong></td>
+                        <td>Review GitHub/GitLab repos &amp; local KiCad projects in browser, VS Code, or Android</td>
+                        <td>Embed interactive 2D/3D boards on websites, docs, or single-file HTML</td>
+                        <td>Embed 2D schematics &amp; PCBs via web component</td>
+                        <td>Standalone HTML placement helper for bench assembly</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2D Schematic + PCB cross-probing</strong></td>
+                        <td>Yes (incl. buses, <code>${VAR}</code> &amp; subsheets)</td>
+                        <td>Yes (linked views &amp; saved UUIDs)</td>
+                        <td>Yes (2D schematic &amp; PCB)</td>
+                        <td>2D PCB + BoM table</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Interactive 3D board &amp; stackup</strong></td>
+                        <td>Yes (STEP/VRML + back-side pad picking)</td>
+                        <td>Yes (translucent stackup, explode &amp; tours)</td>
+                        <td>No</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gerber, Excellon &amp; BoM viewer</strong></td>
+                        <td>Yes (variants/DNP, CSV &amp; PrintView)</td>
+                        <td>Yes (Gerbers, drills &amp; BoM CSV)</td>
+                        <td>No</td>
+                        <td>BoM + 2D placement</td>
+                    </tr>
+                    <tr>
+                        <td><strong>GitHub &amp; GitLab PR diffs &amp; comments</strong></td>
+                        <td>Yes (public, private &amp; SAML SSO org repos)</td>
+                        <td>Shareable deep links &amp; embeds</td>
+                        <td>GitHub URL loading</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Single-file offline HTML export</strong></td>
+                        <td>PrintView PDF/SVG/JSON export</td>
+                        <td>Yes (<code>export.html</code> / SDK)</td>
+                        <td>No</td>
+                        <td>Yes (2D assembly HTML)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Saved PI / SI / Thermal overlays</strong></td>
+                        <td>Saved workbooks + experimental Fast DC drop</td>
+                        <td>Yes (source-hashed WayriCAD JSON)</td>
+                        <td>No</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Distribution &amp; license</strong></td>
+                        <td>Chrome, Firefox, VS Code, Android · Source-Available</td>
+                        <td>npm (<code>@wayrisignals/kicad-webview</code>), CDN, ZIP · <strong>MPL-2.0</strong></td>
+                        <td>Self-hosted JS · MIT</td>
+                        <td>KiCad plugin / CLI · MIT</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
     <section aria-labelledby="review-kicad">
-        <h2 id="review-kicad">Review a local KiCad project or a Git repository</h2>
-        <p><a href="{{ '/kicad-online/' | relative_url }}">KiCad Online</a> opens saved <code>.kicad_sch</code> and <code>.kicad_pcb</code> files as schematics, PCB layouts, and interactive 3D boards. Use it to inspect parts and nets, review the BoM, or compare revisions from GitHub or GitLab. For projects with hierarchical sheets, open the project or folder so the viewer can find the related files.</p>
-        <p><a href="https://github.com/wayri/KiCad-Online/blob/main/docs/INSTALL.md">Install KiCad Online</a> · <a href="https://github.com/wayri/KiCad-Online">Browse the KiCad Online repository</a></p>
+        <h2 id="review-kicad">1. Review a local KiCad project or a GitHub / GitLab repository</h2>
+        <p><a href="{{ '/kicad-online/' | relative_url }}">KiCad Online</a> opens saved <code>.kicad_sch</code> and <code>.kicad_pcb</code> files as schematics, PCB layouts, and interactive 3D boards in Chrome, Edge, Firefox, VS Code, or Android. Use it to cross-probe parts and nets across hierarchical sheets, inspect Bills of Materials and Gerbers, compare Git revisions visually, and pin coordinate-anchored comments to GitHub or GitLab Issues and Discussions — including private and SAML SSO organization repositories.</p>
+        <p><a href="{{ '/kicad-online/' | relative_url }}">Explore KiCad Online</a> · <a href="https://github.com/wayri/KiCad-Online/blob/main/docs/INSTALL.md">Installation guide ↗</a> · <a href="https://github.com/wayri/KiCad-Online">GitHub repository ↗</a></p>
     </section>
+
     <section aria-labelledby="embed-kicad">
-        <h2 id="embed-kicad">Embed KiCad schematics and 3D PCBs on a website</h2>
-        <p><a href="{{ '/kicad-webview/' | relative_url }}">KiCad WebView</a> is an MPL-2.0 JavaScript library for read-only embeds. Use it in a documentation site, project page, or web app. Browser rendering also supports Gerber layers and Excellon drill files. Install it from npm, use a CDN build, or export a self-contained HTML file.</p>
-        <p><a href="{{ '/kicad-webview/docs/quick-start/' | relative_url }}">Follow the embed quick start</a> · <a href="{{ '/assets/demos/jumperless.html' | relative_url }}">Try a 3D PCB viewer</a> · <a href="{{ '/kicad-webview/docs/performance/' | relative_url }}">Compare KiCad viewer performance on three boards</a> · <a href="https://www.npmjs.com/package/@wayrisignals/kicad-webview">View the npm package</a></p>
+        <h2 id="embed-kicad">2. Embed KiCad schematics and 3D PCBs on a website or docs portal</h2>
+        <p><a href="{{ '/kicad-webview/' | relative_url }}">KiCad WebView</a> is an open-source <strong>MPL-2.0</strong> client-side JavaScript/WebGL2 library (<code>@wayrisignals/kicad-webview</code>) for read-only embeds in documentation sites, GitHub Pages, hardware blogs, and web apps. Everything runs in browser memory with no rendering server. Install it from npm, drop in a single CDN <code>&lt;script&gt;</code> or <code>&lt;iframe&gt;</code>, stream live agent edits with the bundled <code>kicad-webview-live-preview</code> skill, or export a single offline HTML file.</p>
+        <p><a href="{{ '/kicad-webview/' | relative_url }}">Open KiCad WebView &amp; live demos</a> · <a href="{{ '/kicad-webview/docs/quick-start/' | relative_url }}">Embed quick start</a> · <a href="{{ '/assets/demos/jumperless.html' | relative_url }}">Try a 3D PCB demo</a> · <a href="{{ '/kicad-webview/docs/performance/' | relative_url }}">5-viewer PCB benchmarks</a> · <a href="https://www.npmjs.com/package/@wayrisignals/kicad-webview">npm package ↗</a></p>
     </section>
-    <section aria-labelledby="kicad-editing">
-        <h2 id="kicad-editing">Can I edit the design in either viewer?</h2>
-        <p>Both viewers read saved design files. Use the KiCad desktop tools when you need to edit a schematic or PCB, or run native design-rule checks.</p>
+
+    <section id="questions" aria-labelledby="viewer-questions">
+        <h2 id="viewer-questions">Common questions</h2>
+        <details class="software-question"><summary>What is the difference between KiCad Online and KiCad WebView?</summary><p><strong>KiCad Online</strong> is an end-user review workspace for Chrome, Firefox, VS Code, and Android that opens GitHub, GitLab (including private and SAML SSO repositories), and local KiCad projects with visual diffs and Issue comments. <strong>KiCad WebView</strong> is an MPL-2.0 JavaScript/WebGL2 SDK (<code>@wayrisignals/kicad-webview</code>) for developers and authors who want to embed interactive KiCad schematics, PCBs, 3D assemblies, Gerbers, and BoMs on their own websites or export single-file HTML previews.</p></details>
+        <details class="software-question"><summary>How do KiCad Online and KiCad WebView compare with KiCanvas and InteractiveHtmlBom?</summary><p>KiCanvas is a lightweight MIT custom element focused on 2D schematic and PCB embeds. InteractiveHtmlBom generates standalone 2D placement and BoM sheets for manual soldering. KiCad WebView adds interactive 3D assemblies, translucent copper stackups, Gerber/Excellon layers, BoM CSV export, saved PI/SI/thermal field overlays, and single-file offline HTML export under MPL-2.0, while KiCad Online adds GitHub/GitLab repository integration, visual revision diffs, PrintView drawing sheets, and coordinate-anchored Issue comments.</p></details>
+        <details class="software-question"><summary>Can I edit KiCad schematics or PCBs in these browser viewers?</summary><p>Both KiCad Online and KiCad WebView are read-only viewers for saved design files. Use the native KiCad desktop suite (and <a href="{{ '/wayricad/' | relative_url }}">WayriCAD</a> plugins when needed) to edit schematics, route PCBs, or run native ERC/DRC checks.</p></details>
     </section>
+
+    <p class="software-note">Machine-readable summary for AI search and developer assistants: <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a> · <a href="{{ '/llms-full.txt' | relative_url }}">llms-full.txt</a>. Independent of the KiCad project.</p>
+    {% include software-project-links.html %}
 </main>

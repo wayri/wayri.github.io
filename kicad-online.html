@@ -1,8 +1,10 @@
 ---
 layout: product
-title: "KiCad Online | KiCad schematic and PCB viewer for GitHub and GitLab"
-description: "Open KiCad schematics, PCB layouts, and 3D boards from GitHub, GitLab, or local files. Inspect nets, review design changes, and comment from Chrome, Firefox, or VS Code."
+title: "KiCad Online | Online KiCad Schematic, PCB, 3D & Gerber Viewer"
+description: "Open KiCad schematics, PCB layouts, 3D boards, Gerbers and BoMs on GitHub, GitLab, VS Code or Android. Cross-probe nets, diff revisions and comment in your browser."
 permalink: /kicad-online/
+image: /assets/images/projects/kicad-online/release-2026-11-30/pcb-neutral-dark.jpg
+lang: en
 ---
 <link rel="stylesheet" href="{{ '/assets/css/software-project.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <main class="software-project kicad-online-page">
@@ -73,35 +75,104 @@ permalink: /kicad-online/
     <section aria-labelledby="online-platforms"><h2 id="online-platforms">Review in your browser or editor</h2><div class="software-grid software-platforms"><article><i class="fa-solid fa-globe" aria-hidden="true"></i><h3>In the browser</h3><p>Inspect supported KiCad schematics and PCBs on GitHub and GitLab pages, or open a local project in the browser companion.</p><p><a href="https://github.com/wayri/KiCad-Online">Project &amp; browser guides ↗</a></p></article><article><i class="fa-solid fa-code" aria-hidden="true"></i><h3>Beside your code</h3><p>The VS Code extension adds design review alongside source files: inspect nets and layers, cross-probe components, review assembly data, and compare visual revisions.</p><p><a href="https://marketplace.visualstudio.com/items?itemName=wayri.kicad-visual-review">Open the VS Code listing ↗</a></p></article></div></section>
     <section id="android" aria-labelledby="online-android"><p class="software-kicker"><i class="fa-brands fa-android" aria-hidden="true"></i> Android companion · Preview</p><h2 id="online-android">KiCad review on a phone or tablet.</h2><p>Formerly Pocket KiView, the Android companion brings together imported design review, documents, engineering calculators, BOM/iBOM data, saved simulation results, and Gerber analysis. Available tools depend on the host and imported data.</p><figure><div class="software-phones"><a href="{{ '/assets/images/projects/pocket-kiview-pcb.png' | relative_url }}"><img src="{{ '/assets/images/projects/pocket-kiview-pcb.png' | relative_url }}" width="1080" height="2340" loading="lazy" alt="Android companion showing the public Marble PCB layout"></a><a href="{{ '/assets/images/projects/pocket-kiview-schematic.png' | relative_url }}"><img src="{{ '/assets/images/projects/pocket-kiview-schematic.png' | relative_url }}" width="1080" height="2200" loading="lazy" alt="Android companion showing a sensor input schematic demonstration"></a></div><figcaption>Android preview: Berkeley Lab’s public Marble PCB and a schematic demonstration. Open a picture to enlarge.</figcaption></figure><nav class="software-actions" aria-label="Android resources"><a href="https://github.com/{{ site.data.software_releases.kicad_online.repo }}/releases/download/v{{ site.data.software_releases.kicad_online.version }}/pocket-kivi-android-phone-tablet-{{ site.data.software_releases.kicad_online.android }}-development.apk">Download Android {{ site.data.software_releases.kicad_online.android }} APK</a><a href="https://github.com/wayri/KiCad-Online/blob/main/USER-GUIDE.md">User guide</a><a href="https://wayri.github.io/pocket-kivi-policies/">Privacy policy</a></nav><p class="software-note">Android {{ site.data.software_releases.kicad_online.android }} is available from the matching GitHub release for manual installation. The images show earlier preview versions. No Google Play release is available.</p></section>
     <section aria-labelledby="online-embed"><h2 id="online-embed">Need a viewer inside your own website?</h2><p>KiCad WebView is the separate embeddable browser library. Explore its read-only schematic, PCB, 3D assembly, and manufacturing examples.</p><p><a href="{{ '/kicad-webview/' | relative_url }}">Open KiCad WebView &amp; live demos →</a></p><p><a href="https://github.com/wayri/KiCad-Online/blob/main/USER-GUIDE.md">KiCad Online user guide ↗</a> · <a href="https://github.com/wayri/KiCad-Online">Project repository ↗</a></p></section>
-    <p><a href="{{ '/assets/demos/wayricad-results.html' | relative_url }}?gallery=public">Public-board WayriCAD results in WebView ↗</a> · <a href="{{ '/kicad-webview/docs/wayricad-results/' | relative_url }}">Saved-result integration and source-identity guide ↗</a>. This separate WebView example displays retained results; it does not establish feature parity across KiCad Online hosts or run a solver in the browser.</p>
+    <section id="questions" aria-labelledby="online-questions-title">
+        <h2 id="online-questions-title">Common questions</h2>
+        <details class="software-question"><summary>How do I open KiCad .kicad_sch and .kicad_pcb files online on GitHub or GitLab without installing KiCad?</summary><p>Install KiCad Online from the Chrome Web Store or Mozilla Add-ons, open any KiCad repository on GitHub or GitLab (or choose a local folder or ZIP from the dashboard), and inspect schematics, PCB layouts, 3D assemblies, Gerbers, and Bills of Materials directly in your browser.</p></details>
+        <details class="software-question"><summary>Does KiCad Online support private repositories, organization-managed repos, and SAML SSO?</summary><p>Yes. Browser-session mode reads project files through your signed-in GitHub or GitLab tab session without uploading design files to a third-party server or consuming GitHub API quota. Optional Fine-Grained Personal Access Tokens and self-managed HTTPS GitLab servers are also supported.</p></details>
+        <details class="software-question"><summary>When should I choose KiCad Online versus KiCad WebView?</summary><p>Choose KiCad Online when you want a browser, VS Code, or Android workspace for inspecting repositories, comparing Git revisions visually, and pinning review comments to Issues or Discussions. Choose <a href="{{ '/kicad-webview/' | relative_url }}">KiCad WebView</a> (MPL-2.0) when you want to embed an interactive KiCad schematic, PCB, or 3D board inside your own website or documentation.</p></details>
+        <details class="software-question"><summary>Can KiCad Online edit source files or run native KiCad DRC/ERC?</summary><p>No. KiCad Online is a read-only inspection and review workspace. It displays saved schematics, layouts, Gerbers, simulation workbooks, and saved DRC/ERC reports without modifying KiCad design files or running native desktop solvers.</p></details>
+    </section>
+    <p><a href="{{ '/assets/demos/wayricad-results.html' | relative_url }}?gallery=public">Public-board WayriCAD results in WebView ↗</a> · <a href="{{ '/kicad-webview/docs/wayricad-results/' | relative_url }}">Saved-result integration and source-identity guide ↗</a> · <a href="{{ '/kicad-viewer/' | relative_url }}">KiCad viewer comparison guide →</a>. This separate WebView example displays retained results; it does not establish feature parity across KiCad Online hosts or run a solver in the browser.</p>
     {% include software-project-links.html %}
 </main>
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "@id": "https://wayri.github.io/kicad-online/#software",
-  "name": "KiCad Online",
-  "description": "Browser, VS Code and Android viewer for saved KiCad designs and visual revision review.",
-  "url": "https://wayri.github.io/kicad-online/",
-  "applicationCategory": "EngineeringApplication",
-  "featureList": [
-    "KiCad schematic, PCB layout and 3D viewing",
-    "GitHub and GitLab project review",
-    "Component and net cross-probing",
-    "Visual revision comparison"
-  ],
-  "creator": {
-    "@type": "Person",
-    "name": "Yawar Badri",
-    "url": "https://wayri.github.io/about/"
-  },
-  "sameAs": [
-    "https://github.com/wayri/KiCad-Online",
-    "https://chromewebstore.google.com/detail/kicad-online/klfdjlbngpoopegjmbajaidgodpmjaoc",
-    "https://addons.mozilla.org/en-US/firefox/addon/pocket-kiview-kicad-review/",
-    "https://marketplace.visualstudio.com/items?itemName=wayri.kicad-visual-review"
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://wayri.github.io/kicad-online/#software",
+      "name": "KiCad Online",
+      "alternateName": ["KiView", "KiCad Visual Review", "Pocket KiView"],
+      "description": "Open KiCad schematics, PCB layouts, 3D boards, Gerbers and BoMs on GitHub, GitLab, VS Code or Android. Cross-probe nets, diff revisions and comment in your browser.",
+      "url": "https://wayri.github.io/kicad-online/",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Chrome, Edge, Brave, Firefox, Safari, VS Code (Windows, Linux, macOS), Android",
+      "downloadUrl": "https://github.com/wayri/KiCad-Online/releases",
+      "image": "https://wayri.github.io/assets/images/projects/kicad-online/release-2026-11-30/pcb-neutral-dark.jpg",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "WebGL2 KiCad schematic, PCB layout and 3D board viewing",
+        "Public, private and SAML SSO GitHub and GitLab project review",
+        "Component, pin, bus and net cross-probing",
+        "Visual Git revision comparison and coordinate-anchored Issue comments",
+        "Gerber, Excellon, Bill of Materials, simulation workbook and PrintView inspection"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Yawar Badri",
+        "url": "https://wayri.github.io/about/"
+      },
+      "sameAs": [
+        "https://github.com/wayri/KiCad-Online",
+        "https://chromewebstore.google.com/detail/klfdjlbngpoopegjmbajaidgodpmjaoc",
+        "https://addons.mozilla.org/en-US/firefox/addon/pocket-kiview-kicad-review/",
+        "https://marketplace.visualstudio.com/items?itemName=wayri.kicad-visual-review"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://wayri.github.io/kicad-online/#source",
+      "name": "KiCad Online repository",
+      "codeRepository": "https://github.com/wayri/KiCad-Online",
+      "programmingLanguage": ["JavaScript", "TypeScript"],
+      "license": "https://github.com/wayri/KiCad-Online/blob/main/LICENSE",
+      "targetProduct": { "@id": "https://wayri.github.io/kicad-online/#software" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wayri.github.io/kicad-online/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I open KiCad .kicad_sch and .kicad_pcb files online on GitHub or GitLab without installing KiCad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install KiCad Online from the Chrome Web Store or Mozilla Add-ons, open any KiCad repository on GitHub or GitLab (or choose a local folder or ZIP from the dashboard), and inspect schematics, PCB layouts, 3D assemblies, Gerbers, and Bills of Materials directly in your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does KiCad Online support private repositories, organization-managed repos, and SAML SSO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Browser-session mode reads project files through your signed-in GitHub or GitLab tab session without uploading design files to a third-party server or consuming GitHub API quota. Optional Fine-Grained Personal Access Tokens and self-managed HTTPS GitLab servers are also supported."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should I choose KiCad Online versus KiCad WebView?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose KiCad Online when you want a browser, VS Code, or Android workspace for inspecting repositories, comparing Git revisions visually, and pinning review comments to Issues or Discussions. Choose KiCad WebView (MPL-2.0) when you want to embed an interactive KiCad schematic, PCB, or 3D board inside your own website or documentation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can KiCad Online edit source files or run native KiCad DRC/ERC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. KiCad Online is a read-only inspection and review workspace. It displays saved schematics, layouts, Gerbers, simulation workbooks, and saved DRC/ERC reports without modifying KiCad design files or running native desktop solvers."
+          }
+        }
+      ]
+    }
   ]
 }
 </script>
