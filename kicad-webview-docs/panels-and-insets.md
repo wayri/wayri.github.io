@@ -1,9 +1,10 @@
 ---
 layout: webview-docs
-title: Stable panels, contextual previews and palettes
+title: "KiCad WebView Contextual Previews, Panels & Field Palettes"
+heading: Stable panels, contextual previews and palettes
 permalink: /kicad-webview/docs/panels-and-insets/
 doc_section: panels-and-insets
-description: Keep the main camera steady, inspect saved selections in bounded contextual previews and choose a saved-result palette.
+description: "Keep the main 2D/3D board camera steady, inspect selections in bounded contextual previews and switch saved-result color palettes in KiCad WebView."
 ---
 
 The **1.0.0** SDK includes these features through npm, CDN and the self-hosted distribution. Keep matching files and notices together.

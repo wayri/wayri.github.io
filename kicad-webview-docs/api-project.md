@@ -1,6 +1,8 @@
 ---
 layout: webview-docs
-title: Projects, linking and presentations API
+title: "KiCad WebView ProjectViewer & Linked Views API"
+heading: Projects, linking and presentations API
+description: "Synchronize KiCad schematics, PCB layouts and 3D views by saved UUIDs, manage multi-sheet hierarchies and script guided tours with ProjectViewer and linkViewers."
 permalink: /kicad-webview/docs/api-project/
 doc_section: api
 ---

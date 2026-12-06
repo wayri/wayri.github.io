@@ -1,7 +1,8 @@
 ---
 layout: webview-docs
-title: Photoreal Fast presentation
-description: Embed the fast studio rendering preview without Node.js.
+title: "KiCad WebView Photoreal Fast 3D Board Rendering"
+heading: Photoreal Fast presentation
+description: "Embed studio-lit Photoreal Fast 3D KiCad PCB assembly views in plain HTML and JavaScript without Node.js or a rendering server."
 permalink: /kicad-webview/docs/photoreal-fast/
 doc_section: examples
 ---

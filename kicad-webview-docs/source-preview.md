@@ -1,6 +1,8 @@
 ---
 layout: webview-docs
-title: KERO linked workspace
+title: "KiCad WebView Linked Schematic, PCB & 3D Workspace Example"
+heading: KERO linked workspace
+description: "Explore a live linked KiCad schematic, PCB layout and 3D assembly workspace with synchronized component, pad and net cross-probing in KiCad WebView."
 permalink: /kicad-webview/docs/source-preview/
 doc_section: examples
 ---

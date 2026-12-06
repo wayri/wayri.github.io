@@ -1,7 +1,8 @@
 ---
 layout: webview-docs
-title: Acknowledgements
-description: Software development assistance, maintainer responsibility and upstream credits.
+title: "KiCad WebView Acknowledgements & Upstream Credits"
+heading: Acknowledgements
+description: "Software development acknowledgements, maintainer responsibility, open-source library notices and public hardware board credits for KiCad WebView."
 permalink: /kicad-webview/docs/acknowledgements/
 doc_section: acknowledgements
 ---

@@ -1,6 +1,8 @@
 ---
 layout: webview-docs
-title: API stability and upgrades
+title: "KiCad WebView API Stability & SDK Upgrade Guide"
+heading: API stability and upgrades
+description: "Stable Embed API 1.0 compatibility guarantees, semantic versioning rules, saved view-link compatibility and upgrade notes for @wayrisignals/kicad-webview."
 permalink: /kicad-webview/docs/api-stability/
 doc_section: api-stability
 ---

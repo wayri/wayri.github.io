@@ -1,9 +1,10 @@
 ---
 layout: webview-docs
-title: Drawing fidelity, variables and expressions
+title: "KiCad WebView Schematic Drawing Fidelity, Variables & Tables"
+heading: Drawing fidelity, variables and expressions
 permalink: /kicad-webview/docs/drawing-fidelity/
 doc_section: drawing-fidelity
-description: Saved graphics, text, project context and table previews, with explicit rendering limits.
+description: "Saved KiCad schematic graphics, RGBA fills, project text variables, numeric expressions and table previews in KiCad WebView, with explicit limits."
 ---
 
 The published **{{ site.data.webview_release.self_hosted }} SDK** already previews saved RGBA colors, supported fills and dashes, bounded text boxes and PNGs, non-square text and overbars. Browser font metrics are approximate; exact embedded-font layout is not supported.

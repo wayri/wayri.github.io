@@ -1,9 +1,10 @@
 ---
 layout: webview-docs
-title: WayriCAD results and cross-selection
+title: "KiCad WebView WayriCAD PI, SI & Thermal Overlay Integration"
+heading: WayriCAD results and cross-selection
 permalink: /kicad-webview/docs/wayricad-results/
 doc_section: wayricad-results
-description: Bring retained Quick PI, Quick SI and QuickTherm output into an interactive WebView with source identity and original numerical data.
+description: "Display saved WayriCAD Quick PI, Quick SI and QuickTherm fields on interactive 2D and 3D KiCad PCBs with source-hash verification and linked probes."
 ---
 
 [Open the saved-result demo](/assets/demos/wayricad-results.html) · [Public-board cases](/assets/demos/wayricad-results.html?gallery=public) · [WayriCAD tools](/wayricad/) · [Complete library API and limits](https://github.com/wayri/kicad-webview/blob/v0.7.0/docs/WAYRICAD-RESULTS.md)

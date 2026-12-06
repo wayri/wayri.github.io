@@ -1,6 +1,8 @@
 ---
 layout: webview-docs
-title: Viewer API
+title: "KiCad WebView Viewer API | Methods, Events, Layers & 3D Controls"
+heading: Viewer API
+description: "Programmatic Viewer API methods, events and options for loading KiCad schematics, PCBs, 3D assemblies and Gerbers in browser applications."
 permalink: /kicad-webview/docs/api-viewer/
 doc_section: api
 ---

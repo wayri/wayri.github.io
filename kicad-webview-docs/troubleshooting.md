@@ -1,7 +1,8 @@
 ---
 layout: webview-docs
-title: Troubleshooting
-description: Diagnose mounting, loading, models, selection, archives and embedding failures.
+title: "KiCad WebView Troubleshooting | Loading, CORS, 3D Models & ZIPs"
+heading: Troubleshooting
+description: "Diagnose and fix CORS errors, mounting height issues, missing 3D STEP/WRL models, ZIP archive limits and cross-selection in KiCad WebView embeds."
 permalink: /kicad-webview/docs/troubleshooting/
 doc_section: troubleshooting
 ---

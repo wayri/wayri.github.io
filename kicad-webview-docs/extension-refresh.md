@@ -1,9 +1,10 @@
 ---
 layout: webview-docs
-title: 0.6.0 viewer refresh
+title: "KiCad WebView Exploded 3D Assemblies & Sheet Hierarchy Guide"
+heading: 0.6.0 viewer refresh
 permalink: /kicad-webview/docs/extension-refresh/
 doc_section: extension-refresh
-description: Exploded 3D inspection, native drawing previews, a floating sheet browser and independent hierarchy camera controls.
+description: "Exploded 3D PCB assembly inspection, native schematic drawing styles, a floating sheet browser and independent hierarchy camera controls in KiCad WebView."
 ---
 
 {% if site.data.webview_release.self_hosted == '0.6.0' %}

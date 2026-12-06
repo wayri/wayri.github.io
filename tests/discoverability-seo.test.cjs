@@ -39,10 +39,36 @@ test('llms.txt and llms-full.txt exist, stay out of Jekyll exclude, and document
 });
 
 test('shared layouts expose jekyll-seo-tag and alternate llms.txt discovery link', () => {
-    for (const layout of ['_layouts/product.html', '_layouts/lab.html', '_layouts/webview-docs.html']) {
+    for (const layout of ['_layouts/product.html', '_layouts/lab.html', '_layouts/webview-docs.html', '_layouts/default.html']) {
         const html = read(layout);
         assert.match(html, /\{%\s*seo\s*%\}/, `${layout} missing {% seo %}`);
         assert.match(html, /rel="alternate"\s+type="text\/plain"\s+title="LLM Summary"\s+href="\{\{\s*'\/llms\.txt'\s*\|\s*relative_url\s*\}\}"/, `${layout} missing llms.txt link`);
+    }
+    assert.match(read('_layouts/webview-docs.html'), /"@type":\s*"BreadcrumbList"/);
+});
+
+test('every KiCad WebView documentation page has KiCad in title, a descriptive summary, and no duplicate markdown H1', () => {
+    const docsDir = path.join(root, 'kicad-webview-docs');
+    const files = fs.readdirSync(docsDir).filter(f => f.endsWith('.md'));
+    assert.ok(files.length >= 20);
+    const seenDescriptions = new Set();
+    for (const file of files) {
+        const raw = fs.readFileSync(path.join(docsDir, file), 'utf8');
+        const parts = raw.split(/^---\r?$/m);
+        assert.ok(parts.length >= 3, `${file} missing YAML front matter`);
+        const fm = parts[1];
+        const body = parts.slice(2).join('---');
+        const titleMatch = fm.match(/^title:\s*(.+)$/m);
+        assert.ok(titleMatch && /KiCad/i.test(titleMatch[1]), `${file} title should mention KiCad for search clarity`);
+        const descMatch = fm.match(/^description:\s*(.+)$/m);
+        assert.ok(descMatch, `${file} missing description`);
+        const desc = descMatch[1].trim().replace(/^"|"$/g, '');
+        assert.ok(desc.length >= 65 && desc.length <= 185, `${file} description length ${desc.length} outside 65..185`);
+        assert.ok(!seenDescriptions.has(desc), `${file} has duplicate meta description`);
+        seenDescriptions.add(desc);
+        // Ignore fenced code blocks when checking for stray # H1 headings in markdown body
+        const strippedBody = body.replace(/```[\s\S]*?```/g, '');
+        assert.doesNotMatch(strippedBody, /^#\s+\S/m, `${file} has duplicate markdown # H1 heading (layout already renders <h1>)`);
     }
 });
 

@@ -1,7 +1,8 @@
 ---
 layout: webview-docs
-title: Hosting & integrations
-description: Sources, manifests, iframe parameters, limits, CORS, privacy and platform status.
+title: "KiCad WebView Hosting, CORS & Static Site Integration"
+heading: Hosting & integrations
+description: "Host KiCad WebView on GitHub Pages or static HTTPS sites: project manifests, iframe URL parameters, CORS headers, file bounds and browser privacy."
 permalink: /kicad-webview/docs/hosting/
 doc_section: hosting
 ---

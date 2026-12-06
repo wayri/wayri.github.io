@@ -12,6 +12,18 @@
     <script src="{{ '/assets/js/site-header.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <script src="{{ '/assets/js/webview-docs.js' | relative_url }}?v=110-release" defer></script>
 <link rel="stylesheet" href="{{ '/assets/css/webview-navigation.css' | relative_url }}">
+{% unless page.url == '/kicad-webview/docs/' %}<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Wayri", "item": "https://wayri.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "KiCad WebView", "item": "https://wayri.github.io/kicad-webview/" },
+    { "@type": "ListItem", "position": 3, "name": "Documentation", "item": "https://wayri.github.io/kicad-webview/docs/" },
+    { "@type": "ListItem", "position": 4, "name": {{ page.heading | default: page.title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+  ]
+}
+</script>{% endunless %}
 </head>
 <body class="wv-docs">
     {% include site-header.html %}
@@ -19,7 +31,7 @@
     <header class="wv-docs-header">{% include webview-breadcrumbs.html %}<a href="https://github.com/wayri/kicad-webview/releases/tag/v{{ site.data.webview_release.self_hosted }}">Download SDK {{ site.data.webview_release.self_hosted }} ↗</a></header>
     <div class="wv-docs-layout">
         <aside class="wv-docs-sidebar"><button class="wv-docs-menu" type="button" aria-expanded="false" aria-controls="wv-docs-navigation">Documentation menu <span aria-hidden="true">+</span></button>{% include webview-docs-nav.html %}</aside>
-        <main id="doc-content" class="wv-docs-article"><h1>{{ page.title }}</h1>{% include webview-release-status.html %}{{ content }}<footer class="wv-docs-footer"><a href="{{ '/kicad-webview/docs/' | relative_url }}">Documentation overview</a><a href="{{ '/kicad-webview/' | relative_url }}">Product &amp; live demonstrations</a></footer></main>
+        <main id="doc-content" class="wv-docs-article"><h1>{{ page.heading | default: page.title }}</h1>{% include webview-release-status.html %}{{ content }}<footer class="wv-docs-footer"><a href="{{ '/kicad-webview/docs/' | relative_url }}">Documentation overview</a><a href="{{ '/kicad-webview/' | relative_url }}">Product &amp; live demonstrations</a><a href="{{ '/kicad-viewer/' | relative_url }}">KiCad viewer comparison</a></footer></main>
     </div>
 </body>
 </html>

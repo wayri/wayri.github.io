@@ -46,11 +46,11 @@
     "note": "GitHub includes browser packages, the VS Code VSIX, and the Android 1.117 development APK. Each store follows its own release schedule.",
     "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.50.5",
     "distribution": {
-      "checked_on": "2026-12-05",
+      "checked_on": "2026-12-06",
       "github": "0.50.5 browser ZIPs and VSIX, plus the Android 1.117 development APK",
-      "vscode": "See the Marketplace version history",
-      "chrome": "See the Chrome Web Store listing",
-      "firefox": "See the Mozilla Add-ons version history"
+      "vscode": "0.50.5 published on Visual Studio Marketplace",
+      "chrome": "0.50.5 published on Chrome Web Store",
+      "firefox": "0.50.5 published on Mozilla Add-ons"
     }
   },
   "webview": {

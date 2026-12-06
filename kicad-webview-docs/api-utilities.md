@@ -1,6 +1,8 @@
 ---
 layout: webview-docs
-title: Demo, hierarchy and utility APIs
+title: "KiCad WebView DemoController, Hierarchy & Standalone HTML APIs"
+heading: Demo, hierarchy and utility APIs
+description: "Attach scripted 3D displays, LEDs, buttons and knobs with DemoController, inspect KiCad sheet hierarchies and generate standalone offline HTML exports."
 permalink: /kicad-webview/docs/api-utilities/
 doc_section: api
 ---

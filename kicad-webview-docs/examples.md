@@ -1,6 +1,8 @@
 ---
 layout: webview-docs
-title: Examples
+title: "KiCad WebView Examples | Live PCB, Schematic & 3D HTML Embeds"
+heading: Examples
+description: "Copy runnable HTML and JavaScript examples for embedding KiCad schematics, PCB layouts, 3D boards, Gerbers and linked workspaces with KiCad WebView."
 permalink: /kicad-webview/docs/examples/
 doc_section: examples
 ---

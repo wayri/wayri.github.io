@@ -1,9 +1,10 @@
 ---
 layout: webview-docs
-title: Saved BoM and board data
+title: "KiCad WebView Interactive BoM, CSV Export & Board Analytics"
+heading: Saved BoM and board data
 permalink: /kicad-webview/docs/bom-analytics/
 doc_section: bom-analytics
-description: Link a read-only bill of materials and saved PCB statistics to a KiCad viewer.
+description: "Link an interactive Bill of Materials, CSV export and saved PCB statistics panel to a KiCad WebView schematic, layout and 3D board."
 ---
 
 The **0.5.0** BoM viewer groups saved parts by value, footprint and population, searches references and fields, and exports the eligible full BoM as CSV. A linked viewer locates a uniquely identified saved part in the current PCB, schematic or 3D view. The Board data tab summarizes a saved PCB's counts, track centreline lengths and saved zone polygons. [Open the credited OLIMEX demo](/assets/demos/bom.html).

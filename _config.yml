@@ -97,3 +97,9 @@ exclude:
 
 include:
   - assets/lib/kicad-webview/licenses/Pocket-KiView-Source-Available-1.0.txt
+
+defaults:
+  - scope:
+      path: "kicad-webview-docs"
+    values:
+      image: /assets/demos/irca/assembly-preview.png

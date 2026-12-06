@@ -1,6 +1,8 @@
 ---
 layout: webview-docs
-title: User guide
+title: "KiCad WebView User Guide | 2D Schematic, PCB, 3D & Layer Controls"
+heading: User guide
+description: "Navigate KiCad schematics, PCB layouts, 3D assemblies, exploded stackups, Gerbers, Bills of Materials and saved WayriCAD overlays in KiCad WebView."
 permalink: /kicad-webview/docs/user-guide/
 doc_section: user-guide
 ---

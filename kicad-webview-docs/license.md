@@ -1,7 +1,8 @@
 ---
 layout: webview-docs
-title: License & release files
-description: MPL-2.0 terms, matching source, release identity and separate design rights.
+title: "KiCad WebView MPL-2.0 License, Commercial Use & Release Files"
+heading: License & release files
+description: "Mozilla Public License 2.0 (MPL-2.0) commercial and open-source terms, corresponding source links, release checksums and separate hardware design rights."
 permalink: /kicad-webview/docs/license/
 doc_section: license
 ---

@@ -1,7 +1,8 @@
 ---
 layout: webview-docs
-title: Quick start
-description: npm installation and no-build classic script, ES module, iframe and HTML-export setup.
+title: "KiCad WebView Quick Start | Embed KiCad in HTML, npm or CDN"
+heading: Quick start
+description: "Embed interactive KiCad schematics, PCB layouts and 3D boards with npm (@wayrisignals/kicad-webview), a single CDN script tag, ES module, iframe or HTML export."
 permalink: /kicad-webview/docs/quick-start/
 doc_section: quick-start
 ---

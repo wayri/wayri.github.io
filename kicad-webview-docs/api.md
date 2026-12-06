@@ -1,9 +1,10 @@
 ---
 layout: webview-docs
-title: API reference
+title: "KiCad WebView JavaScript API Reference | Embed SDK 1.0"
+heading: API reference
 permalink: /kicad-webview/docs/api/
 doc_section: api
-description: KiCad WebView JavaScript API reference for browser embeds, linked views, review comments, BoM and saved results.
+description: "JavaScript and TypeScript API reference for @wayrisignals/kicad-webview: Viewer, ProjectViewer, linked views, BoM, Gerbers and saved analysis results."
 ---
 
 This reference covers the published **KiCad WebView {{ site.data.webview_release.npm }}** package and its stable **embed API 1.0**. Use ESM or the classic `KiCadWebView` global in ordinary web pages. See [API stability and upgrades](/kicad-webview/docs/api-stability/) for version and compatibility details.

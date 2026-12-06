@@ -1,7 +1,8 @@
 ---
 layout: webview-docs
-title: Interactive models & displays
-description: Attach virtual displays, LEDs, buttons and knobs to actual 3D model faces.
+title: "KiCad WebView Interactive 3D Displays, LEDs & Controls Guide"
+heading: Interactive models & displays
+description: "Attach scripted virtual OLED/TFT displays, LEDs, buttons and knobs to 3D PCB component faces using DemoController in KiCad WebView."
 permalink: /kicad-webview/docs/model-interaction/
 doc_section: model-interaction
 ---

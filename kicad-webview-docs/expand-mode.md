@@ -1,7 +1,8 @@
 ---
 layout: webview-docs
-title: Expand mode and net shine-through
-description: Lift the assembly, separate colored copper layers and inspect highlighted nets through the 3D board.
+title: "KiCad WebView 3D Stackup Expand Mode & Net Shine-Through"
+heading: Expand mode and net shine-through
+description: "Lift 3D PCB assemblies, separate colored copper layers and trace highlighted nets through multilayer boards in KiCad WebView."
 permalink: /kicad-webview/docs/expand-mode/
 doc_section: examples
 ---
