@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-19",
+  "checked_on": "2026-12-08",
   "wayricad": {
     "name": "WayriCAD",
     "version": "5.1.2",
@@ -32,25 +32,25 @@
   },
   "kicad_online": {
     "name": "KiCad Online",
-    "version": "0.50.5",
-    "android": "1.117",
+    "version": "0.50.8",
+    "android": "1.118",
     "channel": "GitHub release",
-    "released_on": "2026-12-05",
+    "released_on": "2026-12-08",
     "repo": "wayri/KiCad-Online",
-    "summary": "Compact info buttons keep Fast DC drop, Trace impedance, Analytics, and Simulation & analysis focused on results and controls.",
+    "summary": "MPL-2.0 licensing, dedicated History Color Diff view, refined Project Analytics (drills, vias, assembly split), schematic T/B side badges, part library ZIP downloads, protocol net-set detection, and tabless Recents.",
     "changes": [
-      "Fast DC drop and Trace impedance keep assumptions and calculation warnings behind info buttons.",
-      "Physical stackup, Copper & routing, and BoM & assembly put method notes behind info buttons. Analytics search still finds those notes.",
-      "Simulation & analysis uses the same control for saved-report notes and keeps failures visible."
+      "Switched KiCad Online licensing to Mozilla Public License 2.0 (MPL-2.0) across browser, VS Code, and Android.",
+      "Added History comparison Color Diff overlay (+ Added / - Removed / ~ Modified), upgraded 2D/3D context menus with standalone symbol/footprint/3D/part-library ZIP downloads, and schematic Select + Copy + T/B board-side badges.",
+      "Refined Project Analytics with drill tables, via specs/annular rings, Top/Bottom SMT/THT split, trace width histograms, protocol net-set detection, faster P cross-probe insets, tabless Recents, and fixed BoM cross-selection."
     ],
-    "note": "GitHub includes browser packages, the VS Code VSIX, and the Android 1.117 development APK. Each store follows its own release schedule.",
-    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.50.5",
+    "note": "GitHub includes browser packages, the VS Code VSIX, and the Android 1.118 development APK. Each store follows its own release schedule.",
+    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.50.8",
     "distribution": {
-      "checked_on": "2026-12-06",
-      "github": "0.50.5 browser ZIPs and VSIX, plus the Android 1.117 development APK",
-      "vscode": "0.50.5 published on Visual Studio Marketplace",
-      "chrome": "0.50.5 published on Chrome Web Store",
-      "firefox": "0.50.5 published on Mozilla Add-ons"
+      "checked_on": "2026-12-08",
+      "github": "0.50.8 browser ZIPs and VSIX, plus the Android 1.118 development APK",
+      "vscode": "0.50.5 published on Visual Studio Marketplace (0.50.8 VSIX available on GitHub)",
+      "chrome": "0.50.5 published on Chrome Web Store (0.50.8 ZIP available on GitHub)",
+      "firefox": "0.50.5 published on Mozilla Add-ons (0.50.8 ZIP available on GitHub)"
     }
   },
   "webview": {
