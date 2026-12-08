@@ -21,10 +21,10 @@
     "channel": "Source-only experimental preview",
     "released_on": "2026-10-27",
     "repo": "wayri/SPIKE",
-    "summary": "A clearer power-tree overview and a Geometry → basic PI handoff to the existing PCB resistive-network solver.",
+    "summary": "A clearer power-tree overview and a Geometry \u2192 basic PI handoff to the existing PCB resistive-network solver.",
     "changes": [
       "Power-tree branches have direction, collapse, fit and zoom, with selection and evidence details. Inferred electrical paths still need review.",
-      "Geometry → basic PI passes normalized PCB copper to the existing routed DC solver and returns geometry-linked fields; it does not infer electrical properties from arbitrary STEP solids.",
+      "Geometry \u2192 basic PI passes normalized PCB copper to the existing routed DC solver and returns geometry-linked fields; it does not infer electrical properties from arbitrary STEP solids.",
       "Saved thermal studies reopen in thermal setup. Workspace search, board-net controls and axis rotation rings have been refined."
     ],
     "note": "This source-only hotfix adds no installer or numerical kernel. Numerical review remains incomplete and the full Python suite does not pass; use the release record for the exact limits.",
@@ -32,25 +32,25 @@
   },
   "kicad_online": {
     "name": "KiCad Online",
-    "version": "0.50.8",
+    "version": "0.60.0",
     "android": "1.118",
     "channel": "GitHub release",
     "released_on": "2026-12-08",
     "repo": "wayri/KiCad-Online",
-    "summary": "MPL-2.0 licensing, dedicated History Color Diff view, refined Project Analytics (drills, vias, assembly split), schematic T/B side badges, part library ZIP downloads, protocol net-set detection, and tabless Recents.",
+    "summary": "World-coordinate Annotate studio, click-and-see Calculator & high-res Fast PI, multi-issue Comments with inline publishing & deletion, prominent zoom-independent DNP markers, 3D scroll-zoom/zone fixes, Simulation Back navigation, and MPL-2.0 licensing.",
     "changes": [
-      "Switched KiCad Online licensing to Mozilla Public License 2.0 (MPL-2.0) across browser, VS Code, and Android.",
-      "Added History comparison Color Diff overlay (+ Added / - Removed / ~ Modified), upgraded 2D/3D context menus with standalone symbol/footprint/3D/part-library ZIP downloads, and schematic Select + Copy + T/B board-side badges.",
-      "Refined Project Analytics with drill tables, via specs/annular rings, Top/Bottom SMT/THT split, trace width histograms, protocol net-set detection, faster P cross-probe insets, tabless Recents, and fixed BoM cross-selection."
+      "Added world-coordinate Annotate studio (Select, Pen, Arrow, Box, Circle, Text, Undo/Redo, PNG snapshot), streamlined Calculator with mixed zone/via/trace nodal gradients and 1024x1024 Fast PI overlays.",
+      "Fixed Comments sync, inline GitHub issue publishing, in-panel New Issue creation, author-verified comment/area deletion, Show/Hide for both markers and areas, and Simulation Back navigation to the exact prior view.",
+      "Made DNP markers prominent at any zoom level, fixed 3D scroll-zoom blanking and poured-zone visibility during drag, added schematic T/B badges, protocol highlight popup, History Color Diff, and MPL-2.0 licensing."
     ],
     "note": "GitHub includes browser packages, the VS Code VSIX, and the Android 1.118 development APK. Each store follows its own release schedule.",
-    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.50.8",
+    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.60.0",
     "distribution": {
       "checked_on": "2026-12-08",
-      "github": "0.50.8 browser ZIPs and VSIX, plus the Android 1.118 development APK",
-      "vscode": "0.50.5 published on Visual Studio Marketplace (0.50.8 VSIX available on GitHub)",
-      "chrome": "0.50.5 published on Chrome Web Store (0.50.8 ZIP available on GitHub)",
-      "firefox": "0.50.5 published on Mozilla Add-ons (0.50.8 ZIP available on GitHub)"
+      "github": "0.60.0 browser ZIPs and VSIX, plus the Android 1.118 development APK",
+      "vscode": "0.50.5 published on Visual Studio Marketplace (0.60.0 VSIX available on GitHub)",
+      "chrome": "0.50.5 published on Chrome Web Store (0.60.0 ZIP prepared & available on GitHub)",
+      "firefox": "0.50.5 published on Mozilla Add-ons (0.60.0 ZIP & AMO source prepared & available on GitHub)"
     }
   },
   "webview": {
