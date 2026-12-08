@@ -32,25 +32,25 @@
   },
   "kicad_online": {
     "name": "KiCad Online",
-    "version": "0.60.0",
+    "version": "0.60.1",
     "android": "1.118",
     "channel": "GitHub release",
     "released_on": "2026-12-08",
     "repo": "wayri/KiCad-Online",
-    "summary": "World-coordinate Annotate studio, click-and-see Calculator & high-res Fast PI, multi-issue Comments with inline publishing & deletion, prominent zoom-independent DNP markers, 3D scroll-zoom/zone fixes, Simulation Back navigation, and MPL-2.0 licensing.",
+    "summary": "Coated-microstrip PCIe impedance accuracy, smooth 3D X-ray net inspection & zero-jank zoom, complete multi-project repository discovery, world-coordinate Annotate studio, click-and-see Calculator & Fast PI, prominent DNP markers, multi-issue Comments, Simulation Back navigation, and MPL-2.0 licensing.",
     "changes": [
-      "Added world-coordinate Annotate studio (Select, Pen, Arrow, Box, Circle, Text, Undo/Redo, PNG snapshot), streamlined Calculator with mixed zone/via/trace nodal gradients and 1024x1024 Fast PI overlays.",
-      "Fixed Comments sync, inline GitHub issue publishing, in-panel New Issue creation, author-verified comment/area deletion, Show/Hide for both markers and areas, and Simulation Back navigation to the exact prior view.",
-      "Made DNP markers prominent at any zoom level, fixed 3D scroll-zoom blanking and poured-zone visibility during drag, added schematic T/B badges, protocol highlight popup, History Color Diff, and MPL-2.0 licensing."
+      "Accounted for saved F.Mask/B.Mask solder mask in outer-layer coated microstrip & differential-pair PCIe impedance, relaxed 45-degree diagonal gap tolerance, and fixed trace-impedance-panel HTMLCollection DOM lookup.",
+      "Eliminated 3D X-ray net-selection jitter and WebGL swapchain reallocations during desktop zoom, cached canvas rects in 2D and 3D to remove synchronous reflows on wheel scroll, and fixed repository project launcher discovery & styling.",
+      "Includes all v0.60.0 features: Annotate studio, prominent zoom-independent DNP markers, multi-issue Comments with inline publishing & deletion, Simulation Back navigation, and MPL-2.0 licensing."
     ],
     "note": "GitHub includes browser packages, the VS Code VSIX, and the Android 1.118 development APK. Each store follows its own release schedule.",
-    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.60.0",
+    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.60.1",
     "distribution": {
       "checked_on": "2026-12-08",
-      "github": "0.60.0 browser ZIPs and VSIX, plus the Android 1.118 development APK",
-      "vscode": "0.50.5 published on Visual Studio Marketplace (0.60.0 VSIX available on GitHub)",
-      "chrome": "0.50.5 published on Chrome Web Store (0.60.0 ZIP prepared & available on GitHub)",
-      "firefox": "0.50.5 published on Mozilla Add-ons (0.60.0 ZIP & AMO source prepared & available on GitHub)"
+      "github": "0.60.1 browser ZIPs and VSIX, plus the Android 1.118 development APK",
+      "vscode": "0.50.5 published on Visual Studio Marketplace (0.60.1 VSIX available on GitHub)",
+      "chrome": "0.50.5 published on Chrome Web Store (0.60.1 ZIP available on GitHub)",
+      "firefox": "0.50.5 published on Mozilla Add-ons (0.60.1 ZIP available on GitHub)"
     }
   },
   "webview": {
