@@ -14,7 +14,7 @@
 
 - [KiCad Viewer Selection Guide](https://wayri.github.io/kicad-viewer/): Side-by-side comparison of browser KiCad review vs. website embedding vs. desktop editing.
 - [KiCad Online Product Page](https://wayri.github.io/kicad-online/): Chrome, Firefox, VS Code (`wayri.kicad-visual-review`), and Android companion for 2D/3D KiCad viewing, cross-probing, visual revision diffs, simulation workbooks, PrintView mechanical sheets, and coordinate-anchored GitHub/GitLab Issue & Discussion comments.
-- [KiCad Online GitHub Repository](https://github.com/wayri/KiCad-Online): MPL-2.0 open-source repository, installation guide, comparison matrix, benchmark report, and release downloads (`v0.50.8`).
+- [KiCad Online GitHub Repository](https://github.com/wayri/KiCad-Online): MPL-2.0 open-source repository, installation guide, comparison matrix, benchmark report, and release downloads (`v0.60.0`).
 - [KiCad WebView Product Page & Live Demos](https://wayri.github.io/kicad-webview/): Interactive MPL-2.0 WebGL2 2D/3D KiCad SDK (`@wayrisignals/kicad-webview` `1.2.7`), live board demos, Jumperless/OLIMEX/Marble benchmarks, agentic live-preview skill, and single-file offline HTML exporter.
 - [KiCad WebView Documentation](https://wayri.github.io/kicad-webview/docs/): Quick start, stable Embed API 1.0 reference (`Viewer`, `linkViewers`, `DemoController`), PCB viewer performance benchmarks, WayriCAD result overlays, hosting/CORS setup, and MPL-2.0 licensing.
 - [KiCad WebView GitHub Repository](https://github.com/wayri/kicad-webview): Public MPL-2.0 source repository and SDK releases (`https://www.npmjs.com/package/@wayrisignals/kicad-webview`).
