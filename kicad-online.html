@@ -8,7 +8,7 @@ lang: en
 ---
 <link rel="stylesheet" href="{{ '/assets/css/software-project.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <main class="software-project kicad-online-page">
-    <header id="next-preview"><div class="kicad-online-intro"><p class="software-kicker"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Browser · VS Code · Android</p><h1>KiCad Online<small>Formerly KiView / KiCad Visual Review</small></h1><p class="software-lead">Open KiCad schematics, PCB layouts, and 3D boards from GitHub, GitLab, or local files. Cross-probe components and nets, inspect the bill of materials, and review changes between saved revisions.</p></div><nav class="software-actions" aria-label="KiCad Online downloads"><a href="https://chromewebstore.google.com/detail/klfdjlbngpoopegjmbajaidgodpmjaoc"><i class="fa-brands fa-chrome" aria-hidden="true"></i> Chrome Web Store</a><a href="https://addons.mozilla.org/en-US/firefox/addon/pocket-kiview-kicad-review/"><i class="fa-brands fa-firefox-browser" aria-hidden="true"></i> Mozilla Add-ons</a><a href="https://marketplace.visualstudio.com/items?itemName=wayri.kicad-visual-review"><i class="fa-solid fa-code" aria-hidden="true"></i> VS Code</a><a href="#android"><i class="fa-brands fa-android" aria-hidden="true"></i> Android preview</a><a href="https://github.com/wayri/KiCad-Online"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub repository ↗</a></nav><p class="software-note">Independent of the KiCad project. Features and release versions may differ between hosts.</p>{% include kicad-online-gallery.html %}</header>
+    <header id="next-preview"><div class="kicad-online-intro"><p class="software-kicker"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Browser · VS Code · Android</p><h1>KiCad Online<small>Formerly KiView / KiCad Visual Review</small></h1><p class="software-lead">Open KiCad schematics, PCB layouts, 3D boards, Gerbers, and experimental OrCAD/Allegro &amp; PSpice projects from GitHub, GitLab, Google Drive, or local files. Cross-probe components and nets, run in-browser Fast DC Drop &amp; Fast Interference Check screening, inspect Bills of Materials, and review changes between revisions.</p></div><nav class="software-actions" aria-label="KiCad Online downloads"><a href="https://chromewebstore.google.com/detail/klfdjlbngpoopegjmbajaidgodpmjaoc"><i class="fa-brands fa-chrome" aria-hidden="true"></i> Chrome Web Store</a><a href="https://addons.mozilla.org/en-US/firefox/addon/pocket-kiview-kicad-review/"><i class="fa-brands fa-firefox-browser" aria-hidden="true"></i> Mozilla Add-ons</a><a href="https://marketplace.visualstudio.com/items?itemName=wayri.kicad-visual-review"><i class="fa-solid fa-code" aria-hidden="true"></i> VS Code</a><a href="#android"><i class="fa-brands fa-android" aria-hidden="true"></i> Android preview</a><a href="https://github.com/wayri/KiCad-Online"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub repository ↗</a></nav><p class="software-note">Independent of the KiCad project. Features and release versions may differ between hosts.</p>{% include kicad-online-gallery.html %}</header>
 
     <section aria-labelledby="online-start-title">
         <h2 id="online-start-title">Open and review a KiCad project in your browser</h2>
@@ -21,10 +21,16 @@ lang: en
     </section>
     {% include product-walkthrough.html product='online' %}
     {% include software-release.html product='kicad_online' %}
-    <section id="annotate-view" aria-labelledby="online-annotate-title">
-        <p class="software-kicker">Coming in the next release</p>
-        <h2 id="online-annotate-title">Annotate a schematic, layout, or 3D view</h2>
-        <p>Choose <strong>Annotate</strong> to capture the current view, then draw with the pen, point with an arrow, or place text. Use <strong>Done</strong> to return to the live drawing. Editable markup stays in the viewer session, and <strong>Save PNG</strong> gives you a copy to share.</p>
+    <section id="cutting-edge" aria-labelledby="online-cutting-edge-title">
+        <p class="software-kicker">Cutting-edge capabilities · v0.68.20</p>
+        <h2 id="online-cutting-edge-title">Built for dense boards, multi-ECAD workflows &amp; instant screening</h2>
+        <div class="software-grid">
+            <article><h3>OrCAD / Allegro &amp; PSpice (Experimental)</h3><p>Parse OrCAD Capture <code>.DSN</code> schematics with real embedded <code>Cache</code> vector symbols, pins, globals, and off-page connectors across all sheets, cross-probe Allegro <code>.BRD</code> layouts, and inspect PSpice simulation data — locally or directly from Google Drive without API keys.</p></article>
+            <article><h3>Fast DC Drop &amp; 3D Topographic Terrain</h3><p>Inspect harmonic voltage-drop and current-density heatmaps with directional flow arrows across copper zones, drag source/sink contacts live, explore sculpted 3D mountain contours with hill-shading, and hover-probe zones or terrain peaks directly in 2D and 3D.</p></article>
+            <article><h3>Fast Interference Check &amp; Impedance</h3><p>Visualize continuous Gaussian-falloff 3D crosstalk halos, seam-free 2D overlays, clear aggressor vs. victim separation, parameter-driven 3D victim curtains (<code>NEXT</code>, <code>FEXT</code>, <code>Total</code>, <code>TDR Z₀</code>), and coated-microstrip / stripline single-ended &amp; differential-pair impedance.</p></article>
+            <article><h3>Precision 2D/3D Ruler, X-Ray &amp; Annotate Studio</h3><p>Measure with center snapping for holes, vias, pads, and arcs; inspect nets with calibrated high-contrast X-ray dimming and symmetric orthographic 3D clipping; mark up live views in world coordinates with <strong>Annotate</strong>; and keep long filenames readable with hover-marquee ribbon tabs and a collapsible context-aware status bar.</p></article>
+        </div>
+        <p class="software-note">Fast DC Drop, Fast Interference Check, impedance calculators, and OrCAD/Allegro/PSpice import are read-only screening/experimental tools. Validate engineering sign-off decisions in native desktop solvers.</p>
     </section>
     <section id="benchmarks" aria-labelledby="online-benchmarks-title">
         <p class="software-kicker">Performance benchmarks · v0.68.20 vs. Prism, KiCad WebView, HuaQiu &amp; KiCanvas</p>
@@ -109,11 +115,12 @@ lang: en
         "priceCurrency": "USD"
       },
       "featureList": [
-        "WebGL2 KiCad schematic, PCB layout and 3D board viewing",
-        "Public, private and SAML SSO GitHub and GitLab project review",
-        "Component, pin, bus and net cross-probing",
-        "Visual Git revision comparison and coordinate-anchored Issue comments",
-        "Gerber, Excellon, Bill of Materials, simulation workbook and PrintView inspection"
+        "WebGL2 KiCad schematic, PCB layout and 3D board viewing (#1 Chrome 159 large-board speed and lowest JS heap)",
+        "Public, private and SAML SSO GitHub, GitLab and direct Google Drive project review",
+        "Experimental OrCAD Capture .DSN (embedded vector symbols), Allegro .BRD cross-probing and PSpice viewing",
+        "Fast DC Drop (3D topographic terrain and zone current arrows) and Fast Interference Check (3D crosstalk halos and victim curtains)",
+        "2D/3D ruler center snapping, world-coordinate Annotate studio, visual Git revision comparison and anchored Issue comments",
+        "Gerber, Excellon, Bill of Materials, simulation workbook and PrintView mechanical drawing sheets"
       ],
       "author": {
         "@type": "Person",
