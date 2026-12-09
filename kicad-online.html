@@ -24,6 +24,7 @@ lang: en
     <section id="cutting-edge" aria-labelledby="online-cutting-edge-title">
         <p class="software-kicker">Cutting-edge capabilities · v0.68.20</p>
         <h2 id="online-cutting-edge-title">Built for dense boards, multi-ECAD workflows &amp; instant screening</h2>
+        <figure style="margin:1.25rem 0"><a href="{{ '/assets/images/projects/kicad-online/release-0.68.20/capabilities-0.68.20-overview.svg' | relative_url }}"><img src="{{ '/assets/images/projects/kicad-online/release-0.68.20/capabilities-0.68.20-overview.svg' | relative_url }}" width="1376" height="516" loading="lazy" alt="KiCad Online v0.68.20 Capabilities Architecture"></a></figure>
         <div class="software-grid">
             <article><h3>OrCAD / Allegro &amp; PSpice (Experimental)</h3><p>Parse OrCAD Capture <code>.DSN</code> schematics with real embedded <code>Cache</code> vector symbols, pins, globals, and off-page connectors across all sheets, cross-probe Allegro <code>.BRD</code> layouts, and inspect PSpice simulation data — locally or directly from Google Drive without API keys.</p></article>
             <article><h3>Fast DC Drop &amp; 3D Topographic Terrain</h3><p>Inspect harmonic voltage-drop and current-density heatmaps with directional flow arrows across copper zones, drag source/sink contacts live, explore sculpted 3D mountain contours with hill-shading, and hover-probe zones or terrain peaks directly in 2D and 3D.</p></article>
@@ -35,6 +36,7 @@ lang: en
     <section id="benchmarks" aria-labelledby="online-benchmarks-title">
         <p class="software-kicker">Performance benchmarks · v0.68.20 vs. Prism, KiCad WebView, HuaQiu &amp; KiCanvas</p>
         <h2 id="online-benchmarks-title">#1 large-board load speed, wheel responsiveness &amp; lowest JS heap</h2>
+        <figure style="margin:1.25rem 0"><a href="{{ '/assets/images/projects/kicad-online/release-0.68.20/benchmark-0.68.20-5viewer.svg' | relative_url }}"><img src="{{ '/assets/images/projects/kicad-online/release-0.68.20/benchmark-0.68.20-5viewer.svg' | relative_url }}" width="1376" height="786" loading="lazy" alt="KiCad Online v0.68.20 5-Viewer Chrome 159 Performance Benchmark"></a><figcaption>5-viewer Chrome 159 comparison: KiCad Online v0.68.20 leads 42 MiB Marble cold ready (2,547 ms), wheel median (5.7 ms), and JS heap (240.1 MiB — 2.8×–3.9× smaller than all peers).</figcaption></figure>
         <p>Measured live in Chrome 159 (<code>1280×760</code>, DPR 1, ANGLE D3D11 on Intel Arc 140T WebGL2) across five browser PCB viewers on the pinned public Berkeley Lab Marble (42.02 MiB, ~205k primitives) and KERO Encoder (0.69 MiB) fixtures.</p>
         <div style="overflow-x:auto">
             <table>
