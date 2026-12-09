@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-08",
+  "checked_on": "2026-12-10",
   "wayricad": {
     "name": "WayriCAD",
     "version": "5.1.2",
@@ -32,25 +32,25 @@
   },
   "kicad_online": {
     "name": "KiCad Online",
-    "version": "0.60.1",
+    "version": "0.60.20",
     "android": "1.118",
     "channel": "GitHub release",
-    "released_on": "2026-12-08",
+    "released_on": "2026-12-10",
     "repo": "wayri/KiCad-Online",
-    "summary": "Coated-microstrip PCIe impedance accuracy, smooth 3D X-ray net inspection & zero-jank zoom, complete multi-project repository discovery, world-coordinate Annotate studio, click-and-see Calculator & Fast PI, prominent DNP markers, multi-issue Comments, Simulation Back navigation, and MPL-2.0 licensing.",
+    "summary": "#1 large-board load speed and lowest JS heap in 5-viewer Chrome 159 benchmarks, experimental OrCAD/Allegro (.DSN/.BRD) & PSpice support with real embedded vector symbols and direct Google Drive loading, sculpted 3D Fast DC Drop terrain and continuous Fast Interference Check overlays, collapsible context-aware status bar, and 2D/3D ruler center snapping.",
     "changes": [
-      "Accounted for saved F.Mask/B.Mask solder mask in outer-layer coated microstrip & differential-pair PCIe impedance, relaxed 45-degree diagonal gap tolerance, and fixed trace-impedance-panel HTMLCollection DOM lookup.",
-      "Eliminated 3D X-ray net-selection jitter and WebGL swapchain reallocations during desktop zoom, cached canvas rects in 2D and 3D to remove synchronous reflows on wheel scroll, and fixed repository project launcher discovery & styling.",
-      "Includes all v0.60.0 features: Annotate studio, prominent zoom-independent DNP markers, multi-issue Comments with inline publishing & deletion, Simulation Back navigation, and MPL-2.0 licensing."
+      "Monomorphic typed-array worker transfers cut 42 MiB Marble cold ready to 2,547 ms (#1 vs Prism, WebView, HuaQiu, KiCanvas), 5.7 ms wheel median (#1), and 240.1 MiB JS heap (2.8x-3.9x smaller than all peers).",
+      "Added experimental OrCAD Capture .DSN (real embedded Cache vector symbols, pins, globals & off-page connectors across all sheets), Allegro .BRD layout cross-probing, and PSpice support locally or directly from Google Drive and GitHub without API setup.",
+      "Upgraded Fast DC Drop (harmonic zone heatmaps, directional current arrows, sculpted 3D mountain terrain with Marching-Squares contours & live hover probing) and Fast Interference Check (continuous Gaussian-falloff 3D halos & parameter-driven NEXT/FEXT/Total/TDR victim curtains), plus non-compressing ribbon marquee, collapsible context-aware status bar, and 2D/3D ruler center snapping."
     ],
-    "note": "GitHub includes browser packages, the VS Code VSIX, and the Android 1.118 development APK. Each store follows its own release schedule.",
-    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.60.1",
+    "note": "GitHub includes verified browser ZIPs (Chrome/Edge/Chromium, Firefox + AMO source companion, Safari), the VS Code VSIX, and the Android 1.118 development APK. Each store follows its own review schedule.",
+    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.60.20",
     "distribution": {
-      "checked_on": "2026-12-08",
-      "github": "0.60.1 browser ZIPs and VSIX, plus the Android 1.118 development APK",
-      "vscode": "0.50.5 published on Visual Studio Marketplace (0.60.1 VSIX available on GitHub)",
-      "chrome": "0.50.5 published on Chrome Web Store (0.60.1 ZIP available on GitHub)",
-      "firefox": "0.50.5 published on Mozilla Add-ons (0.60.1 ZIP available on GitHub)"
+      "checked_on": "2026-12-10",
+      "github": "0.60.20 browser ZIPs, AMO source companion & VSIX, plus Android 1.118 development APK",
+      "vscode": "0.60.20 VSIX verified & ready for Visual Studio Marketplace (available on GitHub)",
+      "chrome": "0.60.20 ZIP verified & ready for Chrome Web Store (available on GitHub)",
+      "firefox": "0.60.20 ZIP & AMO source companion verified & ready for Mozilla Add-ons (available on GitHub)"
     }
   },
   "webview": {
