@@ -27,19 +27,19 @@ lang: en
         <p>Choose <strong>Annotate</strong> to capture the current view, then draw with the pen, point with an arrow, or place text. Use <strong>Done</strong> to return to the live drawing. Editable markup stays in the viewer session, and <strong>Save PNG</strong> gives you a copy to share.</p>
     </section>
     <section id="benchmarks" aria-labelledby="online-benchmarks-title">
-        <p class="software-kicker">Performance benchmarks · v0.60.20 vs. Prism, KiCad WebView, HuaQiu &amp; KiCanvas</p>
+        <p class="software-kicker">Performance benchmarks · v0.68.20 vs. Prism, KiCad WebView, HuaQiu &amp; KiCanvas</p>
         <h2 id="online-benchmarks-title">#1 large-board load speed, wheel responsiveness &amp; lowest JS heap</h2>
         <p>Measured live in Chrome 159 (<code>1280×760</code>, DPR 1, ANGLE D3D11 on Intel Arc 140T WebGL2) across five browser PCB viewers on the pinned public Berkeley Lab Marble (42.02 MiB, ~205k primitives) and KERO Encoder (0.69 MiB) fixtures.</p>
         <div style="overflow-x:auto">
             <table>
                 <thead><tr><th>Board &amp; Trial</th><th>Viewer</th><th>Viewport Ready</th><th>Wheel Median</th><th>Wheel p95</th><th>Final Draw</th><th>JS Heap</th></tr></thead>
                 <tbody>
-                    <tr><td><strong>BerkeleyLab/Marble</strong> (42 MiB, cold t0)</td><td><strong>KiCad Online 0.60.20</strong></td><td><strong>2,547 ms (#1)</strong></td><td><strong>5.7 ms (#1)</strong></td><td>11.9 ms</td><td>6 ms</td><td><strong>240.1 MiB (#1)</strong></td></tr>
+                    <tr><td><strong>BerkeleyLab/Marble</strong> (42 MiB, cold t0)</td><td><strong>KiCad Online 0.68.20</strong></td><td><strong>2,547 ms (#1)</strong></td><td><strong>5.7 ms (#1)</strong></td><td>11.9 ms</td><td>6 ms</td><td><strong>240.1 MiB (#1)</strong></td></tr>
                     <tr><td><strong>BerkeleyLab/Marble</strong> (42 MiB, cold t0)</td><td>KiCAD Prism</td><td>2,701 ms</td><td>9.2 ms</td><td>51.3 ms</td><td>15 ms</td><td>682.1 MiB</td></tr>
                     <tr><td><strong>BerkeleyLab/Marble</strong> (42 MiB, cold t0)</td><td>KiCad WebView (baseline)</td><td>2,910 ms</td><td>6.8 ms</td><td>13.1 ms</td><td>93 ms</td><td>700.3 MiB</td></tr>
                     <tr><td><strong>BerkeleyLab/Marble</strong> (42 MiB, cold t0)</td><td>HuaQiu / ECAD Viewer</td><td>7,987 ms</td><td>5.9 ms</td><td><strong>9.9 ms</strong></td><td><strong>4 ms</strong></td><td>928.5 MiB</td></tr>
                     <tr><td><strong>BerkeleyLab/Marble</strong> (42 MiB, cold t0)</td><td>KiCanvas</td><td>9,370 ms</td><td>7.2 ms</td><td>19.4 ms</td><td>5 ms</td><td>840.4 MiB</td></tr>
-                    <tr><td><strong>wayri/KERO</strong> (0.69 MiB, warm t1 / cold heap t0)</td><td><strong>KiCad Online 0.60.20</strong></td><td>136 ms</td><td><strong>5.4 ms (#1)</strong></td><td><strong>11.5 ms (#1)</strong></td><td>8 ms</td><td><strong>4.3 MiB (#1)</strong></td></tr>
+                    <tr><td><strong>wayri/KERO</strong> (0.69 MiB, warm t1 / cold heap t0)</td><td><strong>KiCad Online 0.68.20</strong></td><td>136 ms</td><td><strong>5.4 ms (#1)</strong></td><td><strong>11.5 ms (#1)</strong></td><td>8 ms</td><td><strong>4.3 MiB (#1)</strong></td></tr>
                     <tr><td><strong>wayri/KERO</strong> (0.69 MiB, warm t1 / cold heap t0)</td><td>HuaQiu / ECAD Viewer</td><td><strong>85 ms</strong></td><td>6.8 ms</td><td>14.1 ms</td><td>10 ms</td><td>26.6 MiB</td></tr>
                     <tr><td><strong>wayri/KERO</strong> (0.69 MiB, warm t1 / cold heap t0)</td><td>KiCad WebView (baseline)</td><td>110 ms</td><td>9.3 ms</td><td>15.2 ms</td><td>109 ms</td><td>10.3 MiB</td></tr>
                     <tr><td><strong>wayri/KERO</strong> (0.69 MiB, warm t1 / cold heap t0)</td><td>KiCanvas</td><td>160 ms</td><td>5.9 ms</td><td>15.5 ms</td><td><strong>5 ms</strong></td><td>11.0 MiB</td></tr>
@@ -47,7 +47,7 @@ lang: en
                 </tbody>
             </table>
         </div>
-        <p class="software-note">KiCad Online 0.60.20 uses 2.8×–3.9× less JS heap than all four peers on 42 MiB Marble while delivering full 3D, Fast DC Drop, Fast Interference Check, OrCAD/Allegro experimental import, BoM, PrintView, Gerbers, and visual review. <a href="https://github.com/wayri/KiCad-Online/blob/release/v0.60.20/docs/BENCHMARKS.md">Full benchmark details ↗</a></p>
+        <p class="software-note">KiCad Online 0.68.20 uses 2.8×–3.9× less JS heap than all four peers on 42 MiB Marble while delivering full 3D, Fast DC Drop, Fast Interference Check, OrCAD/Allegro experimental import, BoM, PrintView, Gerbers, and visual review. <a href="https://github.com/wayri/KiCad-Online/blob/release/v0.68.20/docs/BENCHMARKS.md">Full benchmark details ↗</a></p>
     </section>
     <section aria-labelledby="online-drawing-updates"><p class="software-kicker">Drawing and navigation</p><h2 id="online-drawing-updates">Keep the drawing, hierarchy and selection together.</h2><div class="software-grid"><article><h3>Back-side pad selection</h3><p>Pick a pad on the back of a 3D board and follow its saved net. The selection overlay yields to the saved geometry when picking.</p></article><article><h3>Connected sheet overview</h3><p>See the sheets and instances connected to the highlighted net. Clear the highlight to return to the full hierarchy.</p></article><article><h3>Review in place</h3><p>Use compact controls above new comments and replies. When a GitHub policy check stops a submission, the draft remains available.</p></article></div><p class="software-note">Each gallery capture identifies its build. See the release update above for current features and platform availability.</p></section>
 

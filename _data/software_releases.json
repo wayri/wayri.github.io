@@ -32,7 +32,7 @@
   },
   "kicad_online": {
     "name": "KiCad Online",
-    "version": "0.60.20",
+    "version": "0.68.20",
     "android": "1.118",
     "channel": "GitHub release",
     "released_on": "2026-12-10",
@@ -44,13 +44,13 @@
       "Upgraded Fast DC Drop (harmonic zone heatmaps, directional current arrows, sculpted 3D mountain terrain with Marching-Squares contours & live hover probing) and Fast Interference Check (continuous Gaussian-falloff 3D halos & parameter-driven NEXT/FEXT/Total/TDR victim curtains), plus non-compressing ribbon marquee, collapsible context-aware status bar, and 2D/3D ruler center snapping."
     ],
     "note": "GitHub includes verified browser ZIPs (Chrome/Edge/Chromium, Firefox + AMO source companion, Safari), the VS Code VSIX, and the Android 1.118 development APK. Each store follows its own review schedule.",
-    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.60.20",
+    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.68.20",
     "distribution": {
       "checked_on": "2026-12-10",
-      "github": "0.60.20 browser ZIPs, AMO source companion & VSIX, plus Android 1.118 development APK",
-      "vscode": "0.60.20 VSIX verified & ready for Visual Studio Marketplace (available on GitHub)",
-      "chrome": "0.60.20 ZIP verified & ready for Chrome Web Store (available on GitHub)",
-      "firefox": "0.60.20 ZIP & AMO source companion verified & ready for Mozilla Add-ons (available on GitHub)"
+      "github": "0.68.20 browser ZIPs, AMO source companion & VSIX, plus Android 1.118 development APK",
+      "vscode": "0.68.20 VSIX verified & ready for Visual Studio Marketplace (available on GitHub)",
+      "chrome": "0.68.20 ZIP verified & ready for Chrome Web Store (available on GitHub)",
+      "firefox": "0.68.20 ZIP & AMO source companion verified & ready for Mozilla Add-ons (available on GitHub)"
     }
   },
   "webview": {
