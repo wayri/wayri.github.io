@@ -21,10 +21,10 @@
     "channel": "Source-only experimental preview",
     "released_on": "2026-10-27",
     "repo": "wayri/SPIKE",
-    "summary": "A clearer power-tree overview and a Geometry \u2192 basic PI handoff to the existing PCB resistive-network solver.",
+    "summary": "A clearer power-tree overview and a Geometry → basic PI handoff to the existing PCB resistive-network solver.",
     "changes": [
       "Power-tree branches have direction, collapse, fit and zoom, with selection and evidence details. Inferred electrical paths still need review.",
-      "Geometry \u2192 basic PI passes normalized PCB copper to the existing routed DC solver and returns geometry-linked fields; it does not infer electrical properties from arbitrary STEP solids.",
+      "Geometry → basic PI passes normalized PCB copper to the existing routed DC solver and returns geometry-linked fields; it does not infer electrical properties from arbitrary STEP solids.",
       "Saved thermal studies reopen in thermal setup. Workspace search, board-net controls and axis rotation rings have been refined."
     ],
     "note": "This source-only hotfix adds no installer or numerical kernel. Numerical review remains incomplete and the full Python suite does not pass; use the release record for the exact limits.",
@@ -37,9 +37,9 @@
     "channel": "GitHub release",
     "released_on": "2026-12-10",
     "repo": "wayri/KiCad-Online",
-    "summary": "#1 large-board load speed and lowest JS heap in 5-viewer Chrome 159 benchmarks, experimental OrCAD/Allegro (.DSN/.BRD) & PSpice support with real embedded vector symbols and direct Google Drive loading, sculpted 3D Fast DC Drop terrain and continuous Fast Interference Check overlays, collapsible context-aware status bar, and 2D/3D ruler center snapping.",
+    "summary": "Monomorphic typed-array worker streaming for large boards, experimental OrCAD/Allegro (.DSN/.BRD) & PSpice support with embedded Cache vector symbols and direct Google Drive loading, sculpted 3D Fast DC Drop terrain and continuous Fast Interference Check overlays, collapsible context-aware status bar, and 2D/3D ruler center snapping.",
     "changes": [
-      "Monomorphic typed-array worker transfers cut 42 MiB Marble cold ready to 2,547 ms (#1 vs Prism, WebView, HuaQiu, KiCanvas), 5.7 ms wheel median (#1), and 240.1 MiB JS heap (2.8x-3.9x smaller than all peers).",
+      "Monomorphic typed-array worker transfers measured at 2,547 ms cold ready, 5.7 ms wheel median, and 240.1 MiB sampled JS heap on the 42 MiB Berkeley Lab Marble PCB in Chrome 159 (5.4 ms wheel median and 4.3 MiB cold heap on KERO).",
       "Added experimental OrCAD Capture .DSN (real embedded Cache vector symbols, pins, globals & off-page connectors across all sheets), Allegro .BRD layout cross-probing, and PSpice support locally or directly from Google Drive and GitHub without API setup.",
       "Upgraded Fast DC Drop (harmonic zone heatmaps, directional current arrows, sculpted 3D mountain terrain with Marching-Squares contours & live hover probing) and Fast Interference Check (continuous Gaussian-falloff 3D halos & parameter-driven NEXT/FEXT/Total/TDR victim curtains), plus non-compressing ribbon marquee, collapsible context-aware status bar, and 2D/3D ruler center snapping."
     ],
