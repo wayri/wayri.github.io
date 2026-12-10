@@ -7,7 +7,26 @@ permalink: /kicad-webview/docs/quick-start/
 doc_section: quick-start
 ---
 
-Add KiCad WebView to a plain HTML page with a script tag or browser ES module. **No Node.js, npm installation or build step is needed.** You only need an HTTP(S) host, such as GitHub Pages. The npm and CDN examples use the published `{{ site.data.webview_release.npm }}` package. The current self-hosted SDK is **{{ site.data.webview_release.self_hosted }}**. For exploded 3D inspection and the sheet browser, see the [current self-hosting example](#self-hosted-070-sdk); saved BoM and board data were introduced in [0.5.0](#self-hosted-050-sdk). The archived website SDK retains its immutable `0.1.0-beta.2` URLs. The examples below load the credited OLIMEX public project, including its PCB, schematic and 28 supplied model assets. Unresolved models remain labelled stand-ins.
+Use a script tag to embed an interactive KiCad schematic, PCB layout or 3D board in plain HTML. The browser runs the viewer with no Node.js or build step. The self-hosted SDK is **{{ site.data.webview_release.self_hosted }}**. npm and package CDN examples use the published **{{ site.data.webview_release.npm }}** version.
+
+## GitHub Pages
+
+Copy this example into a page published by GitHub Pages. It loads the public KERO Encoder board using the versioned self-hosted SDK.
+
+```html
+<div id="kicad-board" style="height: clamp(360px, 65vh, 720px)"></div>
+<script src="https://wayri.github.io/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/kicad-webview.min.js"></script>
+<script>
+  const viewer = new KiCadWebView.Viewer('#kicad-board');
+  viewer.load('https://wayri.github.io/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/demo/Encoder.kicad_pcb', { view: 'pcb' });
+</script>
+```
+
+- Use your own `.kicad_pcb` for layout or 3D, a `.kicad_sch` for a schematic, or a [project manifest or ZIP](/kicad-webview/docs/hosting/) to keep companion files together.
+- With a GitHub project site, use a path relative to the page such as `./designs/board.kicad_pcb` to retain the repository path. A cross-origin file host must allow CORS.
+- To switch the sample to 3D, set `view: '3d'`. Include supported component model assets with your own project for detailed assembly previews. Missing models can appear as labelled stand-ins.
+
+[Open the live KERO workspace](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/workspace.html) · [Compare KiCad viewers](/kicad-viewer/#compare-viewers).
 
 <span id="self-hosted-060-sdk"></span>
 
