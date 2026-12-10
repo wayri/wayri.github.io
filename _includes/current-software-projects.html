@@ -64,10 +64,10 @@
 
 <article id="project-step3-cad" class="software-project-card doc-container p-4 border-l-4 border-l-themeBorder relative overflow-hidden bg-themeContainer">
     <div class="flex justify-between items-start gap-3 mb-2">
-        <h4 class="font-bold text-themeText text-lg"><a href="{{ '/projects/step3-cad/' | relative_url }}">step3 CAD</a></h4>
-        <span class="text-sm text-themeMuted">Offline viewer · MPL-2.0</span>
+        <h4 class="font-bold text-themeText text-lg"><a href="{{ site.data.product_capability_media.step3_cad.url }}">step3 CAD</a></h4>
+        <span class="text-[10px] font-mono text-themeMuted uppercase">Offline viewer · MPL-2.0</span>
     </div>
-    <a href="{{ '/projects/step3-cad/' | relative_url }}"><img src="{{ '/assets/images/projects/step3-cad.svg' | relative_url }}" width="159" height="58" alt="step3 CAD project page"></a>
-    <p class="text-sm text-themeMuted">Inspect STEP assemblies and engineering drawings with cross sections, measurements and portable inspection views. The step3c WebView development SDK adds a browser embed, local HTTP API and MCP integration.</p>
-    <div class="project-links"><a href="{{ '/projects/step3-cad/' | relative_url }}">Project details</a><a href="https://wayri.github.io/step3-cad/webview.html">WebView guide</a><a href="https://github.com/wayri/step3-cad">GitHub source</a></div>
+    {% include product-capability-gallery.html product='step3_cad' compact=true %}
+    <p class="text-sm text-themeMuted">Inspect STEP assemblies offline with section cuts and measurements. Save annotated review views, or extract a planar face to DXF.</p>
+    <div class="project-links"><a href="{{ site.data.product_capability_media.step3_cad.url }}">Website &amp; demos ↗</a><a href="https://github.com/wayri/step3-cad/releases/latest">Downloads</a><a href="https://wayri.github.io/step3-cad/webview.html">WebView guide</a></div>
 </article>

@@ -136,5 +136,41 @@
         "height": 984
       }
     ]
+  },
+  "step3_cad": {
+    "name": "step3 CAD",
+    "url": "https://wayri.github.io/step3-cad/",
+    "slides": [
+      {
+        "image": "/assets/images/projects/step3-cad/section.png",
+        "title": "Inspect the assembly in section",
+        "description": "Move a section plane through the assembly and inspect internal geometry.",
+        "alt": "step3 CAD showing a hatched cross-section through a sample assembly",
+        "width": 1280,
+        "height": 800,
+        "context": "Product screenshot · section inspection",
+        "source": "https://wayri.github.io/step3-cad/"
+      },
+      {
+        "image": "/assets/images/projects/step3-cad/review.png",
+        "title": "Save a view for review",
+        "description": "Keep markup, camera, section and part visibility together in a named view.",
+        "alt": "Annotation on a sectioned assembly beside the saved review views panel",
+        "width": 1440,
+        "height": 1000,
+        "context": "Browser capture · annotated sample assembly",
+        "source": "https://github.com/wayri/step3-cad/releases/tag/v0.2.13"
+      },
+      {
+        "image": "/assets/images/projects/step3-cad/face-profile.png",
+        "title": "Turn a face into a profile",
+        "description": "Export a planar face to DXF or start a profile you can edit and extrude.",
+        "alt": "Extruded plate with a through-hole and the extracted contour editor in step3 CAD",
+        "width": 1440,
+        "height": 1000,
+        "context": "Experimental modeling · browser mesh",
+        "source": "https://github.com/wayri/step3-cad/releases/tag/v0.2.13"
+      }
+    ]
   }
 }
