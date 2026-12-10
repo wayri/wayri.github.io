@@ -1,14 +1,14 @@
 ---
 layout: product
-title: "KiCad Online | Online KiCad, Altium, EAGLE & OrCAD/Allegro Schematic, PCB, 3D & Gerber Viewer"
-description: "Open KiCad, Altium Designer (.SchDoc/.PcbDoc), Autodesk EAGLE (.sch/.brd), and OrCAD/Allegro (.DSN/.BRD) schematics, PCBs, 3D boards, Gerbers & BoMs online on GitHub, GitLab, Google Drive, VS Code or Android."
+title: "KiCad Online | KiCad Schematic, PCB & 3D Viewer"
+description: "KiCad Online is a browser viewer for KiCad schematics, PCB layouts and 3D boards. Review local files and visual GitHub or GitLab diffs with pinned comments."
 permalink: /kicad-online/
 image: /assets/images/projects/kicad-online/release-2026-11-30/pcb-neutral-dark.jpg
 lang: en
 ---
 <link rel="stylesheet" href="{{ '/assets/css/software-project.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <main class="software-project kicad-online-page">
-    <header id="next-preview"><div class="kicad-online-intro"><p class="software-kicker"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Browser · VS Code · Android</p><h1>KiCad Online<small>Formerly KiView / KiCad Visual Review</small></h1><p class="software-lead">Open KiCad, Altium Designer (<code>.SchDoc</code>/<code>.PcbDoc</code>), Autodesk EAGLE (<code>.sch</code>/<code>.brd</code>), and OrCAD/Allegro &amp; PSpice (<code>.DSN</code>/<code>.BRD</code>) schematics, PCB layouts, 3D boards, and Gerbers from GitHub, GitLab, Google Drive, or local files. Cross-probe components and nets, run Fast DC Drop &amp; Fast Interference Check screening, inspect Bills of Materials, and review changes between revisions.</p></div><nav class="software-actions" aria-label="KiCad Online downloads"><a href="https://chromewebstore.google.com/detail/klfdjlbngpoopegjmbajaidgodpmjaoc"><i class="fa-brands fa-chrome" aria-hidden="true"></i> Chrome Web Store</a><a href="https://addons.mozilla.org/en-US/firefox/addon/pocket-kiview-kicad-review/"><i class="fa-brands fa-firefox-browser" aria-hidden="true"></i> Mozilla Add-ons</a><a href="https://marketplace.visualstudio.com/items?itemName=wayri.kicad-visual-review"><i class="fa-solid fa-code" aria-hidden="true"></i> VS Code</a><a href="#android"><i class="fa-brands fa-android" aria-hidden="true"></i> Android preview</a><a href="https://github.com/wayri/KiCad-Online"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub repository ↗</a></nav><p class="software-note">Independent of the KiCad project. Features and release versions may differ between hosts.</p>{% include kicad-online-gallery.html %}</header>
+    <header id="next-preview"><div class="kicad-online-intro"><p class="software-kicker"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Browser · VS Code · Android</p><h1>KiCad Online<small>Formerly KiView / KiCad Visual Review</small></h1><p class="software-lead">KiCad Online is a browser viewer for <code>.kicad_sch</code> schematics, <code>.kicad_pcb</code> layouts and interactive 3D boards. Open a local project or review a GitHub or GitLab repository. Cross-probe parts and nets, compare saved revisions and pin comments to the drawing.</p></div><nav class="software-actions" aria-label="KiCad Online downloads"><a href="https://chromewebstore.google.com/detail/klfdjlbngpoopegjmbajaidgodpmjaoc"><i class="fa-brands fa-chrome" aria-hidden="true"></i> Chrome Web Store</a><a href="https://addons.mozilla.org/en-US/firefox/addon/pocket-kiview-kicad-review/"><i class="fa-brands fa-firefox-browser" aria-hidden="true"></i> Mozilla Add-ons</a><a href="https://marketplace.visualstudio.com/items?itemName=wayri.kicad-visual-review"><i class="fa-solid fa-code" aria-hidden="true"></i> VS Code</a><a href="#android"><i class="fa-brands fa-android" aria-hidden="true"></i> Android preview</a><a href="https://github.com/wayri/KiCad-Online"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub repository ↗</a></nav><p class="software-note">Independent of the KiCad project. Features and release versions may differ between hosts.</p>{% include kicad-online-gallery.html %}</header>
 
     <section id="demo-video" aria-labelledby="online-demo-video-title">
         <p class="software-kicker">Interactive walkthrough · ARTS-1 IRCA</p>
@@ -29,7 +29,8 @@ lang: en
             <li>Open a KiCad repository on GitHub or GitLab and select the extension, or choose a local project folder from the dashboard.</li>
             <li>Switch between the schematic, PCB layout, and 3D view. Select a net or part to follow it across views.</li>
         </ol>
-        <p><a href="https://github.com/wayri/KiCad-Online/blob/main/docs/INSTALL.md">Installation guide</a> · <a href="{{ '/kicad-viewer/' | relative_url }}">Compare review and embedding options</a></p>
+        <p><a href="https://github.com/wayri/KiCad-Online/blob/main/docs/INSTALL.md">Installation guide</a> · <a href="{{ '/review-kicad-pull-requests/' | relative_url }}">Review a KiCad pull request</a> · <a href="{{ '/kicad-viewer/' | relative_url }}">Compare review and embedding options</a></p>
+        <p>KiCad Online also opens Gerbers and bills of materials. Supported file sources include Google Drive. Experimental viewers cover selected Altium Designer, Autodesk EAGLE and OrCAD/Allegro formats.</p>
     </section>
     {% include product-walkthrough.html product='online' %}
     {% include software-release.html product='kicad_online' %}
@@ -137,13 +138,16 @@ lang: en
       "@type": "SoftwareApplication",
       "@id": "https://wayri.github.io/kicad-online/#software",
       "name": "KiCad Online",
-      "alternateName": ["KiView", "KiCad Visual Review", "Pocket KiView"],
-      "description": "Open KiCad, Altium Designer (.SchDoc/.PcbDoc), Autodesk EAGLE (.sch/.brd), and OrCAD/Allegro (.DSN/.BRD) schematics, PCB layouts, 3D boards, Gerbers and BoMs on GitHub, GitLab, Google Drive, VS Code or Android.",
-      "keywords": "KiCad viewer, Altium online viewer, SchDoc viewer, PcbDoc viewer, EAGLE brd viewer, OrCAD DSN viewer, Allegro BRD viewer, Gerber viewer, PCB 3D viewer, GitHub KiCad extension, Google Drive PCB viewer",
+      "alternateName": [
+        "KiView",
+        "KiCad Visual Review",
+        "Pocket KiView"
+      ],
+      "description": "KiCad Online is a browser viewer for KiCad schematics, PCB layouts and 3D boards. Review local files and visual GitHub or GitLab diffs with pinned comments.",
       "url": "https://wayri.github.io/kicad-online/",
       "applicationCategory": "DesignApplication",
-      "operatingSystem": "Chrome, Edge, Brave, Firefox, Safari, VS Code (Windows, Linux, macOS), Android",
-      "downloadUrl": "https://github.com/wayri/KiCad-Online/releases",
+      "operatingSystem": "Windows, macOS, Linux, Android (preview)",
+      "downloadUrl": "https://github.com/wayri/KiCad-Online/releases/latest",
       "image": "https://wayri.github.io/assets/images/projects/kicad-online/release-2026-11-30/pcb-neutral-dark.jpg",
       "isAccessibleForFree": true,
       "offers": {
@@ -153,7 +157,7 @@ lang: en
       },
       "featureList": [
         "WebGL2 KiCad schematic, PCB layout and 3D board viewing",
-        "Public, private and SAML SSO GitHub, GitLab and direct Google Drive project review",
+        "GitHub and GitLab repository review, local project access, and direct Google Drive file loading",
         "Experimental Altium Designer (.SchDoc/.PcbDoc/.PrjPcb), Autodesk EAGLE (.sch/.brd), OrCAD Capture .DSN (embedded vector symbols), Allegro .BRD cross-probing and PSpice viewing",
         "Fast DC Drop (3D topographic terrain and zone current arrows) and Fast Interference Check (3D crosstalk halos and victim curtains)",
         "2D/3D ruler center snapping, world-coordinate Annotate studio, visual Git revision comparison and anchored Issue comments",
@@ -166,9 +170,14 @@ lang: en
       },
       "sameAs": [
         "https://github.com/wayri/KiCad-Online",
-        "https://chromewebstore.google.com/detail/klfdjlbngpoopegjmbajaidgodpmjaoc",
+        "https://chromewebstore.google.com/detail/kicad-online/klfdjlbngpoopegjmbajaidgodpmjaoc",
         "https://addons.mozilla.org/en-US/firefox/addon/pocket-kiview-kicad-review/",
         "https://marketplace.visualstudio.com/items?itemName=wayri.kicad-visual-review"
+      ],
+      "mainEntityOfPage": "https://wayri.github.io/kicad-online/",
+      "screenshot": [
+        "https://wayri.github.io/assets/images/projects/kicad-online/release-0.68.20/06-fast-dc-drop-2d-voltage.png",
+        "https://wayri.github.io/assets/images/projects/kicad-online/release-0.68.20/09-fast-interference-check-2d-halos.png"
       ]
     },
     {
@@ -176,9 +185,14 @@ lang: en
       "@id": "https://wayri.github.io/kicad-online/#source",
       "name": "KiCad Online repository",
       "codeRepository": "https://github.com/wayri/KiCad-Online",
-      "programmingLanguage": ["JavaScript", "TypeScript"],
+      "programmingLanguage": [
+        "JavaScript",
+        "TypeScript"
+      ],
       "license": "https://github.com/wayri/KiCad-Online/blob/main/LICENSE",
-      "targetProduct": { "@id": "https://wayri.github.io/kicad-online/#software" }
+      "targetProduct": {
+        "@id": "https://wayri.github.io/kicad-online/#software"
+      }
     },
     {
       "@type": "FAQPage",

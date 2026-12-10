@@ -1,0 +1,37 @@
+---
+layout: product
+title: "How to Review KiCad Pull Requests and Compare PCB Revisions"
+description: "Compare KiCad schematic and PCB changes in a GitHub pull request. Inspect moved parts, follow nets across drawings and pin review comments using KiCad Online."
+permalink: /review-kicad-pull-requests/
+image: https://raw.githubusercontent.com/wayri/KiCad-Online/main/docs/images/0.20.8/comments-delta-dark.jpg
+lang: en
+---
+<link rel="stylesheet" href="{{ '/assets/css/software-project.css' | relative_url }}">
+<main class="software-project">
+    <header>
+        <h1>Review a KiCad pull request</h1>
+        <p class="software-lead">Compare the schematic and PCB before and after a change in GitHub. KiCad Online lets you inspect moved footprints, follow the affected nets, and attach a review comment to the drawing.</p>
+        <p><a href="{{ '/kicad-online/' | relative_url }}">Get KiCad Online</a> · <a href="https://github.com/wayri/KERO">Browse the public KERO KiCad project</a></p>
+    </header>
+    <section aria-labelledby="open-comparison">
+        <h2 id="open-comparison">Open the base and proposed revisions</h2>
+        <ol>
+            <li>Open the GitHub pull request in a browser with KiCad Online installed, then open the project from the extension. Start from the pull request so the viewer can retain its revision context.</li>
+            <li>Open the schematic or PCB comparison and check which saved commits are displayed as base and head. If the viewer cannot verify the merge base, use a known base revision before drawing conclusions from the diff.</li>
+            <li>Use the change list to find a reference, net or sheet. Check the two drawings around that item to understand which nearby parts and connections are affected.</li>
+        </ol>
+    </section>
+    <section aria-labelledby="comment-on-change">
+        <h2 id="comment-on-change">Leave feedback that points to the drawing</h2>
+        <p>Use a point or area marker for feedback such as a moved connector, changed clearance, or a route that needs inspection. A linked comment can carry the drawing path, saved revision and location so another reviewer can return to the same area. Publishing to a repository issue or discussion depends on repository permissions and the available provider integration.</p>
+        <figure>
+            <img src="https://raw.githubusercontent.com/wayri/KiCad-Online/main/docs/images/0.20.8/comments-delta-dark.jpg" loading="lazy" alt="KiCad Online PCB view showing a footprint move and its linked review comment">
+            <figcaption>Example of locating a footprint move from its linked review comment.</figcaption>
+        </figure>
+    </section>
+    <section aria-labelledby="compare-local">
+        <h2 id="compare-local">Compare revisions without a pull request</h2>
+        <p>For a local review, compare base and head design files or folders. Keep the project hierarchy together if the schematic has subsheets or the board uses models stored in the project. Use KiCad to edit the design and run ERC and DRC.</p>
+        <p><a href="https://github.com/wayri/KiCad-Online/blob/main/USER-GUIDE.md">KiCad Online user guide</a> · <a href="{{ '/kicad-viewer/' | relative_url }}">Compare KiCad viewer options</a></p>
+    </section>
+</main>
