@@ -33,7 +33,10 @@
   "kicad_online": {
     "name": "KiCad Online",
     "version": "0.68.20",
-    "android": "1.118",
+    "android_preview": {
+      "version": "1.118",
+      "release": "0.60.1"
+    },
     "channel": "GitHub release",
     "released_on": "2026-12-10",
     "repo": "wayri/KiCad-Online",
@@ -43,14 +46,14 @@
       "Added experimental OrCAD Capture .DSN (real embedded Cache vector symbols, pins, globals & off-page connectors across all sheets), Allegro .BRD layout cross-probing, and PSpice support locally or directly from Google Drive and GitHub without API setup.",
       "Upgraded Fast DC Drop (harmonic zone heatmaps, directional current arrows, sculpted 3D mountain terrain with Marching-Squares contours & live hover probing) and Fast Interference Check (continuous Gaussian-falloff 3D halos & parameter-driven NEXT/FEXT/Total/TDR victim curtains), plus non-compressing ribbon marquee, collapsible context-aware status bar, and 2D/3D ruler center snapping."
     ],
-    "note": "GitHub includes verified browser ZIPs (Chrome/Edge/Chromium, Firefox + AMO source companion, Safari), the VS Code VSIX, and the Android 1.118 development APK. Each store follows its own review schedule.",
+    "note": "GitHub includes browser ZIPs for Chromium, Firefox and Safari, the Firefox source companion, and a VS Code VSIX. Store versions follow their own release schedules.",
     "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.68.20",
     "distribution": {
       "checked_on": "2026-12-10",
-      "github": "0.68.20 browser ZIPs, AMO source companion & VSIX, plus Android 1.118 development APK",
-      "vscode": "0.68.20 VSIX verified & ready for Visual Studio Marketplace (available on GitHub)",
-      "chrome": "0.68.20 ZIP verified & ready for Chrome Web Store (available on GitHub)",
-      "firefox": "0.68.20 ZIP & AMO source companion verified & ready for Mozilla Add-ons (available on GitHub)"
+      "github": "0.68.20 browser ZIPs, Firefox source companion and VS Code VSIX",
+      "vscode": "0.68.20 VSIX available on GitHub. See the Marketplace listing for the store version.",
+      "chrome": "0.68.20 Chromium ZIP available on GitHub. See the store listing for the extension version.",
+      "firefox": "0.68.20 Firefox ZIP and source companion available on GitHub. See Mozilla Add-ons for the store version."
     }
   },
   "webview": {
