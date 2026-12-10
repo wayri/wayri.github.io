@@ -11,22 +11,7 @@ Use a script tag to embed an interactive KiCad schematic, PCB layout or 3D board
 
 ## GitHub Pages
 
-Copy this example into a page published by GitHub Pages. It loads the public KERO Encoder board using the versioned self-hosted SDK.
-
-```html
-<div id="kicad-board" style="height: clamp(360px, 65vh, 720px)"></div>
-<script src="https://wayri.github.io/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/kicad-webview.min.js"></script>
-<script>
-  const viewer = new KiCadWebView.Viewer('#kicad-board');
-  viewer.load('https://wayri.github.io/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/demo/Encoder.kicad_pcb', { view: 'pcb' });
-</script>
-```
-
-- Use your own `.kicad_pcb` for layout or 3D, a `.kicad_sch` for a schematic, or a [project manifest or ZIP](/kicad-webview/docs/hosting/) to keep companion files together.
-- With a GitHub project site, use a path relative to the page such as `./designs/board.kicad_pcb` to retain the repository path. A cross-origin file host must allow CORS.
-- To switch the sample to 3D, set `view: '3d'`. Include supported component model assets with your own project for detailed assembly previews. Missing models can appear as labelled stand-ins.
-
-[Open the live KERO workspace](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/workspace.html) · [Compare KiCad viewers](/kicad-viewer/#compare-viewers).
+[Embed a KiCad PCB on GitHub Pages](/embed-kicad-on-github-pages/) with a downloadable Layout and 3D example. The guide covers project-site paths, the publishing folder, and companion files.
 
 <span id="self-hosted-060-sdk"></span>
 

@@ -22,7 +22,7 @@ KiCad Online (formerly KiView, KiCad Visual Review or Pocket KiView) is an indep
 - [Latest KiCad Online release](https://github.com/wayri/KiCad-Online/releases/latest): Current version and platform downloads.
 - [KiCad Online GitHub Repository](https://github.com/wayri/KiCad-Online): Source repository under the KiCad Online Source-Available License, with installation instructions, benchmarks and release downloads.
 - [KiCad WebView](https://wayri.github.io/kicad-webview/): Free MPL-2.0 client-side JavaScript SDK for KiCad schematic, PCB, interactive 3D, Gerber, Excellon, BoM and saved results. The release page distinguishes npm availability from self-hosted SDK versions.
-- [Embed KiCad on GitHub Pages](https://wayri.github.io/kicad-webview/docs/quick-start/#github-pages): Plain HTML example using the public KERO PCB. Includes relative URLs, CORS and 3D model guidance.
+- [Embed KiCad on GitHub Pages](https://wayri.github.io/embed-kicad-on-github-pages/): Plain HTML example using the public KERO PCB. Includes relative URLs, CORS and 3D model guidance.
 - [WebView release status](https://wayri.github.io/kicad-webview/docs/releases/): Verified self-hosted, npm and CDN distribution status.
 - [PCB viewer benchmark methodology](https://wayri.github.io/kicad-webview/docs/performance/#layout-comparison): Board fixtures, load and interaction measurements, and memory limits.
 - [KiCad WebView Documentation](https://wayri.github.io/kicad-webview/docs/): Quick start, stable Embed API 1.0 reference (`Viewer`, `linkViewers`, `DemoController`), PCB viewer performance benchmarks, WayriCAD result overlays, hosting/CORS setup, and MPL-2.0 licensing.

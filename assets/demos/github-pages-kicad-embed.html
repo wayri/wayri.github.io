@@ -1,0 +1,64 @@
+---
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive KiCad PCB and 3D example</title>
+<meta name="robots" content="noindex">
+<style>
+  body { max-width: 72rem; margin: 1.5rem auto; padding: 0 1rem; font: 1rem/1.5 system-ui, sans-serif; }
+  h1 { font-size: clamp(1.4rem, 4vw, 2rem); }
+  #pcb { height: clamp(360px, 65vh, 720px); border: 1px solid #7b8794; border-radius: .5rem; overflow: hidden; }
+  label { display: inline-block; margin-bottom: .6rem; }
+  select { font: inherit; }
+</style>
+<main>
+  <h1>KERO Encoder PCB</h1>
+  <p>Zoom in to inspect the PCB layout. Choose 3D to orbit the board.</p>
+  <label>View
+    <select id="board-view" disabled>
+      <option value="pcb">PCB layout</option>
+      <option value="3d">3D board</option>
+    </select>
+  </label>
+  <div id="pcb"></div>
+  <p id="status" role="status">Loading the board…</p>
+  <noscript>Enable JavaScript to use the interactive viewer.</noscript>
+  <p><a href="https://github.com/wayri/KERO">KERO source and license</a> ·
+    <a href="https://wayri.github.io/embed-kicad-on-github-pages/">Embed this viewer on GitHub Pages</a></p>
+</main>
+<script src="https://wayri.github.io/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/kicad-webview.min.js"></script>
+<script>
+  const board = 'https://wayri.github.io/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/demo/Encoder.kicad_pcb';
+  const mode = document.querySelector('#board-view');
+  const status = document.querySelector('#status');
+
+  async function openBoard() {
+    try {
+      const viewer = new KiCadWebView.Viewer('#pcb');
+      if (!await viewer.load(board, { view: 'pcb' })) throw new Error('Could not open the PCB.');
+      status.textContent = '';
+      mode.disabled = false;
+      let activeView = 'pcb';
+      mode.addEventListener('change', async () => {
+        mode.disabled = true;
+        try {
+          if (!await viewer.setView(mode.value)) throw new Error('Could not open this view.');
+          activeView = mode.value;
+          status.textContent = '';
+        } catch (error) {
+          mode.value = activeView;
+          status.textContent = error.message;
+        } finally {
+          mode.disabled = false;
+        }
+      });
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  }
+  openBoard();
+</script>
+</html>

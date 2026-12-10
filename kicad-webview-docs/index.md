@@ -37,7 +37,7 @@ Choose dim, bright or isolated highlights with source or accent colors; search s
 | Explore saved parts and board statistics | [BoM and board data](/kicad-webview/docs/bom-analytics/) |
 | Bring WayriCAD results into a webpage | [WayriCAD results](/kicad-webview/docs/wayricad-results/) |
 | See the latest improvements | [What’s new & releases](/kicad-webview/docs/releases/) |
-| Embed a PCB on GitHub Pages or a static website | [Copy a working HTML example](/kicad-webview/docs/quick-start/#github-pages) |
+| Embed a PCB on GitHub Pages or a static website | [Copy a working HTML example](/embed-kicad-on-github-pages/) |
 | Choose between WebView, KiCanvas, Prism and Huaqiu | [Compare KiCad viewers by workflow](/kicad-viewer/#compare-viewers) |
 | Inspect a PCB, schematic, 3D board or fabrication files | [User guide](/kicad-webview/docs/user-guide/) |
 | Integrate the library into an application | [API & exports](/kicad-webview/docs/api/) |

@@ -42,7 +42,7 @@
 
 - **Canonical Product Page & Live Demos:** https://wayri.github.io/kicad-webview/
 - **Documentation Hub:** https://wayri.github.io/kicad-webview/docs/
-- **Quick Start and GitHub Pages example:** https://wayri.github.io/kicad-webview/docs/quick-start/#github-pages
+- **Quick Start and GitHub Pages example:** https://wayri.github.io/embed-kicad-on-github-pages/
 - **Self-hosted, npm and CDN release status:** https://wayri.github.io/kicad-webview/docs/releases/
 - **API Reference (Stable Embed Contract 1.0):** https://wayri.github.io/kicad-webview/docs/api/
 - **Performance Benchmarks:** https://wayri.github.io/kicad-webview/docs/performance/
