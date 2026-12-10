@@ -6,6 +6,17 @@ doc_section: releases
 description: KiCad WebView release notes, WayriCAD saved results, layer inspection and mobile integrations.
 ---
 
+## 2.0.0 workspace, live preview and simulation plots
+
+**2.0.0 is available on GitHub and as the self-hosted SDK.** npm and package CDN links currently use 1.2.7. The embed contract remains at 1.0.
+
+- Schematic, Layout, 3D and BoM share one ribbon and compact properties.
+- The localhost preview follows saved edits. Trusted tools can change tabs and cameras.
+- Modern simulator workbooks and exported CSV traces open from the workspace.
+- Marble's median BoM import fell from 432.8 to 394.7 ms and peak process memory from 448.2 to 387.6 MiB.
+
+[GitHub release and ZIP](https://github.com/wayri/kicad-webview/releases/tag/v2.0.0) · [Try the workspace](/assets/lib/kicad-webview/releases/2.0.0/workspace.html) · [Workspace API](/kicad-webview/docs/workspace/) · [BoM benchmark method](/kicad-webview/docs/performance/#bom-import-in-200)
+
 <span id="webview-124"></span>
 
 ## 1.2.7 — 3D net inspection, Layout motion and portable reviews

@@ -18,6 +18,10 @@ Add KiCad WebView to a plain HTML page with a script tag or browser ES module. *
 
 <span id="self-hosted-120-sdk"></span>
 
+## Unified workspace
+
+[Open the KERO demo](/assets/lib/kicad-webview/releases/2.0.0/workspace.html) or [copy the workspace embed and live preview command](/kicad-webview/docs/workspace/). `WorkspaceViewer` is included in the full self-hosted 2.0.0 SDK.
+
 ## Self-hosted {{ site.data.webview_release.self_hosted }} SDK
 
 Download the **{{ site.data.webview_release.self_hosted }} SDK** from its [GitHub release](https://github.com/wayri/kicad-webview/releases/tag/v{{ site.data.webview_release.self_hosted }}). For package manager or CDN installs, use the published **{{ site.data.webview_release.npm }}** version below. Both distributions run as classic scripts or browser modules.

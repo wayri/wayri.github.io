@@ -56,16 +56,16 @@
   "webview": {
     "name": "KiCad WebView",
     "channel": "Stable self-hosted SDK",
-    "released_on": "2026-12-04",
+    "released_on": "2026-12-10",
     "repo": "wayri/kicad-webview",
-    "version": "1.2.7",
-    "summary": "Smoother mobile pinch on dense highlighted 3D boards, lighter Layout motion and portable saved-location reviews.",
+    "version": "2.0.0",
+    "summary": "Single-ribbon Schematic, Layout, 3D and BoM workspace with saved-edit previews and simulation plots.",
     "changes": [
-      "Jumperless V5 with GND highlighted improved emulated touch pinch from 48.3 to 33.3 ms p95. The worst desktop zoom trial improved, with a slightly slower median desktop trial.",
-      "Dense focus reuses a smaller motion framebuffer. Exact geometry returns when the camera settles.",
-      "Portable reviews link saved drawing locations across schematic, PCB and 3D views."
+      "Open a saved design in one workspace with compact inspection in dark and light modes.",
+      "Follow local saves and drive the active tab, camera, zoom and orbit through trusted view commands.",
+      "Inspect KiCad JSON simulator workbooks and plot saved CSV traces. Marble BoM import used 13.5% less peak process memory in matched tests."
     ],
-    "note": "Available on GitHub, npm, jsDelivr and UNPKG.",
-    "guide": "https://github.com/wayri/kicad-webview/releases/tag/v1.2.7"
+    "note": "2.0.0 is available on GitHub and the website. npm and the package CDNs currently serve 1.2.7.",
+    "guide": "https://github.com/wayri/kicad-webview/releases/tag/v2.0.0"
   }
 }

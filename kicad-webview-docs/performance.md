@@ -25,6 +25,15 @@ doc_section: performance
 }
 </script>
 
+## BoM import in 2.0.0
+
+| Saved board | Parts | Baseline → 2.0.0 median BoM | Baseline → 2.0.0 median peak process RAM |
+| --- | ---: | ---: | ---: |
+| KERO Encoder | 79 | 29.4 → 26.2 ms | 60.0 → 57.3 MiB |
+| Berkeley Lab Marble | 1,006 | 432.8 → 394.7 ms | 448.2 → 387.6 MiB |
+
+Three alternating fresh Node.js processes per build loaded the same source. The serialized BoM reports matched. Peak process RAM includes the runtime and source input. Browser frame timing and GPU work are measured separately below. [Fixtures and method](https://github.com/wayri/kicad-webview/blob/v2.0.0/docs/WORKSPACE.md#bom-import-benchmark).
+
 {% include webview-layout-comparison.html %}
 
 {% include webview-jumperless-benchmarks.html %}

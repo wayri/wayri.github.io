@@ -7,9 +7,13 @@ permalink: /kicad-webview/docs/api-stability/
 doc_section: api-stability
 ---
 
-KiCad WebView **{{ site.data.webview_release.npm }}** is the published SDK release covered by this guide. Its stable core embed contract is **1.0**, reported by `EMBED_API_VERSION`. For integrations, pin the SDK version and use the [public package entry points and declarations](/kicad-webview/docs/api/). The [website API reference](https://wayri.github.io/kicad-webview/docs/api/) includes browser examples. Renderer internals and generated chunk names can change between releases.
+KiCad WebView **{{ site.data.webview_release.self_hosted }}** is the self-hosted SDK release covered by this guide. Its stable core embed contract is **1.0**, reported by `EMBED_API_VERSION`. For integrations, pin the SDK version and use the [public package entry points and declarations](/kicad-webview/docs/api/). The [website API reference](https://wayri.github.io/kicad-webview/docs/api/) includes browser examples. Renderer internals and generated chunk names can change between releases.
 
-Within 1.x, removing or incompatibly changing a documented stable method, option, event or typed core export requires a new major version. Minor releases can add backward-compatible capabilities; patch releases can correct bugs. Rendering fidelity, diagnostics and bounded input validation can improve without preserving an earlier incorrect picture or accepting malformed files.
+For the stable core API, removing or incompatibly changing a documented stable method, option, event or typed core export requires a new major version. Minor releases can add backward-compatible capabilities; patch releases can correct bugs. Rendering fidelity, diagnostics and bounded input validation can improve without preserving an earlier incorrect picture or accepting malformed files.
+
+## Upgrading to 2.0.0
+
+Existing `Viewer` and `ProjectViewer` embeds retain their API. The core contract reports `1.0`. Use the full SDK's [WorkspaceViewer](/kicad-webview/docs/workspace/) for the single ribbon, simulation files and trusted view commands.
 
 ## Upgrading from 1.0 or 1.1
 

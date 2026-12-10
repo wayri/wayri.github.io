@@ -7,11 +7,11 @@ doc_section: api
 description: "JavaScript and TypeScript API reference for @wayrisignals/kicad-webview: Viewer, ProjectViewer, linked views, BoM, Gerbers and saved analysis results."
 ---
 
-This reference covers the published **KiCad WebView {{ site.data.webview_release.npm }}** package and its stable **embed API 1.0**. Use ESM or the classic `KiCadWebView` global in ordinary web pages. See [API stability and upgrades](/kicad-webview/docs/api-stability/) for version and compatibility details.
+This reference covers the self-hosted **KiCad WebView {{ site.data.webview_release.self_hosted }}** SDK and its stable **embed API 1.0**. Use ESM or the classic `KiCadWebView` global in ordinary web pages. See [API stability and upgrades](/kicad-webview/docs/api-stability/) for version and compatibility details.
 
 ```js
 import { Viewer, EMBED_API_VERSION } from
-  'https://unpkg.com/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kivi-viewer.js';
+  'https://wayri.github.io/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/kivi-viewer.js';
 console.log(EMBED_API_VERSION); // '1.0'
 ```
 
@@ -19,7 +19,7 @@ No package manager is required. Types in this reference use TypeScript notation 
 
 ## Public exports
 
-The table lists the full browser entry point. The npm package also provides focused `/lite`, `/hierarchy`, `/bom`, `/results` and `/html` imports and experimental `/integrations` and `/slack` adapters.
+The table lists the full 2.0.0 browser entry point. npm/CDN currently serve {{ site.data.webview_release.npm }}. The npm package also provides focused `/lite`, `/hierarchy`, `/bom`, `/results` and `/html` imports and experimental `/integrations` and `/slack` adapters.
 
 | Export | Purpose and detailed contract |
 | --- | --- |
@@ -27,6 +27,7 @@ The table lists the full browser entry point. The npm package also provides focu
 | `Viewer`, `KiCadViewer` | The same compact viewer class. [Construction, loading, inspection, cameras, layers, analysis and events](/kicad-webview/docs/api-viewer/#viewer). |
 | `registerKiCadViewer` | Register the optional HTML custom element. [Signature and attributes](/kicad-webview/docs/api-viewer/#registerkicadviewer). |
 | `ProjectViewer`, `AdvancedKiCadViewer` | The same two-pane project wrapper. [Methods, options and events](/kicad-webview/docs/api-project/#projectviewer). |
+| `WorkspaceViewer`, `parseSimulationWorkbook`, `parseSimulationCSV` | [Unified viewer, workbook and plot tools in 2.0.0](/kicad-webview/docs/workspace/). |
 | `ViewerInset` | [Mount a contextual drawing inside a host-controlled panel](/kicad-webview/docs/panels-and-insets/). |
 | `attachReviewPanel`, `parseReview` | [Mount and validate saved review comments](/kicad-webview/docs/api-utilities/#review-comments). |
 | `EMBED_API_VERSION` | [Contract identifier](#embed-api-version). |
