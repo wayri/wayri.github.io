@@ -198,7 +198,7 @@ Use the main module or the `/html` package entry:
 
 ```js
 import { createStandaloneHTML } from
-  'https://unpkg.com/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kivi-viewer.js';
+  'https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kivi-viewer.js';
 ```
 
 ```ts

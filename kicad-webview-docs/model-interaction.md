@@ -74,7 +74,7 @@ Save this HTML on an HTTP(S) host. It opens the public OLIMEX project using pinn
   and Up/Down change the knob. Page controls remain usable with a keyboard.</p>
 <script type="module">
 import { Viewer, DemoController } from
-  'https://unpkg.com/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kivi-viewer.js';
+  'https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kivi-viewer.js';
 
 const status = document.querySelector('#status');
 const viewer = new Viewer('#board', {theme:'dark'});

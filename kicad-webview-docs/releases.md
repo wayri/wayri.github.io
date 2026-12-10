@@ -14,7 +14,7 @@ More and Layers open over the drawing in narrow embeds. Layers has a direct ribb
 
 ## 2.0.0 workspace, live preview and simulation plots
 
-**2.0.0 is available on GitHub and as the self-hosted SDK.** npm and package CDN links currently use 1.2.7. The embed contract remains at 1.0.
+**2.0.0 introduced the unified workspace.** The current npm and jsDelivr release is {{ site.data.webview_release.npm }}. The embed contract remains at 1.0.
 
 - Schematic, Layout, 3D and BoM share one ribbon and compact properties.
 - The localhost preview follows saved edits. Trusted tools can change tabs and cameras.

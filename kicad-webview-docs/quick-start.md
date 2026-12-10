@@ -131,7 +131,7 @@ Replace the sample URL with your supported hosted drawing, project manifest or Z
 
 ```html
 <script type="module">
-import { Viewer } from 'https://unpkg.com/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kivi-viewer.js';
+import { Viewer } from 'https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kivi-viewer.js';
 
 const viewer = new Viewer('#board', { theme: 'dark' });
 window.addEventListener('pagehide', () => viewer.dispose(), { once: true });
@@ -157,10 +157,10 @@ The following version-pinned files return JavaScript with cross-origin access en
 
 Verified {{ site.data.webview_release.npm }} CDN bundles. Both providers served the audited release bytes.
 
-| Entry | jsDelivr | UNPKG |
+| Entry | jsDelivr | UNPKG {{ site.data.webview_release.unpkg }} |
 | --- | --- | --- |
-| Classic script | [kicad-webview.min.js](https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kicad-webview.min.js) | [kicad-webview.min.js](https://unpkg.com/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kicad-webview.min.js) |
-| Browser ES module | [kivi-viewer.js](https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kivi-viewer.js) | [kivi-viewer.js](https://unpkg.com/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kivi-viewer.js) |
+| Classic script | [kicad-webview.min.js](https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kicad-webview.min.js) | [kicad-webview.min.js](https://unpkg.com/@wayrisignals/kicad-webview@{{ site.data.webview_release.unpkg }}/dist/kicad-webview.min.js) |
+| Browser ES module | [kivi-viewer.js](https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kivi-viewer.js) | [kivi-viewer.js](https://unpkg.com/@wayrisignals/kicad-webview@{{ site.data.webview_release.unpkg }}/dist/kivi-viewer.js) |
 
 A script URL loads the library; the design URL supplied to viewer.load loads your PCB, schematic, project manifest or ZIP. Replace the OLIMEX URL with your own same-domain file, for example `/designs/project.zip`. A local webpage opened with file:// can have browser restrictions: serve it with your normal static website. Cross-origin designs need CORS.
 

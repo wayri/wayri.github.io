@@ -15,7 +15,7 @@ doc_section: license
 
 ## Published npm and CDN release
 
-KiCad WebView `{{ site.data.webview_release.npm }}` is public on [npm](https://www.npmjs.com/package/@wayrisignals/kicad-webview), [jsDelivr](https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/) and [UNPKG](https://unpkg.com/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/), under MPL-2.0. Matching source: [v{{ site.data.webview_release.npm }}](https://github.com/wayri/kicad-webview/tree/v{{ site.data.webview_release.npm }}). The npm package excludes legacy board fixtures and fixture-backed examples. [Installation and no-Node examples](/kicad-webview/docs/quick-start/).
+KiCad WebView `{{ site.data.webview_release.npm }}` is public on [npm](https://www.npmjs.com/package/@wayrisignals/kicad-webview) and [jsDelivr](https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/), under MPL-2.0. Matching source: [v{{ site.data.webview_release.npm }}](https://github.com/wayri/kicad-webview/tree/v{{ site.data.webview_release.npm }}). The npm package excludes legacy board fixtures and fixture-backed examples. [Installation and no-Node examples](/kicad-webview/docs/quick-start/).
 
 ## Historical immutable hosted SDK (beta.2)
 
