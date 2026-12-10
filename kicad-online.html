@@ -10,6 +10,18 @@ lang: en
 <main class="software-project kicad-online-page">
     <header id="next-preview"><div class="kicad-online-intro"><p class="software-kicker"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Browser · VS Code · Android</p><h1>KiCad Online<small>Formerly KiView / KiCad Visual Review</small></h1><p class="software-lead">Open KiCad, Altium Designer (<code>.SchDoc</code>/<code>.PcbDoc</code>), Autodesk EAGLE (<code>.sch</code>/<code>.brd</code>), and OrCAD/Allegro &amp; PSpice (<code>.DSN</code>/<code>.BRD</code>) schematics, PCB layouts, 3D boards, and Gerbers from GitHub, GitLab, Google Drive, or local files. Cross-probe components and nets, run Fast DC Drop &amp; Fast Interference Check screening, inspect Bills of Materials, and review changes between revisions.</p></div><nav class="software-actions" aria-label="KiCad Online downloads"><a href="https://chromewebstore.google.com/detail/klfdjlbngpoopegjmbajaidgodpmjaoc"><i class="fa-brands fa-chrome" aria-hidden="true"></i> Chrome Web Store</a><a href="https://addons.mozilla.org/en-US/firefox/addon/pocket-kiview-kicad-review/"><i class="fa-brands fa-firefox-browser" aria-hidden="true"></i> Mozilla Add-ons</a><a href="https://marketplace.visualstudio.com/items?itemName=wayri.kicad-visual-review"><i class="fa-solid fa-code" aria-hidden="true"></i> VS Code</a><a href="#android"><i class="fa-brands fa-android" aria-hidden="true"></i> Android preview</a><a href="https://github.com/wayri/KiCad-Online"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub repository ↗</a></nav><p class="software-note">Independent of the KiCad project. Features and release versions may differ between hosts.</p>{% include kicad-online-gallery.html %}</header>
 
+    <section id="demo-video" aria-labelledby="online-demo-video-title">
+        <p class="software-kicker">Interactive walkthrough · ARTS-1 IRCA</p>
+        <h2 id="online-demo-video-title">See KiCad Online v0.68.20 in action</h2>
+        <p>A 40-second walkthrough recorded live on the <strong>ARTS-1 IRCA</strong> (ESP32-WROOM-32E) board covering split-view schematic ↔ PCB cross-selection, top/bottom layer indicators &amp; flip view, 3D orbit, trace impedance &amp; BoM, Fast DC Drop (2D heat maps &amp; 3D Z-height profile), and Fast Interference Check (crosstalk halos, NEXT/FEXT &amp; TDR Z₀).</p>
+        <figure style="margin:1.25rem 0">
+            <video controls playsinline preload="metadata" poster="{{ '/assets/videos/kicad-online/kicad-online-irca-demo-poster.jpg' | relative_url }}" style="width:100%;max-width:960px;border-radius:12px;border:1px solid #2a394b;background:#0d131a;display:block">
+                <source src="{{ '/assets/videos/kicad-online/kicad-online-irca-demo.mp4' | relative_url }}" type="video/mp4">
+                Your browser does not support embedded video. <a href="{{ '/assets/videos/kicad-online/kicad-online-irca-demo.mp4' | relative_url }}">Download the MP4 demo</a>.
+            </video>
+            <figcaption>Recorded directly in KiCad Online v0.68.20 on ARTS-1 IRCA. Fast DC Drop and Fast Interference Check are read-only screening tools; validate sign-off in native desktop solvers.</figcaption>
+        </figure>
+    </section>
     <section aria-labelledby="online-start-title">
         <h2 id="online-start-title">Open and review a KiCad project in your browser</h2>
         <ol>
