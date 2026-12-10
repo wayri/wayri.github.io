@@ -84,13 +84,14 @@ lang: en
     <section aria-labelledby="tool-directory">
         <p class="software-kicker">Choose by the engineering task</p><h2 id="tool-directory">KiCad plugin directory</h2>
         <p>Choose the task you’re working on. Each guide explains the inputs, outputs, dependencies, which files the tool can change, and its limitations. The <a href="https://github.com/wayri/WayriCAD/releases/latest">latest release assets</a> determine what is installable; development documentation may describe newer work.</p>
+        <p class="software-note" id="kicad-11-maintenance">Tools marked <strong>Under consideration</strong> are being reviewed for reduced maintenance or eventual deprecation where KiCad 11 covers the same workflow. They are available in WayriCAD 5.2.0. KiCad 11 is still in development. <a href="https://github.com/wayri/WayriCAD#kicad-11-native-feature-overlap">See the suite maintenance review</a>.</p>
         <label class="wayricad-search" for="plugin-search">Filter tools <input type="search" id="plugin-search" placeholder="Try impedance, BOM, harness or fanout" autocomplete="off" aria-controls="wayricad-tools"></label>
         <p id="plugin-count" role="status" aria-live="polite">All tools shown.</p>
         <div id="wayricad-tools">
         {% for group in site.data.wayricad.groups %}
             <section class="wayricad-tool-group" aria-labelledby="group-{{ group.id }}">
                 <h3 id="group-{{ group.id }}">{{ group.title | escape }}</h3>
-                <dl>{% for tool in group.tools %}<div class="wayricad-tool" data-search="{{ group.title | append: ' ' | append: tool.name | append: ' ' | append: tool.description | escape }}"><dt><a href="https://github.com/wayri/WayriCAD/blob/develop/{{ tool.guide }}">{{ tool.name | escape }}</a></dt><dd>{{ tool.description | escape }}</dd></div>{% endfor %}</dl>
+                <dl>{% for tool in group.tools %}<div class="wayricad-tool" data-search="{{ group.title | append: ' ' | append: tool.name | append: ' ' | append: tool.description | append: ' ' | append: tool.maintenance_review.native | append: ' ' | append: tool.maintenance_review.adds | escape }}"><dt><a href="https://github.com/wayri/WayriCAD/blob/develop/{{ tool.guide }}">{{ tool.name | escape }}</a></dt><dd>{{ tool.description | escape }}{% if tool.maintenance_review %}<br><strong>Under consideration</strong><br><strong>Native KiCad workflow.</strong> {{ tool.maintenance_review.native | escape }} <a href="{{ tool.maintenance_review.reference | escape }}">KiCad reference</a><br><strong>What this plugin adds.</strong> {{ tool.maintenance_review.adds | escape }}{% endif %}</dd></div>{% endfor %}</dl>
             </section>
         {% endfor %}
         </div>
