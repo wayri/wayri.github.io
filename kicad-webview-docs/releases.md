@@ -6,6 +6,12 @@ doc_section: releases
 description: KiCad WebView release notes, WayriCAD saved results, layer inspection and mobile integrations.
 ---
 
+{% if site.data.webview_release.npm == "2.0.3" %}
+## 2.0.3 package documentation
+
+This npm patch refreshes the package README, installation examples, and links to the live workspace. The viewer behavior follows 2.0.2. [npm package](https://www.npmjs.com/package/@wayrisignals/kicad-webview/v/2.0.3) | [GitHub README](https://github.com/wayri/kicad-webview#readme)
+
+{% endif %}
 ## 2.0.2 embed controls
 
 More and Layers open over the drawing in narrow embeds. Layers has a direct ribbon control in the workspace, and the drawing selector stays visible for projects with schematic subsheets.

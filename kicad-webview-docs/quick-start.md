@@ -28,7 +28,7 @@ Use a script tag to embed an interactive KiCad schematic, PCB layout or 3D board
 
 ## Self-hosted {{ site.data.webview_release.self_hosted }} SDK
 
-Download the **{{ site.data.webview_release.self_hosted }} SDK** from its [GitHub release](https://github.com/wayri/kicad-webview/releases/tag/v{{ site.data.webview_release.self_hosted }}). For package manager or CDN installs, use the published **{{ site.data.webview_release.npm }}** version below. Both distributions run as classic scripts or browser modules.
+Download the **{{ site.data.webview_release.self_hosted }} SDK** from its [GitHub release](https://github.com/wayri/kicad-webview/releases/tag/v{{ site.data.webview_release.self_hosted }}). For package manager or CDN installs, use the published **{{ site.data.webview_release.npm }}** version below. Use the classic script or ES module from either distribution. In project embeds, use the drawing selector to open a saved schematic sheet and Layers to control copper visibility.
 
 Host the complete matching {{ site.data.webview_release.self_hosted }} release directory, including its dependencies and license notices. A direct script needs no npm installation, Node.js runtime or build step:
 
@@ -70,7 +70,7 @@ The same release provides an [ES module](/assets/lib/kicad-webview/releases/{{ s
 Install the public [@wayrisignals/kicad-webview package](https://www.npmjs.com/package/@wayrisignals/kicad-webview):
 
 ```sh
-npm install @wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}
+npm install @wayrisignals/kicad-webview
 ```
 
 Add a sized mount to your page:
@@ -88,7 +88,7 @@ const viewer = new Viewer('#board', { theme: 'dark', inspectOnSelect: false });
 await viewer.load('/designs/project.zip', { view: '3d' });
 ```
 
-Replace `/designs/project.zip` with your own supported design URL. Cross-origin sources must permit CORS. Dispose the viewer when its host is permanently unmounted. The package also exports `/lite`, `/hierarchy` and `/slack` entry points; see the [package README](https://github.com/wayri/kicad-webview/blob/v{{ site.data.webview_release.npm }}/README.md) for their scope.
+Replace `/designs/project.zip` with your own supported design URL. Cross-origin sources must permit CORS. Dispose the viewer when its host is permanently unmounted. The package also exports `/lite`, `/hierarchy` and `/slack` entry points; see the [GitHub README](https://github.com/wayri/kicad-webview#readme) for their scope.
 
 `@latest` follows the current stable release; pin the exact version above for reproducible installs. The package includes the viewer, matching source, types and notices, but excludes legacy board fixtures and fixture-backed demo pages. Existing IRCA and public-board demonstrations remain on this website. Both this npm release and the hosted beta.2 SDK use MPL-2.0; preserve the notices supplied with the copy you use.
 
@@ -127,7 +127,7 @@ Replace the sample URL with your supported hosted drawing, project manifest or Z
 
 ## ES module
 
-[Try the live browser-module example](/assets/demos/cdn-module.html). Use the same container and status paragraph as above, then replace both classic script tags with this module. This imports directly from UNPKG; no package manager or bundler is involved.
+[Try the live browser-module example](/assets/demos/cdn-module.html). Use the same container and status paragraph as above, then replace both classic script tags with this module. This imports directly from jsDelivr and runs without a package manager or bundler.
 
 ```html
 <script type="module">
