@@ -7,7 +7,7 @@ permalink: /kicad-webview/docs/workspace/
 doc_section: workspace
 ---
 
-KiCad WebView 2.0.0 adds a single-ribbon workspace with Schematic, Layout, 3D and BoM. The drawing chooser opens listed sheets, boards, worksheets and manufacturing files. The properties panel stays compact and docks at the bottom on narrow screens. [Try the KERO workspace](/assets/lib/kicad-webview/releases/2.0.0/workspace.html).
+KiCad WebView 2.0.0 adds a single-ribbon workspace with Schematic, Layout, 3D and BoM. The drawing chooser opens listed sheets, boards, worksheets and manufacturing files. The properties panel stays compact and docks at the bottom on narrow screens. [Try the KERO workspace](/assets/lib/kicad-webview/releases/2.0.2/workspace.html).
 
 ## Start a local preview
 
@@ -25,7 +25,7 @@ The server follows saves to the selected directory. The active drawing retains i
 <div id="design" style="height:70dvh;min-height:360px"></div>
 <script type="module">
   import {WorkspaceViewer} from
-    'https://wayri.github.io/assets/lib/kicad-webview/releases/2.0.0/kivi-viewer.js';
+    'https://wayri.github.io/assets/lib/kicad-webview/releases/2.0.2/kivi-viewer.js';
 
   const viewer = new WorkspaceViewer('#design');
   if (await viewer.loadProject('./project.json')) {

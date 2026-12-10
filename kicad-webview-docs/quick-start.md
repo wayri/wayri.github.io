@@ -24,7 +24,7 @@ Use a script tag to embed an interactive KiCad schematic, PCB layout or 3D board
 
 ## Unified workspace
 
-[Open the KERO demo](/assets/lib/kicad-webview/releases/2.0.0/workspace.html) or [copy the workspace embed and live preview command](/kicad-webview/docs/workspace/). `WorkspaceViewer` is included in the full self-hosted 2.0.0 SDK.
+[Open the KERO demo](/assets/lib/kicad-webview/releases/2.0.2/workspace.html) or [copy the workspace embed and live preview command](/kicad-webview/docs/workspace/). `WorkspaceViewer` is included in the full self-hosted SDK.
 
 ## Self-hosted {{ site.data.webview_release.self_hosted }} SDK
 

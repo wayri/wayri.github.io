@@ -6,6 +6,12 @@ doc_section: releases
 description: KiCad WebView release notes, WayriCAD saved results, layer inspection and mobile integrations.
 ---
 
+## 2.0.2 embed controls
+
+More and Layers open over the drawing in narrow embeds. Layers has a direct ribbon control in the workspace, and the drawing selector stays visible for projects with schematic subsheets.
+
+[GitHub release and SDK ZIP](https://github.com/wayri/kicad-webview/releases/tag/v2.0.2) · [Try the KERO workspace](/assets/lib/kicad-webview/releases/2.0.2/workspace.html)
+
 ## 2.0.0 workspace, live preview and simulation plots
 
 **2.0.0 is available on GitHub and as the self-hosted SDK.** npm and package CDN links currently use 1.2.7. The embed contract remains at 1.0.
