@@ -6,6 +6,8 @@ on:
       - wayricad.html
       - _data/wayricad.json
       - _layouts/product.html
+      - _layouts/wayricad-guide.html
+      - wayricad-guides/**
       - assets/css/wayricad.css
       - assets/js/wayricad.js
       - tests/wayricad-page.test.cjs
@@ -17,6 +19,8 @@ on:
       - wayricad.html
       - _data/wayricad.json
       - _layouts/product.html
+      - _layouts/wayricad-guide.html
+      - wayricad-guides/**
       - assets/css/wayricad.css
       - assets/js/wayricad.js
       - tests/wayricad-page.test.cjs

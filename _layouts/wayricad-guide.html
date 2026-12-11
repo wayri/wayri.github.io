@@ -1,0 +1,14 @@
+---
+layout: product
+---
+<link rel="stylesheet" href="{{ '/assets/css/software-project.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/wayricad.css' | relative_url }}">
+<main class="software-project wayricad-project" id="main-content">
+  <nav aria-label="WayriCAD"><a href="{{ '/wayricad/' | relative_url }}">WayriCAD</a> › {{ page.tool | escape }}</nav>
+  {{ content }}
+  <nav class="wayricad-sections" aria-label="Related analysis plugins">
+    <a href="{{ '/wayricad/#install' | relative_url }}">Install in KiCad</a>
+    <a href="{{ '/wayricad/#wayricad-analysis' | relative_url }}">Compare analysis tools</a>
+    <a href="https://github.com/wayri/WayriCAD/releases/latest">Latest release</a>
+  </nav>
+</main>

@@ -2,18 +2,18 @@
   "checked_on": "2026-12-10",
   "wayricad": {
     "name": "WayriCAD",
-    "version": "5.1.2",
+    "version": "5.2.1",
     "channel": "Release",
-    "released_on": "2026-12-04",
+    "released_on": "2026-12-12",
     "repo": "wayri/WayriCAD",
-    "summary": "Review bundled schematics with KiCad WebView 1.2.6 and map exact pin-to-pin connections with Pin Extractor.",
+    "summary": "QuickTherm adds native coupled 3D thermal inspection, cross sections and explicit via depth profiles.",
     "changes": [
-      "Portable Web Export bundles the official KiCad WebView 1.2.6 release with a compact schematic tree, sheet search, and improved cross-selection for reused sheets.",
-      "Pin Extractor generates exact-net interface maps for selected components, with pin identifiers and an interactive offline HTML export.",
-      "Constraint Studio has an illustrated KiCad 10 layer-routing walkthrough and a six-page PDF."
+      "Open and solve prepared steady 3D thermal meshes with temperature and material sections.",
+      "Build detailed circular through-via studies with open or filled bores and optional caps.",
+      "Review the Marble refinement and CalculiX comparison in the release notes."
     ],
     "note": "Available in KiCad Plugin and Content Manager or as individual PCM ZIP downloads.",
-    "guide": "https://github.com/wayri/WayriCAD/blob/v5.1.2/docs/RELEASE_NOTES_5.1.2.md"
+    "guide": "https://github.com/wayri/WayriCAD/blob/v5.2.1/docs/RELEASE_NOTES_5.2.1.md"
   },
   "spike": {
     "name": "SPIKE",

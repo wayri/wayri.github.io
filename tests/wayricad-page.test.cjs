@@ -104,3 +104,20 @@ test('new page styles have no negative tracking, viewport font scaling or fixed 
     assert.match(css, /\[hidden\]/);
     assert.match(css, /@media\(max-width:700px\)/);
 });
+
+
+test('analysis guides are linked, distinct and include local preview images', () => {
+    const slugs = ['trace-rlc', 'quick-pi', 'quick-si', 'quicktherm'];
+    const titles = slugs.map(slug => {
+        const guide = read('wayricad-guides/' + slug + '.md');
+        assert.ok(page.includes('href="/wayricad/' + slug + '/"'));
+        assert.ok(guide.includes('permalink: /wayricad/' + slug + '/'));
+        assert.match(guide, /^description: ".{90,180}"$/m);
+        assert.match(guide, /## First run in KiCad/);
+        assert.match(guide, /## Interpret the results/);
+        const image = guide.match(/^image: (\/assets\/[^\s]+)$/m)[1];
+        assert.ok(fs.existsSync(path.join(root, image.slice(1))));
+        return guide.match(/^title: "(.*)"$/m)[1];
+    });
+    assert.equal(new Set(titles).size, slugs.length);
+});

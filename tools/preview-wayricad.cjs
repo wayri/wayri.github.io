@@ -44,10 +44,13 @@ function preview() {
     body = body.slice(0,groupStart)+tools+body.slice(groupEnd);
     body = body.replace(/{% for question in site.data.wayricad.questions %}[\s\S]*?{% endfor %}/,
         data.questions.map(q=>`<details class="wayricad-question"><summary>${escape(q.title)}</summary><p>${escape(q.answer)}</p></details>`).join(''));
-    body = body.replace("{% include software-project-links.html %}",read('_includes/software-project-links.html'));
+    const mediaData = JSON.parse(read('_data/product_capability_media.json'));
+    const projectLinks = read('_includes/software-project-links.html')
+        .replace('{{ site.data.product_capability_media.step3_cad.url }}', escape(mediaData.step3_cad.url));
+    body = body.replace("{% include software-project-links.html %}", projectLinks);
     body = body.replace("{% include software-release.html product='wayricad' %}", releasePreview());
     // The static preview uses the first real product image from the shared gallery.
-    const media = JSON.parse(read('_data/product_capability_media.json')).wayricad;
+    const media = mediaData.wayricad;
     const slide = media.slides[0];
     const image = pathToFileURL(path.join(root, slide.image.replace(/^\//, ''))).href;
     body = body.replace("{% include product-capability-gallery.html product='wayricad' %}",

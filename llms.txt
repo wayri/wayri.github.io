@@ -28,6 +28,10 @@ KiCad Online (formerly KiView, KiCad Visual Review or Pocket KiView) is an indep
 - [KiCad WebView Documentation](https://wayri.github.io/kicad-webview/docs/): Quick start, stable Embed API 1.0 reference (`Viewer`, `linkViewers`, `DemoController`), PCB viewer performance benchmarks, WayriCAD result overlays, hosting/CORS setup, and MPL-2.0 licensing.
 - [KiCad WebView GitHub Repository](https://github.com/wayri/kicad-webview): Public MPL-2.0 source repository and SDK releases (`https://www.npmjs.com/package/@wayrisignals/kicad-webview`).
 - [WayriCAD Product Page](https://wayri.github.io/wayricad/): KiCad Plugin and Content Manager (PCM) directory, CLI/jobsets guide, and Quick PI / Quick SI / QuickTherm documentation (`https://github.com/wayri/WayriCAD`).
+- [Trace RLC](https://wayri.github.io/wayricad/trace-rlc/): Inspect routed KiCad traces, differential pairs, vias and reference planes. Use the saved PCB stackup to estimate impedance and section parasitics.
+- [Quick PI](https://wayri.github.io/wayricad/quick-pi/): Run PCB DC voltage-drop, current-density and copper-loss studies in KiCad. Set source and load pads, inspect the return path and review power-delivery results.
+- [Quick SI](https://wayri.github.io/wayricad/quick-si/): Check routed signal delay, return paths, differential timing and reflections in KiCad. Review termination and supported lossy channel models with Quick SI.
+- [QuickTherm](https://wayri.github.io/wayricad/quicktherm/): Model PCB hotspots, steady-state temperatures and transient heating in KiCad. Explore coupled 3D cross sections and thermal-via profiles with QuickTherm.
 - [step3 CAD LLM Index](https://wayri.github.io/step3-cad/llms.txt): Dedicated documentation index for step3 CAD and `step3c` WebView/MCP integration.
 - [Extended Technical Reference (`llms-full.txt`)](https://wayri.github.io/llms-full.txt): Complete capability matrices, comparison against KiCanvas / InteractiveHtmlBom / HuaQiu ECAD Viewer / KiCAD Prism, code snippets, security/privacy architecture, and verification limits.
 
