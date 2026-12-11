@@ -1,49 +1,126 @@
-<article id="battery-analysis-tool" class="reference-sheet battery-analysis-tool">
-  <header><p class="reference-kicker">Primary cells &amp; rechargeable batteries · discharge analysis</p><h2>Battery life &amp; voltage profiles</h2><p>Build a load schedule, specify the battery model, and explore terminal voltage, remaining charge and temperature. Datasheet identities and ratings are kept separate from simulation assumptions.</p></header>
-  <section class="battery-card">
-    <h3>1. Choose a battery reference</h3>
-    <div class="reference-fields"><label>Brand<select id="ba-brand"><option value="">All brands</option></select></label><label>Chemistry<select id="ba-chemistry"><option value="">All chemistries</option></select></label><label>Cell / battery format<select id="ba-format"><option value="">All formats</option></select></label><label>Manufacturer reference<select id="ba-preset"><option value="">Custom / illustrative model</option></select></label></div>
-    <div id="ba-reference" class="reference-note" aria-live="polite">Loading the source catalog…</div>
-    <div class="battery-actions"><button id="ba-ideal" type="button">Use ideal-voltage starting point</button><button id="ba-example" type="button">Load illustrative Li-ion example</button></div>
-    <p class="reference-source">A product entry is not a complete validated model. A loaded discharge curve is not an open-circuit voltage curve; a 1 kHz impedance rating is not DC resistance. Unknown fields remain blank.</p>
-  </section>
-  <section class="battery-card">
-    <h3>2. Define the cell or battery unit</h3><p id="ba-model-status" class="reference-note">Illustrative model: editable assumptions, not a manufacturer fit.</p>
-    <div class="reference-fields">
-      <label>Reference capacity per unit (Ah)<input id="ba-capacity" type="number" min="0" step="any" value="3"></label>
-      <label>Effective DC resistance per unit (Ω)<input id="ba-resistance" type="number" min="0" step="any" value="0.06"></label>
-      <label>Cutoff per unit (V)<input id="ba-cutoff" type="number" min="0" step="any" value="3"></label>
-      <label>Units in series<input id="ba-series" type="number" min="1" step="1" value="1"></label>
-      <label>Parallel strings<input id="ba-parallel" type="number" min="1" step="1" value="1"></label>
-      <label>Initial reference SOC (%)<input id="ba-soc" type="number" min="0" max="100" step="any" value="100"></label>
-      <label>Accessible SOC reserve (%)<input id="ba-reserve" type="number" min="0" max="100" step="any" value="0"></label>
-      <label>Capacity state of health (%)<input id="ba-health" type="number" min="0" max="100" step="any" value="100"></label>
-      <label>Constant-power converter efficiency (%)<input id="ba-efficiency" type="number" min="0" max="100" step="any" value="90"></label>
-      <label>Self-discharge (% of remaining charge/day)<input id="ba-self" type="number" min="0" max="99" step="any" value="0"></label>
-      <label>Per-unit discharge-current limit (A, optional)<input id="ba-max-current" type="number" min="0" step="any" placeholder="Unknown / not applied"></label>
-      <label>Default battery temperature (°C)<input id="ba-temperature" type="number" step="any" value="25"></label>
-    </div>
-    <p class="reference-source">One “unit” may be a cell or a documented monobloc. For a 12 V lead-acid block, use block-level voltage, capacity and resistance consistently. Units are identical; mismatch and BMS behavior are not modeled. SOH is supplied capacity scaling, not an aging forecast.</p>
-    <div class="battery-editor-grid"><label>Relaxed OCV curve: SOC %, voltage V<textarea id="ba-ocv" rows="8" spellcheck="false">0,3.0
+<article id="battery-analysis-tool" class="calc-shell battery-analysis-tool">
+  <div class="calc-header">
+    <h3><i class="fa-solid fa-car-battery" aria-hidden="true"></i> Battery life &amp; voltage profiles</h3>
+    <span class="calc-badge">Primary cells &amp; rechargeable packs · discharge solver</span>
+  </div>
+
+  <div class="battery-workbench">
+    <div class="battery-col">
+      <section class="battery-card">
+        <h4>1. Cell / battery unit model</h4>
+        <div class="reference-fields">
+          <label style="grid-column:span 2">Manufacturer ref.<select id="ba-preset"><option value="">Custom / illustrative model</option></select></label>
+          <label>Capacity (Ah)<input id="ba-capacity" type="number" min="0" step="any" value="3"></label>
+          <label>DC R (Ω)<input id="ba-resistance" type="number" min="0" step="any" value="0.06"></label>
+          <label>Cutoff (V)<input id="ba-cutoff" type="number" min="0" step="any" value="3"></label>
+          <label>Series (S)<input id="ba-series" type="number" min="1" step="1" value="1"></label>
+          <label>Parallel (P)<input id="ba-parallel" type="number" min="1" step="1" value="1"></label>
+          <label>Init SOC (%)<input id="ba-soc" type="number" min="0" max="100" step="any" value="100"></label>
+          <label>Temp (°C)<input id="ba-temperature" type="number" step="any" value="25"></label>
+        </div>
+        <p id="ba-model-status" class="reference-note">Illustrative model: editable assumptions, not a manufacturer fit.</p>
+      </section>
+
+      <section class="battery-card">
+        <h4>2. Load schedule &amp; solver</h4>
+        <label class="battery-source-label">seconds, load type (current | power | resistance), value, optional °C<textarea id="ba-loads" rows="2" spellcheck="false">3600,power,0.25,25</textarea></label>
+        <div class="battery-actions">
+          <button id="ba-run" type="button">Calculate battery profile</button>
+          <button id="ba-duty-example" type="button">Active/sleep</button>
+          <button id="ba-cold-example" type="button">Cold load</button>
+          <button id="ba-export" type="button" disabled>JSON</button>
+          <button id="ba-csv" type="button" disabled>CSV</button>
+        </div>
+        <p id="ba-error" class="battery-error" role="status"></p>
+      </section>
+
+      <details class="calc-advanced">
+        <summary>Catalog filters, starter presets &amp; solver step options</summary>
+        <div class="calc-advanced-body">
+          <div class="reference-fields">
+            <label>Brand<select id="ba-brand"><option value="">All brands</option></select></label>
+            <label>Chemistry<select id="ba-chemistry"><option value="">All chemistries</option></select></label>
+            <label>Format<select id="ba-format"><option value="">All formats</option></select></label>
+          </div>
+          <div id="ba-reference" class="reference-note" aria-live="polite">Loading the source catalog…</div>
+          <div class="battery-actions">
+            <button id="ba-ideal" type="button">Use ideal-voltage starting point</button>
+            <button id="ba-example" type="button">Load illustrative Li-ion example</button>
+          </div>
+          <div class="reference-fields">
+            <label>Horizon (hours)<input id="ba-horizon" type="number" min="0" step="any" value="168"></label>
+            <label>Max step (s)<input id="ba-step" type="number" min="0" step="any" value="30"></label>
+          </div>
+          <p class="reference-source">Schedule rows repeat sequentially until cutoff/reserve/horizon. <strong>current (A):</strong> terminal current; <strong>power (W):</strong> useful load ÷ converter η; <strong>resistance (Ω):</strong> direct resistor across pack.</p>
+        </div>
+      </details>
+
+      <details class="calc-advanced">
+        <summary>Advanced cell limits, OCV &amp; temperature curves</summary>
+        <div class="calc-advanced-body">
+          <div class="reference-fields">
+            <label>SOC reserve (%)<input id="ba-reserve" type="number" min="0" max="100" step="any" value="0"></label>
+            <label>Capacity SOH (%)<input id="ba-health" type="number" min="0" max="100" step="any" value="100"></label>
+            <label>Converter eff. (%)<input id="ba-efficiency" type="number" min="0" max="100" step="any" value="90"></label>
+            <label>Self-disch. (%/day)<input id="ba-self" type="number" min="0" max="99" step="any" value="0"></label>
+            <label>Max I / unit (A)<input id="ba-max-current" type="number" min="0" step="any" placeholder="Optional"></label>
+          </div>
+          <div class="battery-editor-grid">
+            <label>Relaxed OCV curve: SOC %, voltage V<textarea id="ba-ocv" rows="4" spellcheck="false">0,3.0
 10,3.45
 25,3.6
 50,3.7
 75,3.9
-100,4.2</textarea><small>Sorted SOC from 0 to 100; nondecreasing voltage. Enter measured or documented relaxed OCV data.</small></label><label>Temperature curve: °C, capacity factor, R factor<textarea id="ba-temp-curve" rows="8" spellcheck="false">25,1,1</textarea><small>No extrapolation. Capacity factors are relative to the reference capacity and must be in (0,1]. Use a capacity reference that bounds the modeled temperatures.</small></label></div>
-    <div class="reference-fields"><label>Documented temperature scenario<select id="ba-temp-reference"><option value="">Select a scoped reference…</option></select></label></div><button id="ba-adopt-temperature" type="button">Adopt selected capacity-temperature reference</button><p id="ba-temp-evidence" class="reference-source">This action replaces capacity, cutoff and temperature points with the reference’s stated test conditions. Resistance factors remain a declared constant assumption unless you supply data.</p>
-    <div class="reference-fields"><label>Manufacturer discharge-curve reference<select id="ba-discharge-reference"><option value="">Loading reference curves…</option></select></label></div><button id="ba-adopt-discharge" type="button">Fit selected loaded curve using entered DC R</button><p id="ba-discharge-evidence" class="reference-source">This explicitly estimates OCV ≈ loaded test voltage + test current × your entered effective DC resistance. It is a reference-curve screening scenario at the reference conditions, not a measured relaxed-OCV curve or a qualified prediction at other loads.</p>
-    <label class="battery-source-label">Model / measurement provenance<textarea id="ba-provenance" rows="2" spellcheck="false">Illustrative Li-ion OCV and 0.06 Ω resistance, supplied as editable scenario assumptions. Constant 25 °C; no manufacturer temperature correction.</textarea></label>
-  </section>
-  <section class="battery-card">
-    <h3>3. Apply loads and temperatures</h3><p>The rows run in sequence and repeat until service ends or the calculation horizon is reached. Each row holds its load and optional battery temperature constant. Use multiple rows for pulses, duty cycles and temperature changes.</p>
-    <label class="battery-source-label">seconds, load type, value, optional battery °C<textarea id="ba-loads" rows="5" spellcheck="false">3600,power,0.25,25</textarea></label>
-    <div class="reference-table"><table><thead><tr><th>Type</th><th>Value</th><th>Connection / meaning</th></tr></thead><tbody><tr><td>current</td><td>A</td><td>Current at pack terminals; efficiency is not applied again.</td></tr><tr><td>power</td><td>W</td><td>Useful output power; the entered converter efficiency increases battery draw.</td></tr><tr><td>resistance</td><td>Ω</td><td>Resistor directly across the pack. Voltage and current are solved together.</td></tr></tbody></table></div>
-    <div class="battery-actions"><button id="ba-duty-example" type="button">Example: active / sleep load</button><button id="ba-cold-example" type="button">Example: cold-load scenario</button></div>
-    <div class="reference-fields"><label>Calculation horizon (hours)<input id="ba-horizon" type="number" min="0" step="any" value="168"></label><label>Maximum integration step (seconds)<input id="ba-step" type="number" min="0" step="any" value="30"></label></div>
-    <div class="battery-actions"><button id="ba-run" type="button">Calculate battery profile</button><button id="ba-export" type="button" disabled>Export model &amp; results JSON</button><button id="ba-csv" type="button" disabled>Export trace CSV</button></div><p id="ba-error" class="battery-error" role="status"></p>
-  </section>
-  <section class="battery-card" aria-labelledby="ba-result-title"><h3 id="ba-result-title">Runtime &amp; load service</h3><div id="ba-summary" class="reference-note" aria-live="polite">Calculate to see the model result.</div><div class="battery-actions"><label>Plot<select id="ba-channel"><option value="voltage">Pack terminal voltage / V</option><option value="current">Pack current / A</option><option value="soc">Accessible state of charge / %</option><option value="referenceSoc">Reference state of charge / %</option><option value="temperatureC">Battery temperature / °C</option><option value="outputPowerW">Useful load power / W</option><option value="lossPowerW">Internal I²R loss / W</option></select></label></div><div id="ba-plot" class="battery-plot"></div><p id="ba-cursor" class="reference-source">Hover or touch the plot to inspect a calculated point.</p><p class="reference-source">Points are an adaptively sampled numerical trace, not laboratory measurements. Load and temperature transitions can produce real model discontinuities.</p></section>
-  <details class="battery-card"><summary>Model equations, interpretation &amp; limits</summary><p>OCV is interpolated against accessible SOC. Pack resistance is Runit × series / parallel, and terminal voltage is Voc − I·R. Constant-power loads solve P/η = I(Voc − IR) on the low-current branch; an infeasible load ends service even if charge remains.</p><p>Reference charge is conserved across temperature changes. For a capacity factor f, the inaccessible lower charge window is Qref(1−f), and accessible SOC = (remaining reference charge − inaccessible window)/(Qref·f). Warming can make retained charge accessible; it does not create charge. This screening model needs a temperature curve appropriate to the actual cell, load and cutoff.</p><p>The model stops at the first cutoff, reserve, temperature-capacity, current or power constraint. Horizon/step-limited runs give a lower bound, not a predicted full lifetime. Very short pulses repeated over years may need a longer step budget or a separately justified averaged model.</p><p>Discharge only. No charge protocol, cycle-life prediction, Peukert/rate-capacity behavior, relaxation, hysteresis, transient polarization, self-heating, cell mismatch or protection dynamics. Fixed OCV/resistance and temperature factors do not establish accuracy across every current, chemistry or temperature. Primary cells must not be treated as rechargeable.</p><p>For a simple average-current calculation, use the separate Battery Runtime Arithmetic tool. Manufacturer operating limits and current limits remain separate from this model.</p></details>
+100,4.2</textarea><small>Sorted SOC 0–100; nondecreasing V.</small></label>
+            <label>Temp curve: °C, cap factor, R factor<textarea id="ba-temp-curve" rows="4" spellcheck="false">25,1,1</textarea><small>No extrapolation; cap factor in (0,1].</small></label>
+          </div>
+        </div>
+      </details>
+
+      <details class="calc-advanced">
+        <summary>Datasheet curve fitting &amp; model provenance</summary>
+        <div class="calc-advanced-body">
+          <div class="reference-fields"><label>Documented temperature scenario<select id="ba-temp-reference"><option value="">Select a scoped reference…</option></select></label></div>
+          <div class="battery-actions"><button id="ba-adopt-temperature" type="button">Adopt selected capacity-temperature reference</button></div>
+          <p id="ba-temp-evidence" class="reference-source">Replaces capacity, cutoff and temperature points with stated test conditions; R factors remain a declared assumption unless supplied.</p>
+          <div class="reference-fields"><label>Manufacturer discharge-curve reference<select id="ba-discharge-reference"><option value="">Loading reference curves…</option></select></label></div>
+          <div class="battery-actions"><button id="ba-adopt-discharge" type="button">Fit selected loaded curve using entered DC R</button></div>
+          <p id="ba-discharge-evidence" class="reference-source">Estimates OCV ≈ Vload + I·Rdc at the reference test conditions (screening scenario, not measured relaxed OCV).</p>
+          <label class="battery-source-label">Model / measurement provenance<textarea id="ba-provenance" rows="2" spellcheck="false">Illustrative Li-ion OCV and 0.06 Ω resistance, supplied as editable scenario assumptions. Constant 25 °C; no manufacturer temperature correction.</textarea></label>
+        </div>
+      </details>
+    </div>
+
+    <div class="battery-col battery-results-sticky">
+      <section class="battery-card" aria-labelledby="ba-result-title">
+        <div class="calc-label-row" style="margin-bottom:.25rem">
+          <h4 id="ba-result-title" style="margin:0">Runtime &amp; load service</h4>
+          <label style="display:inline-flex;align-items:center;gap:.35rem;font-size:.74rem">Plot
+            <select id="ba-channel" style="width:auto">
+              <option value="voltage">Pack terminal voltage / V</option>
+              <option value="current">Pack current / A</option>
+              <option value="soc">Accessible state of charge / %</option>
+              <option value="referenceSoc">Reference state of charge / %</option>
+              <option value="temperatureC">Battery temperature / °C</option>
+              <option value="outputPowerW">Useful load power / W</option>
+              <option value="lossPowerW">Internal I²R loss / W</option>
+            </select>
+          </label>
+        </div>
+        <div id="ba-summary" class="reference-note" aria-live="polite">Calculate to see the model result.</div>
+        <div id="ba-plot" class="battery-plot"></div>
+        <p id="ba-cursor" class="reference-source">Hover or touch the plot to inspect a calculated point. Adaptively sampled numerical trace.</p>
+      </section>
+    </div>
+  </div>
+
+  <details class="calc-details">
+    <summary>Model equations, interpretation &amp; limits</summary>
+    <div class="calc-details-body">
+      <p>OCV is interpolated against accessible SOC; Rpack = Runit·S/P; Vterm = Voc − I·Rpack. Constant-power loads solve P/η = I(Voc − I·Rpack) on the low-current branch; infeasible power ends service.</p>
+      <p>Reference charge is conserved across temperature shifts: for capacity factor f, inaccessible window = Qref(1 − f) and accessible SOC = (Qrem − Qref(1 − f))/(Qref·f). Stops at first cutoff, reserve, capacity, current or power constraint. Discharge only; excludes cycle aging, Peukert rate-capacity, relaxation/hysteresis, self-heating, mismatch and BMS dynamics.</p>
+    </div>
+  </details>
 </article>
 <script src="/assets/js/battery-analysis.js?v=1"></script>
 <script src="/assets/js/battery-analysis-ui.js?v=1"></script>

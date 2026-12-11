@@ -1,134 +1,92 @@
-<div class="doc-container flex flex-col w-full h-full">
-    <div class="p-4 border-b border-themeBorder bg-themeBorder text-themeBg flex justify-between items-center" title="RF Cascade Noise Figure">
-        <div class="flex items-center gap-2"><i class="fa-solid fa-satellite-dish"></i><h3 class="font-bold font-mono">Cascade Noise Figure</h3></div>
-        <span class="font-mono text-[10px] opacity-70">Friis Formula for Noise</span>
+<div class="doc-container calc-shell">
+    <div class="calc-header" title="RF Cascade Noise Figure">
+        <h3><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i> RF Cascade Noise Figure</h3>
+        <span class="calc-badge">Matched 290 K Friis noise factor cascade</span>
     </div>
-    
-    <div class="p-4 font-mono text-sm flex flex-col flex-grow overflow-y-auto">
-        
-        <div class="text-[10px] text-themeMuted mb-4 border-b border-themeBorder/20 pb-2 text-center bg-themeContainer/50 p-2">
-            Matched, linear, same-frequency stages at the 290 K noise reference. Passive loss assumes 290 K physical temperature. No mixers, compression, mismatch or reverse coupling.
-        </div>
 
-        <div class="flex flex-col md:flex-row gap-4 h-full">
-            
-            <!-- Parameters: 3 Stages -->
-            <div class="flex flex-col gap-4 w-full md:w-2/3">
-                
-                <!-- Stage 1 -->
-                <div class="bg-themeContainer border border-themeBorder p-3 relative shadow-inner">
-                    <div class="absolute -left-2 -top-2 w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold text-xs shadow-md">1</div>
-                    <div class="flex justify-between items-center mb-2 ml-4 border-b border-themeBorder/20 pb-1">
-                        <span class="whitespace-nowrap text-xs font-bold text-blue-400 uppercase tracking-wider">Stage 1 (LNA / Filter)</span>
-                        <select id="nf-s1-type" class="bg-themeBg border border-themeBorder text-xs p-1 outline-none text-themeText" onchange="updateNF()">
-                            <option value="amp">Amplifier</option>
-                            <option value="loss">Lossy Element (e.g. Cable/Filter)</option>
-                        </select>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4 ml-4" id="nf-s1-inputs">
-                        <div>
-                            <div class="flex justify-between text-[10px] mb-1 text-themeMuted"><span>Gain / Loss</span><span>dB</span></div>
-                            <input type="number" id="nf-s1-g" class="w-full bg-themeBg border border-themeBorder p-1 text-themeText" value="15" step="0.5" oninput="updateNF()">
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-[10px] mb-1 text-themeMuted"><span class="whitespace-nowrap">Noise Figure (NF)</span><span>dB</span></div>
-                            <input type="number" id="nf-s1-nf" class="w-full bg-themeBg border border-themeBorder p-1 text-themeText" value="1.5" step="0.1" oninput="updateNF()">
-                        </div>
-                    </div>
+    <div class="calc-workbench calc-workbench-wide-left">
+        <div class="calc-inputs">
+            <div class="calc-label-row">
+                <span class="calc-section-label">1. Stage 1 (LNA / Front-End)</span>
+                <select id="nf-s1-type" onchange="updateNF()" style="width:auto;min-width:140px;padding:.2rem .45rem;min-height:28px">
+                    <option value="amp">Amplifier</option>
+                    <option value="loss">Passive Loss (290 K)</option>
+                </select>
+            </div>
+            <div class="calc-grid-2" id="nf-s1-inputs">
+                <div class="calc-field">
+                    <label for="nf-s1-g">Gain / Loss <span class="calc-unit">dB</span></label>
+                    <input type="number" id="nf-s1-g" value="15" step="0.5" oninput="updateNF()">
                 </div>
-
-                <!-- Stage 2 -->
-                <div class="bg-themeContainer border border-themeBorder p-3 relative shadow-inner">
-                    <div class="absolute -left-2 -top-2 w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center font-bold text-xs shadow-md">2</div>
-                    <div class="flex justify-between items-center mb-2 ml-4 border-b border-themeBorder/20 pb-1">
-                        <span class="whitespace-nowrap text-xs font-bold text-green-400 uppercase tracking-wider">Stage 2 (Mixer / Amp)</span>
-                        <select id="nf-s2-type" class="bg-themeBg border border-themeBorder text-xs p-1 outline-none text-themeText" onchange="updateNF()">
-                            <option value="amp">Amplifier</option>
-                            <option value="loss">Lossy Element (e.g. Cable/Filter)</option>
-                            <option value="none">Not Used</option>
-                        </select>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4 ml-4" id="nf-s2-inputs">
-                        <div>
-                            <div class="flex justify-between text-[10px] mb-1 text-themeMuted"><span>Gain / Loss</span><span>dB</span></div>
-                            <input type="number" id="nf-s2-g" class="w-full bg-themeBg border border-themeBorder p-1 text-themeText" value="-3" step="0.5" oninput="updateNF()">
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-[10px] mb-1 text-themeMuted"><span class="whitespace-nowrap">Noise Figure (NF)</span><span>dB</span></div>
-                            <input type="number" id="nf-s2-nf" class="w-full bg-themeBg border border-themeBorder p-1 text-themeText" value="3.0" step="0.1" oninput="updateNF()">
-                        </div>
-                    </div>
+                <div class="calc-field">
+                    <label for="nf-s1-nf">Noise Figure <span class="calc-unit">dB</span></label>
+                    <input type="number" id="nf-s1-nf" value="1.5" step="0.1" oninput="updateNF()">
                 </div>
+            </div>
 
-                <!-- Stage 3 -->
-                <div class="bg-themeContainer border border-themeBorder p-3 relative shadow-inner">
-                    <div class="absolute -left-2 -top-2 w-6 h-6 bg-orange-500 text-white rounded-full flex items-center justify-center font-bold text-xs shadow-md">3</div>
-                    <div class="flex justify-between items-center mb-2 ml-4 border-b border-themeBorder/20 pb-1">
-                        <span class="whitespace-nowrap text-xs font-bold text-orange-400 uppercase tracking-wider">Stage 3 (IF Amp)</span>
-                        <select id="nf-s3-type" class="bg-themeBg border border-themeBorder text-xs p-1 outline-none text-themeText" onchange="updateNF()">
+            <div class="calc-label-row" style="margin-top:.2rem">
+                <span class="calc-section-label">2. Stage 2 (Filter / Amp)</span>
+                <select id="nf-s2-type" onchange="updateNF()" style="width:auto;min-width:140px;padding:.2rem .45rem;min-height:28px">
+                    <option value="amp">Amplifier</option>
+                    <option value="loss">Passive Loss (290 K)</option>
+                    <option value="none">Not Used</option>
+                </select>
+            </div>
+            <div class="calc-grid-2" id="nf-s2-inputs">
+                <div class="calc-field">
+                    <label for="nf-s2-g">Gain / Loss <span class="calc-unit">dB</span></label>
+                    <input type="number" id="nf-s2-g" value="-3" step="0.5" oninput="updateNF()">
+                </div>
+                <div class="calc-field">
+                    <label for="nf-s2-nf">Noise Figure <span class="calc-unit">dB</span></label>
+                    <input type="number" id="nf-s2-nf" value="3.0" step="0.1" oninput="updateNF()">
+                </div>
+            </div>
+
+            <details class="calc-advanced">
+                <summary>Advanced · Stage 3 (IF Amplifier / Optional)</summary>
+                <div class="calc-advanced-body">
+                    <div class="calc-field">
+                        <label for="nf-s3-type">Stage 3 role</label>
+                        <select id="nf-s3-type" onchange="updateNF()">
                             <option value="amp">Amplifier</option>
-                            <option value="loss">Lossy Element (e.g. Cable/Filter)</option>
+                            <option value="loss">Passive Loss (290 K)</option>
                             <option value="none" selected>Not Used</option>
                         </select>
                     </div>
-                    <div class="grid grid-cols-2 gap-4 ml-4 hidden" id="nf-s3-inputs">
-                        <div>
-                            <div class="flex justify-between text-[10px] mb-1 text-themeMuted"><span>Gain / Loss</span><span>dB</span></div>
-                            <input type="number" id="nf-s3-g" class="w-full bg-themeBg border border-themeBorder p-1 text-themeText" value="20" step="0.5" oninput="updateNF()">
+                    <div class="calc-grid-2 hidden" id="nf-s3-inputs">
+                        <div class="calc-field">
+                            <label for="nf-s3-g">Gain / Loss <span class="calc-unit">dB</span></label>
+                            <input type="number" id="nf-s3-g" value="20" step="0.5" oninput="updateNF()">
                         </div>
-                        <div>
-                            <div class="flex justify-between text-[10px] mb-1 text-themeMuted"><span class="whitespace-nowrap">Noise Figure (NF)</span><span>dB</span></div>
-                            <input type="number" id="nf-s3-nf" class="w-full bg-themeBg border border-themeBorder p-1 text-themeText" value="5.0" step="0.1" oninput="updateNF()">
+                        <div class="calc-field">
+                            <label for="nf-s3-nf">Noise Figure <span class="calc-unit">dB</span></label>
+                            <input type="number" id="nf-s3-nf" value="5.0" step="0.1" oninput="updateNF()">
                         </div>
                     </div>
                 </div>
+            </details>
+        </div>
 
+        <div class="calc-outputs">
+            <div class="calc-kpi-hero">
+                <span class="calc-kpi-label">Total system noise figure</span>
+                <div class="calc-kpi-value"><span id="nf-total-val">1.59</span> <span class="calc-kpi-unit">dB</span></div>
             </div>
-
-            <!-- Visualization & Results -->
-            <div class="w-full md:w-1/3 flex flex-col gap-4">
-                
-                <div class="flex-grow bg-themeBg border-l-4 border-themeAccent p-4 flex flex-col justify-center shadow-lg relative overflow-hidden">
-                    <div class="absolute -right-4 -bottom-4 opacity-10">
-                        <i class="fa-solid fa-wave-square text-9xl"></i>
-                    </div>
-                    
-                    <span class="text-[10px] text-themeMuted uppercase tracking-wider mb-1 font-bold">Total System NF</span>
-                    <div class="text-4xl font-bold text-themeText flex items-baseline gap-1 mb-6 drop-shadow-md">
-                        <span id="nf-total-val">0.00</span> <span class="text-lg text-themeAccent">dB</span>
-                    </div>
-
-                    <span class="text-[10px] text-themeMuted uppercase tracking-wider mb-1 font-bold">Total Cascade Gain</span>
-                    <div class="text-3xl font-bold text-themeText flex items-baseline gap-1">
-                        <span id="gain-total-val">0.00</span> <span class="text-sm text-themeAccent">dB</span>
-                    </div>
-                </div>
-
-                <div class="bg-themeContainer border border-themeBorder p-3 text-[9px] text-themeMuted">
-                    <strong>Rule of Thumb:</strong> Total Noise Figure is dominated by the first stage, provided its gain is sufficiently high to suppress the noise contributions of subsequent stages.
-                </div>
-
+            <div class="calc-kpi-card">
+                <span class="calc-kpi-label">Total cascade gain</span>
+                <div class="calc-kpi-value"><span id="gain-total-val">12.00</span> <span class="calc-kpi-unit">dB</span></div>
+                <span class="calc-kpi-sub">Stage 1 gain suppresses downstream stage noise</span>
             </div>
         </div>
     </div>
-    
-    <!-- Theory & Math Section -->
-    <div class="border-t border-themeBorder bg-themeContainer p-4 text-sm font-mono flex flex-col gap-2 mt-auto">
-        <div class="flex items-center justify-between cursor-pointer" onclick="document.getElementById('nf-theory').classList.toggle('hidden')">
-            <h4 class="font-bold text-themeAccent"><i class="fa-solid fa-calculator mr-2"></i>Math & Theory</h4>
-            <i class="fa-solid fa-chevron-down text-themeMuted"></i>
+
+    <details class="calc-details">
+        <summary>Friis noise cascade equation, 290 K convention &amp; reference</summary>
+        <div class="calc-details-body">
+            <p>F<sub>total</sub> = F₁ + (F₂ − 1)/G₁ + (F₃ − 1)/(G₁·G₂), with F = 10<sup>NF/10</sup> and G = 10<sup>Gain/10</sup>. Matched linear stages at T₀ = 290 K (passive 290 K attenuator has NF<sub>dB</sub> = L<sub>dB</sub>). Excludes mixer image-band noise, impedance mismatch and compression. Ref: <a href="https://www.analog.com/en/resources/technical-articles/system-noisefigure-analysis-for-modern-radio-receivers.html" target="_blank" rel="noopener" style="color:var(--accent-color);text-decoration:underline">Analog Devices — Receiver Noise-Figure Analysis</a>.</p>
         </div>
-        <div id="nf-theory" class="hidden text-themeMuted mt-2 space-y-2 text-xs">
-            <p><strong>Noise Factor (F) to Noise Figure (NF):</strong></p>
-            <p>$NF = 10 \cdot \log_{10}(F) \quad \iff \quad F = 10^{NF/10}$</p>
-            <p><strong>Linear Gain (G) from dB:</strong></p>
-            <p>$G = 10^{Gain_{dB}/10}$</p>
-            <p><strong>Friis Formula for Cascaded Noise Factor:</strong></p>
-            <p>$F_{total} = F_1 + \frac{F_2 - 1}{G_1} + \frac{F_3 - 1}{G_1 \cdot G_2} + \dots$</p>
-            <p><strong>Note on Lossy Elements:</strong> For a passive lossy component at room temperature, its Noise Figure equals its Insertion Loss in dB ($NF_{dB} = L_{dB}$).</p>
-        </div>
-    <p class="p-4 text-xs text-themeMuted">Reference: <a href="https://www.analog.com/en/resources/technical-articles/system-noisefigure-analysis-for-modern-radio-receivers.html" target="_blank" rel="noopener">Analog Devices — linear cascade and mixer limitations</a>.</p>
-</div>
+    </details>
 </div>
 
 <script>
@@ -161,5 +119,6 @@ function updateNF() {
     document.getElementById('nf-total-val').innerText = noiseDb.toFixed(2);
     document.getElementById('gain-total-val').innerText = totalGain.toFixed(2);
 }
+updateNF();
 setTimeout(updateNF, 100);
 </script>

@@ -1,123 +1,79 @@
-<div class="doc-container flex flex-col w-full h-full">
-    <div class="p-4 border-b border-themeBorder bg-themeBorder text-themeBg flex justify-between items-center" title="Hydroelectric Dam Generation">
-        <div class="flex items-center gap-2"><i class="fa-solid fa-water"></i><h3 class="font-bold font-mono">Hydroelectric Dam</h3></div>
-        <span class="font-mono text-[10px] opacity-70">Power Generation Estimator</span>
+<div class="doc-container calc-shell">
+    <div class="calc-header" title="Hydroelectric Dam Generation">
+        <h3><i class="fa-solid fa-water" aria-hidden="true"></i> Hydroelectric Power Estimator</h3>
+        <span class="calc-badge">Steady-flow P = ρ·g·Q·H·ηt·ηg</span>
     </div>
-    
-    <div class="p-4 font-mono text-sm flex flex-col flex-grow overflow-y-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 h-full">
-            
-            <!-- Parameters -->
-            <div class="space-y-4 bg-themeContainer border border-themeBorder/30 p-4 shadow-inner flex flex-col">
-                <h4 class="text-xs font-bold text-themeMuted mb-2 border-b border-themeBorder/20 pb-1">DAM CHARACTERISTICS</h4>
-                
-                <div>
-                    <div class="flex justify-between text-xs mb-1">
-                        <span class="whitespace-nowrap">Effective Head ($H$)</span><span class="text-themeMuted">meters</span>
-                    </div>
-                    <input type="number" id="hydro-h" class="w-full bg-themeBg border border-themeBorder p-1.5 text-themeText" value="100" step="1" oninput="updateHydro()">
-                </div>
-                
-                <div>
-                    <div class="flex justify-between text-xs mb-1">
-                        <span class="whitespace-nowrap">Flow Rate ($Q$)</span><span class="whitespace-nowrap text-themeMuted">$m^3/s$</span>
-                    </div>
-                    <input type="number" id="hydro-q" class="w-full bg-themeBg border border-themeBorder p-1.5 text-themeText" value="50" step="1" oninput="updateHydro()">
-                </div>
-                
-                <h4 class="text-xs font-bold text-themeMuted mb-2 mt-4 border-b border-themeBorder/20 pb-1">EFFICIENCIES</h4>
-                <div class="flex gap-4">
-                    <div class="w-1/2">
-                        <div class="flex justify-between text-xs mb-1">
-                            <span class="whitespace-nowrap">Turbine ($\eta_t$)</span><span class="text-themeMuted">%</span>
-                        </div>
-                        <input type="number" id="hydro-eta-t" class="w-full bg-themeBg border border-themeBorder p-1.5 text-themeText" value="90" step="1" min="0" max="100" oninput="updateHydro()">
-                    </div>
-                    <div class="w-1/2">
-                        <div class="flex justify-between text-xs mb-1">
-                            <span class="whitespace-nowrap">Generator ($\eta_g$)</span><span class="text-themeMuted">%</span>
-                        </div>
-                        <input type="number" id="hydro-eta-g" class="w-full bg-themeBg border border-themeBorder p-1.5 text-themeText" value="95" step="1" min="0" max="100" oninput="updateHydro()">
-                    </div>
-                </div>
 
-                <div class="mt-auto pt-4 text-[10px] text-themeMuted">
-                    Constants: $\rho = 1000 \text{ kg/m}^3$ (Water density), $g = 9.81 \text{ m/s}^2$ (Gravity)
+    <div class="calc-workbench">
+        <div class="calc-inputs">
+            <p class="calc-section-label">Hydraulic site inputs</p>
+            <div class="calc-grid-2">
+                <div class="calc-field">
+                    <label for="hydro-h">Net head (H) <span class="calc-unit">m</span></label>
+                    <input type="number" id="hydro-h" value="100" step="1" oninput="updateHydro()">
+                </div>
+                <div class="calc-field">
+                    <label for="hydro-q">Flow rate (Q) <span class="calc-unit">m³/s</span></label>
+                    <input type="number" id="hydro-q" value="50" step="1" oninput="updateHydro()">
                 </div>
             </div>
 
-            <!-- Visualization & Results -->
-            <div class="flex flex-col gap-4">
-                
-                <!-- Diagram -->
-                <div class="w-full h-40 bg-themeBg border border-themeBorder/50 flex flex-col relative overflow-hidden">
-                    <div class="absolute inset-0 bg-blue-900/10"></div>
-                    
-                    <!-- SVG Dam Cross Section -->
-                    <svg width="100%" height="100%" viewBox="0 0 200 100" preserveAspectRatio="none">
-                        <!-- Water reservoir -->
-                        <rect x="0" y="20" width="100" height="80" fill="#3b82f6" opacity="0.4" />
-                        <!-- Dam wall -->
-                        <polygon points="90,20 110,20 140,100 90,100" fill="var(--container-bg)" stroke="var(--border-color)" />
-                        <!-- Penstock / Pipe -->
-                        <polygon points="90,80 130,90 130,95 90,85" fill="var(--bg-color)" stroke="var(--border-color)" />
-                        <!-- Turbine House -->
-                        <rect x="130" y="80" width="30" height="20" fill="var(--border-color)" />
-                        <circle cx="145" cy="90" r="6" fill="var(--accent-color)" />
-                        <!-- Tailwater -->
-                        <rect x="160" y="90" width="40" height="10" fill="#3b82f6" opacity="0.4" />
-                        
-                        <!-- Dimension Lines -->
-                        <line x1="20" y1="20" x2="20" y2="90" stroke="var(--text-color)" stroke-dasharray="2" />
-                        <text x="25" y="55" fill="var(--text-color)" font-size="10">Head (H)</text>
-                        
-                        <text x="40" y="75" fill="var(--text-color)" font-size="10">Flow (Q) ➔</text>
-                    </svg>
-                </div>
-
-                <!-- Results -->
-                <div class="grid grid-cols-1 flex-grow">
-                    
-                    <div class="bg-themeBorder/10 border border-themeAccent/50 p-6 flex flex-col justify-center items-center text-center relative shadow-[inset_0_0_15px_rgba(212,175,55,0.1)]">
-                        <i class="fa-solid fa-bolt absolute right-4 top-4 text-themeAccent/20 text-4xl"></i>
-                        <span class="whitespace-nowrap text-xs text-themeAccent uppercase tracking-wider mb-2 font-bold">Electrical Power Output ($P_e$)</span>
-                        <div class="text-5xl font-bold text-themeText flex items-baseline gap-2">
-                            <span id="hydro-pe-val">0.00</span> <span id="hydro-pe-unit" class="text-xl text-themeAccent">MW</span>
+            <details class="calc-advanced">
+                <summary>Advanced · Turbine &amp; generator efficiencies</summary>
+                <div class="calc-advanced-body">
+                    <div class="calc-grid-2">
+                        <div class="calc-field">
+                            <label for="hydro-eta-t">Turbine ηt <span class="calc-unit">%</span></label>
+                            <input type="number" id="hydro-eta-t" value="90" step="1" min="0" max="100" oninput="updateHydro()">
+                        </div>
+                        <div class="calc-field">
+                            <label for="hydro-eta-g">Generator ηg <span class="calc-unit">%</span></label>
+                            <input type="number" id="hydro-eta-g" value="95" step="1" min="0" max="100" oninput="updateHydro()">
                         </div>
                     </div>
                 </div>
+            </details>
+        </div>
 
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="bg-themeContainer border border-themeBorder/50 p-3 flex justify-between items-center text-xs">
-                        <span class="whitespace-nowrap text-themeMuted">Theoretical Max ($P_{th}$)</span>
-                        <span id="hydro-pth" class="font-bold text-themeText">0 MW</span>
-                    </div>
-                    <div class="bg-themeContainer border border-themeBorder/50 p-3 flex justify-between items-center text-xs">
-                        <span class="whitespace-nowrap text-themeMuted">Mechanical ($P_m$)</span>
-                        <span id="hydro-pm" class="font-bold text-themeText">0 MW</span>
-                    </div>
+        <div class="calc-outputs">
+            <div class="calc-kpi-hero">
+                <span class="calc-kpi-label">Electrical power output (Pe)</span>
+                <div class="calc-kpi-value"><span id="hydro-pe-val">41.94</span> <span id="hydro-pe-unit" class="calc-kpi-unit">MW</span></div>
+            </div>
+            <div class="calc-grid-2">
+                <div class="calc-kpi-card">
+                    <span class="calc-kpi-label">Theoretical hydraulic (Pth)</span>
+                    <div id="hydro-pth" class="calc-kpi-value">49.05 MW</div>
                 </div>
-
+                <div class="calc-kpi-card">
+                    <span class="calc-kpi-label">Turbine shaft (Pm)</span>
+                    <div id="hydro-pm" class="calc-kpi-value">44.15 MW</div>
+                </div>
+            </div>
+            <div class="calc-diagram-compact">
+                <svg width="220" height="72" viewBox="0 0 200 84" aria-hidden="true">
+                    <rect x="0" y="16" width="95" height="68" fill="#3b82f6" opacity="0.35" />
+                    <polygon points="88,16 108,16 136,84 88,84" fill="var(--container-bg)" stroke="var(--border-color)" />
+                    <polygon points="88,66 128,75 128,80 88,71" fill="var(--bg-color)" stroke="var(--border-color)" />
+                    <rect x="128" y="66" width="28" height="18" fill="var(--border-color)" />
+                    <circle cx="142" cy="75" r="5" fill="var(--accent-color)" />
+                    <rect x="156" y="75" width="44" height="9" fill="#3b82f6" opacity="0.35" />
+                    <line x1="18" y1="16" x2="18" y2="75" stroke="currentColor" stroke-dasharray="2" />
+                    <text x="23" y="47" fill="currentColor" font-size="9.5">Head H</text>
+                    <text x="36" y="65" fill="currentColor" font-size="9.5">Flow Q →</text>
+                </svg>
             </div>
         </div>
     </div>
-    
-    <!-- Theory & Math Section -->
-    <div class="border-t border-themeBorder bg-themeContainer p-4 text-sm font-mono flex flex-col gap-2 mt-auto">
-        <div class="flex items-center justify-between cursor-pointer" onclick="document.getElementById('hydro-theory').classList.toggle('hidden')">
-            <h4 class="font-bold text-themeAccent"><i class="fa-solid fa-calculator mr-2"></i>Math & Theory</h4>
-            <i class="fa-solid fa-chevron-down text-themeMuted"></i>
+
+    <details class="calc-details">
+        <summary>Equations &amp; steady-flow assumptions</summary>
+        <div class="calc-details-body">
+            <p>P<sub>th</sub> = ρ·g·Q·H; P<sub>m</sub> = P<sub>th</sub>·η<sub>t</sub>; P<sub>e</sub> = P<sub>m</sub>·η<sub>g</sub> with fresh-water density ρ = 1000 kg/m³ and g = 9.81 m/s². Enter net head after penstock/friction losses; excludes turbine selection, cavitation and seasonal hydrology.</p>
         </div>
-        <div id="hydro-theory" class="hidden text-themeMuted mt-2 space-y-2 text-xs">
-            <p><strong>Theoretical Power:</strong> $P_{th} = \rho \cdot g \cdot Q \cdot H$</p>
-            <p><strong>Mechanical Power (Turbine Shaft):</strong> $P_m = P_{th} \cdot \eta_t$</p>
-            <p><strong>Electrical Power (Grid Output):</strong> $P_e = P_m \cdot \eta_g = \rho \cdot g \cdot Q \cdot H \cdot \eta_t \cdot \eta_g$</p>
-            <p>Where $\rho = 1000 \text{ kg/m}^3$ and $g = 9.81 \text{ m/s}^2$.</p>
-        </div>
-    </div>
+    </details>
 </div>
-
-<p class="p-4 text-xs text-themeMuted">Steady-flow energy balance P = ρgQHηtηg, with water density 1000 kg/m³ and g = 9.81 m/s². Enter net head after hydraulic losses and independently established efficiencies. No turbine selection, penstock loss, seasonal yield or plant qualification is performed.</p><script>
+<script>
 (function(){
 
     function formatPower(watts) {
@@ -139,15 +95,9 @@
         const rho = 1000;
         const g = 9.81;
 
-        let Pth = 0;
-        let Pm = 0;
-        let Pe = 0;
-
-        if (H > 0 && Q > 0) {
-            Pth = rho * g * Q * H; // Watts
-            Pm = Pth * eta_t;
-            Pe = Pm * eta_g;
-        }
+        let Pth = rho * g * Q * H;
+        let Pm = Pth * eta_t;
+        let Pe = Pm * eta_g;
 
         const fPe = formatPower(Pe);
         document.getElementById('hydro-pe-val').innerText = fPe.v;

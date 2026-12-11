@@ -1,4 +1,70 @@
-<div id="tool-battery-pack-s-p-config" class="doc-container flex flex-col"><div class="p-4 border-b border-themeBorder bg-themeBorder text-themeBg"><h3 class="font-bold font-mono">Battery Pack Arithmetic</h3></div><div class="p-4 space-y-4"><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><label class="flex flex-col gap-1 text-sm">Series cells (integer)<input id="pack-s" type="number" value="4" step="any" class="border border-themeBorder p-2 bg-themeBg text-themeText" oninput="updatePack()"></label><label class="flex flex-col gap-1 text-sm">Parallel cells (integer)<input id="pack-p" type="number" value="2" step="any" class="border border-themeBorder p-2 bg-themeBg text-themeText" oninput="updatePack()"></label><label class="flex flex-col gap-1 text-sm">Nominal cell voltage (V)<input id="pack-v" type="number" value="3.6" step="any" class="border border-themeBorder p-2 bg-themeBg text-themeText" oninput="updatePack()"></label><label class="flex flex-col gap-1 text-sm">Cell capacity (Ah)<input id="pack-ah" type="number" value="3" step="any" class="border border-themeBorder p-2 bg-themeBg text-themeText" oninput="updatePack()"></label><label class="flex flex-col gap-1 text-sm">Pack load current (A)<input id="pack-i" type="number" value="5" step="any" class="border border-themeBorder p-2 bg-themeBg text-themeText" oninput="updatePack()"></label><label class="flex flex-col gap-1 text-sm">Cell DC resistance (mohm)<input id="pack-r" type="number" value="20" step="any" class="border border-themeBorder p-2 bg-themeBg text-themeText" oninput="updatePack()"></label></div><p id="basic-error" role="status" class="text-sm text-themeMuted"></p><div class="grid grid-cols-1 md:grid-cols-2 gap-3"><div class="border border-themeBorder/30 p-3"><span class="text-themeMuted text-xs">Nominal pack voltage</span><div id="pack-vout" class="text-lg text-themeAccent font-bold">—</div></div><div class="border border-themeBorder/30 p-3"><span class="text-themeMuted text-xs">Pack capacity</span><div id="pack-cap" class="text-lg text-themeAccent font-bold">—</div></div><div class="border border-themeBorder/30 p-3"><span class="text-themeMuted text-xs">Nominal stored energy</span><div id="pack-energy" class="text-lg text-themeAccent font-bold">—</div></div><div class="border border-themeBorder/30 p-3"><span class="text-themeMuted text-xs">Current per cell</span><div id="pack-current" class="text-lg text-themeAccent font-bold">—</div></div><div class="border border-themeBorder/30 p-3"><span class="text-themeMuted text-xs">Estimated resistive loss</span><div id="pack-loss" class="text-lg text-themeAccent font-bold">—</div></div><div class="border border-themeBorder/30 p-3"><span class="text-themeMuted text-xs">Cell count</span><div id="pack-count" class="text-lg text-themeAccent font-bold">—</div></div></div><div class="border-t border-themeBorder/30 pt-4 text-sm text-themeMuted leading-relaxed"><p>Identical cells, equal current sharing: Vpack = S·Vcell, Ahpack = P·Ahcell, Wh = Vpack·Ahpack; Rpack = S·Rcell/P; loss = Ipack²Rpack. Nominal energy and lumped DC resistance only. No voltage sag curve, usable runtime, balancing, wiring/BMS losses, cell qualification or safety conclusion. Use the selected cell’s data at the actual state of charge and temperature.</p></div></div></div><script>
+<div id="tool-battery-pack-s-p-config" class="doc-container calc-shell">
+    <div class="calc-header">
+        <h3><i class="fa-solid fa-cubes" aria-hidden="true"></i> Battery Pack Series / Parallel Arithmetic</h3>
+        <span class="calc-badge">S × P nominal scaling &amp; lumped I²R loss</span>
+    </div>
+
+    <div class="calc-workbench">
+        <div class="calc-inputs">
+            <p class="calc-section-label">Topology &amp; cell ratings</p>
+            <div class="calc-grid-2">
+                <label class="calc-field"><span>Series cells (S)</span><input id="pack-s" type="number" value="4" step="any" oninput="updatePack()"></label>
+                <label class="calc-field"><span>Parallel strings (P)</span><input id="pack-p" type="number" value="2" step="any" oninput="updatePack()"></label>
+                <label class="calc-field"><span>Nominal cell V <span class="calc-unit">V</span></span><input id="pack-v" type="number" value="3.6" step="any" oninput="updatePack()"></label>
+                <label class="calc-field"><span>Cell capacity <span class="calc-unit">Ah</span></span><input id="pack-ah" type="number" value="3" step="any" oninput="updatePack()"></label>
+            </div>
+
+            <details class="calc-advanced">
+                <summary>Advanced · Load current &amp; cell DC resistance</summary>
+                <div class="calc-advanced-body">
+                    <div class="calc-grid-2">
+                        <label class="calc-field"><span>Pack load current <span class="calc-unit">A</span></span><input id="pack-i" type="number" value="5" step="any" oninput="updatePack()"></label>
+                        <label class="calc-field"><span>Cell DC R <span class="calc-unit">mΩ</span></span><input id="pack-r" type="number" value="20" step="any" oninput="updatePack()"></label>
+                    </div>
+                </div>
+            </details>
+
+            <p id="basic-error" role="status" class="calc-status"></p>
+        </div>
+
+        <div class="calc-outputs">
+            <div class="calc-grid-3">
+                <div class="calc-kpi-hero">
+                    <span class="calc-kpi-label">Nominal voltage</span>
+                    <div id="pack-vout" class="calc-kpi-value" style="font-size:1.12rem">—</div>
+                </div>
+                <div class="calc-kpi-card">
+                    <span class="calc-kpi-label">Pack capacity</span>
+                    <div id="pack-cap" class="calc-kpi-value">—</div>
+                </div>
+                <div class="calc-kpi-card">
+                    <span class="calc-kpi-label">Stored energy</span>
+                    <div id="pack-energy" class="calc-kpi-value">—</div>
+                </div>
+                <div class="calc-kpi-card">
+                    <span class="calc-kpi-label">Current / cell</span>
+                    <div id="pack-current" class="calc-kpi-value">—</div>
+                </div>
+                <div class="calc-kpi-card">
+                    <span class="calc-kpi-label">I²R loss</span>
+                    <div id="pack-loss" class="calc-kpi-value">—</div>
+                </div>
+                <div class="calc-kpi-card">
+                    <span class="calc-kpi-label">Total cells</span>
+                    <div id="pack-count" class="calc-kpi-value">—</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <details class="calc-details">
+        <summary>Equations &amp; pack engineering limits</summary>
+        <div class="calc-details-body">
+            <p>Assumes identical cells &amp; equal sharing: V<sub>pack</sub> = S·V<sub>cell</sub>; Ah<sub>pack</sub> = P·Ah<sub>cell</sub>; E = V<sub>pack</sub>·Ah<sub>pack</sub>; R<sub>pack</sub> = S·R<sub>cell</sub>/P; P<sub>loss</sub> = I<sub>pack</sub>²·R<sub>pack</sub>. Excludes interconnect/busbar resistance, BMS losses, cell mismatch, balancing and thermal/safety qualification.</p>
+        </div>
+    </details>
+</div>
+<script>
 (function(){
 
 function updatePack(){const ids=['pack-s','pack-p','pack-v','pack-ah','pack-i','pack-r'];const raw=ids.map(id=>document.getElementById(id).value);const [s,p,v,ah,i,r]=raw.map(Number);const out=['pack-vout','pack-cap','pack-energy','pack-current','pack-loss','pack-count'];if(raw.some(x=>x.trim()==='')||![s,p,v,ah,i,r].every(Number.isFinite)||![s,p].every(x=>Number.isInteger(x)&&x>0)||v<=0||ah<=0||i<0||r<0){out.forEach(id=>document.getElementById(id).innerText='—');document.getElementById('basic-error').innerText='Use positive integer cell counts, positive voltage/capacity and nonnegative current/resistance.';return;}document.getElementById('basic-error').innerText='';const values=[s*v,p*ah,s*v*p*ah,i/p,i*i*s*r/1000/p,s*p];values.forEach((value,n)=>document.getElementById(out[n]).innerText=value.toPrecision(6)+[' V',' Ah',' Wh',' A',' W',' cells'][n]);}

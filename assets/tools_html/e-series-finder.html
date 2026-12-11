@@ -1,4 +1,45 @@
-<div id="tool-e-series-finder" class="doc-container flex flex-col"><div class="p-4 border-b border-themeBorder bg-themeBorder text-themeBg"><h3 class="font-bold font-mono">E-Series Finder</h3></div><div class="p-4 space-y-4"><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><label class="flex flex-col gap-1 text-sm">Target nominal value (any consistent unit)<input id="eseries-in" type="number" value="4850" step="any" class="border border-themeBorder p-2 bg-themeBg text-themeText" oninput="runESeries()"></label></div><p id="basic-error" role="status" class="text-sm text-themeMuted"></p><div class="grid grid-cols-1 md:grid-cols-2 gap-3"><div class="border border-themeBorder/30 p-3"><span class="text-themeMuted text-xs">Nearest E12</span><div id="eseries-e12" class="text-lg text-themeAccent font-bold">—</div></div><div class="border border-themeBorder/30 p-3"><span class="text-themeMuted text-xs">Nearest E24</span><div id="eseries-e24" class="text-lg text-themeAccent font-bold">—</div></div><div class="border border-themeBorder/30 p-3"><span class="text-themeMuted text-xs">Nearest E96</span><div id="eseries-e96" class="text-lg text-themeAccent font-bold">—</div></div></div><div class="border-t border-themeBorder/30 pt-4 text-sm text-themeMuted leading-relaxed"><p>Uses published E12/E24/E96 preferred-value tables and compares adjacent decades by absolute difference. The result uses the same unit as your input. Series membership does not establish the actual tolerance or availability of a component. <a class="underline text-themeAccent" href="https://www.vishay.com/docs/31001/dectable.pdf">Vishay preferred-value tables</a>.</p></div></div></div><script>
+<div id="tool-e-series-finder" class="doc-container calc-shell">
+    <div class="calc-header">
+        <h3><i class="fa-solid fa-list-ol" aria-hidden="true"></i> E-Series Preferred Value Finder</h3>
+        <span class="calc-badge">IEC 60063 · Nearest E12, E24 &amp; E96</span>
+    </div>
+
+    <div class="calc-workbench">
+        <div class="calc-inputs">
+            <p class="calc-section-label">Target value</p>
+            <div class="calc-field">
+                <label for="eseries-in">Nominal value <span class="calc-unit">any consistent unit</span></label>
+                <input id="eseries-in" type="number" value="4850" step="any" oninput="runESeries()">
+            </div>
+            <p id="basic-error" role="status" class="calc-status"></p>
+        </div>
+
+        <div class="calc-outputs">
+            <div class="calc-kpi-hero">
+                <span class="calc-kpi-label">Nearest E96 (1% series)</span>
+                <div id="eseries-e96" class="calc-kpi-value">—</div>
+            </div>
+            <div class="calc-grid-2">
+                <div class="calc-kpi-card">
+                    <span class="calc-kpi-label">Nearest E24 (5% series)</span>
+                    <div id="eseries-e24" class="calc-kpi-value">—</div>
+                </div>
+                <div class="calc-kpi-card">
+                    <span class="calc-kpi-label">Nearest E12 (10% series)</span>
+                    <div id="eseries-e12" class="calc-kpi-value">—</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <details class="calc-details">
+        <summary>Preferred-value lookup method &amp; reference</summary>
+        <div class="calc-details-body">
+            <p>Compares published E12, E24 and E96 decade tables across adjacent decades by absolute difference in the same unit as your input. Series membership does not guarantee stock availability or part tolerance. Ref: <a href="https://www.vishay.com/docs/31001/dectable.pdf" target="_blank" rel="noopener" style="color:var(--accent-color);text-decoration:underline">Vishay preferred-value tables</a>.</p>
+        </div>
+    </details>
+</div>
+<script>
 (function(){
 
 function runESeries(){

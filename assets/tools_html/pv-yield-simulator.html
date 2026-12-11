@@ -1,103 +1,264 @@
-<section id="tool-pv-yield-simulator" class="doc-container pvg-tool" aria-labelledby="pvg-title">
+<section id="tool-pv-yield-simulator" class="doc-container calc-shell pvg-tool" aria-labelledby="pvg-title">
     <style>
-        .pvg-tool{padding:1rem;font-family:system-ui,sans-serif;color:var(--text-color);line-height:1.55}.pvg-tool h3{font-size:1.65rem;margin:0 0 .5rem}.pvg-tool h4{font-size:1.2rem;margin:1.2rem 0 .5rem}.pvg-tool p{color:var(--muted-text);font-size:.9rem;margin:.5rem 0 1rem}.pvg-tool label{display:block;font-size:.85rem;margin:.5rem 0 .2rem}
-        .pvg-tool input,.pvg-tool select,.pvg-tool button,.pvg-tool textarea{font:inherit;color:var(--text-color);background:var(--bg-color);border:1px solid var(--border-color);border-radius:3px;padding:.55rem;max-width:100%;min-height:44px}.pvg-tool input,.pvg-tool select,.pvg-tool textarea{width:100%}.pvg-tool button{cursor:pointer}.pvg-tool button:hover{border-color:var(--accent-color)}.pvg-tool a,.pvg-tool summary{color:var(--accent-color)}.pvg-tool textarea{font:12px/1.5 ui-monospace,monospace;min-height:180px;resize:vertical;white-space:pre}
-        .pvl-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.pvl-map{display:block;width:100%;aspect-ratio:2;cursor:crosshair;border:1px solid var(--border-color);touch-action:manipulation}.pvl-section .pvg-settings{grid-template-columns:repeat(2,minmax(0,1fr))}.pvl-section .pvg-stats strong{font-size:1.15rem}.pvg-tool input[type=checkbox]{width:auto;min-height:auto}@media(max-width:800px){.pvl-layout{grid-template-columns:1fr}}
-        .pvg-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.pvg-card{padding:1rem;border:1px solid var(--border-color);margin:1rem 0}.pvg-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}.pvg-primary{border-color:var(--accent-color)!important;font-weight:600}.pvg-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0}.pvg-stats strong{display:block;font-size:1.5rem;color:var(--accent-color)}.pvg-stats span{font-size:.8rem;color:var(--muted-text)}
-        .pvg-plot{width:100%;height:250px;display:block}.pvg-error{color:var(--accent-color);font-size:.9rem}.pvg-error:empty{display:none}.pvg-scroll{overflow-x:auto}.pvg-tool table{border-collapse:collapse;width:100%;font-size:.85rem}.pvg-tool th,.pvg-tool td{text-align:left;padding:.5rem;border-bottom:1px solid var(--border-color)}.pvg-tool table input{min-width:85px}.pvg-tool summary{cursor:pointer;min-height:44px;padding:.5rem 0}.pvg-tool code{font:12px/1.5 ui-monospace,monospace}.pvg-tool .pvg-fixture{border-left:3px solid var(--accent-color);padding:.5rem .8rem}
-        @media(max-width:700px){.pvg-settings{grid-template-columns:repeat(2,minmax(0,1fr))}.pvg-stats{grid-template-columns:1fr}.pvg-card{padding:.65rem}.pvg-tool{padding:.65rem}.pvg-tool h3{font-size:1.4rem}}@media(max-width:380px){.pvg-settings{grid-template-columns:1fr}}
-        .pvg-tool{container-type:inline-size;min-width:0}.pvg-tool .pvg-settings{align-items:stretch}.pvg-tool .pvg-settings>div{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}.pvg-tool .pvg-settings>div>label{margin-top:0}.pvg-tool .pvg-settings>div>input,.pvg-tool .pvg-settings>div>select{flex:none;margin:0;box-sizing:border-box}.pvg-tool input[type=range]{padding:0;accent-color:var(--accent-color);border:0;background:transparent}.pvl-layout>div{min-width:0}.pvl-result-grid,.pvl-month-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.pvl-figure{margin:0;padding:.75rem;border:1px solid var(--border-color);min-width:0}.pvl-figure h5{font-size:1rem;font-weight:600;color:var(--text-color);margin:0 0 .5rem}.pvl-figure figcaption{font-size:.8rem;color:var(--muted-text);margin:.5rem 0 0}.pvl-figure-wide{grid-column:1/-1}.pvg-tool .pvg-plot{width:100%;height:250px!important;min-height:250px;max-width:100%;display:block;flex:none}.pvl-map{height:auto;max-width:100%}.pvl-quick-links{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.75rem 0}.pvl-quick-links a{min-height:44px;display:inline-flex;align-items:center}.pvl-recommendations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:.75rem 0}.pvl-recommendations>div{border-left:3px solid var(--accent-color);padding:.5rem .75rem;background:var(--input-bg);min-width:0}.pvl-recommendations h5{font-weight:600;margin:0;color:var(--text-color)}.pvl-recommendations strong{display:block;font-size:1rem;color:var(--accent-color);margin:.4rem 0}.pvl-legend{display:flex;flex-wrap:wrap;gap:.35rem .8rem;margin:.75rem 0;font-size:.8rem}.pvl-legend span{display:inline-flex;gap:.35rem;align-items:center}.pvl-legend i{width:1rem;height:3px;display:inline-block}.pvl-section :is(h4,details),#pvl-plots,#pvl-angle{scroll-margin-top:90px}.pvg-tool details>summary{font-weight:600}.pvg-tool .pvg-card>h4:first-child{margin-top:0}
-        .pvg-tool code{overflow-wrap:anywhere;white-space:normal}.pvg-stats>div{min-width:0}.pvg-stats strong{overflow-wrap:anywhere}
-        @container(max-width:760px){.pvg-tool .pvl-layout,.pvg-tool .pvl-result-grid{grid-template-columns:minmax(0,1fr)}}@container(max-width:500px){.pvg-tool .pvg-settings,.pvg-tool .pvl-section .pvg-settings,.pvg-tool .pvl-recommendations,.pvg-tool .pvl-month-grid{grid-template-columns:minmax(0,1fr)}}
+        .pvg-tool{color:var(--text-color);container-type:inline-size;min-width:0}
+        .pvg-tool p{color:var(--muted-text);font-size:.78rem;line-height:1.45;margin:.3rem 0}
+        .pvg-tool label{display:block;font-size:.76rem;color:var(--text-color);margin:0 0 .18rem;line-height:1.25}
+        .pvg-tool button{font:600 .76rem/1.2 system-ui,sans-serif;color:var(--text-color);background:var(--bg-color);border:1px solid color-mix(in srgb,var(--border-color) 75%,transparent);border-radius:3px;padding:.35rem .6rem;min-height:32px;cursor:pointer}
+        .pvg-tool button:hover{border-color:var(--accent-color);color:var(--accent-color)}
+        .pvg-tool a{color:var(--accent-color);text-decoration:underline}
+        .pvg-tool textarea{font:12px/1.45 ui-monospace,monospace;min-height:110px;resize:vertical;white-space:pre}
+        .pvg-tool input[type=checkbox]{width:auto!important;min-height:auto!important;padding:0;accent-color:var(--accent-color)}
+        .pvg-tool input[type=range]{width:100%;padding:0!important;min-height:22px!important;accent-color:var(--accent-color);border:0!important;background:transparent!important}
+        .pvl-cockpit{display:grid;grid-template-columns:minmax(275px,1fr) minmax(330px,1.25fr);gap:.75rem;padding:.6rem .75rem;align-items:start}
+        .pvl-col-left,.pvl-col-right{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+        .pvl-col-left{padding:.55rem .65rem;border:1px solid color-mix(in srgb,var(--border-color) 50%,transparent);border-radius:4px;background:color-mix(in srgb,var(--bg-color) 35%,var(--container-bg))}
+        .pvl-col-right{position:sticky;top:.35rem}
+        .pvl-map{display:block;width:100%;max-height:136px;aspect-ratio:2;cursor:crosshair;border:1px solid var(--border-color);border-radius:3px;touch-action:manipulation;object-fit:cover}
+        .pvg-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem .5rem;align-items:end}
+        .pvg-settings-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem .5rem;align-items:end}
+        .pvg-settings>div,.pvg-settings-2>div{min-width:0}
+        .pvl-time-bar{padding:.4rem .55rem;border:1px solid color-mix(in srgb,var(--border-color) 45%,transparent);border-radius:3px;background:var(--bg-color)}
+        .pvl-time-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.15rem}
+        .pvl-time-head span{font:600 .75rem/1.2 'JetBrains Mono',ui-monospace,monospace;color:var(--accent-color)}
+        .pvg-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+        .pvg-stat-box{padding:.45rem .6rem;border:1px solid color-mix(in srgb,var(--border-color) 55%,transparent);border-radius:4px;background:var(--bg-color);min-width:0}
+        .pvg-stat-box span{display:block;font-size:.68rem;color:var(--muted-text);line-height:1.2}
+        .pvg-stat-box strong{display:block;font:700 .95rem/1.25 'JetBrains Mono',ui-monospace,monospace;color:var(--accent-color);margin-top:.15rem;overflow-wrap:anywhere}
+        .pvl-recommendations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+        .pvl-rec-card{display:flex;flex-direction:column;justify-content:space-between;gap:.25rem;border:1px solid color-mix(in srgb,var(--border-color) 55%,transparent);border-left:3px solid var(--accent-color);border-radius:3px;padding:.4rem .6rem;background:var(--bg-color);min-width:0}
+        .pvl-rec-card h5{font:700 .7rem/1.2 'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;margin:0;color:var(--muted-text)}
+        .pvl-rec-card strong{display:block;font-size:.78rem;color:var(--text-color);line-height:1.3}
+        .pvl-rec-card button{align-self:flex-start;padding:.22rem .5rem;min-height:26px;font-size:.72rem}
+        .pvl-result-grid,.pvl-month-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+        .pvl-figure{margin:0;padding:.45rem .55rem;border:1px solid color-mix(in srgb,var(--border-color) 55%,transparent);border-radius:4px;background:var(--bg-color);min-width:0}
+        .pvl-figure h5{font:600 .76rem/1.25 system-ui,sans-serif;color:var(--text-color);margin:0 0 .25rem}
+        .pvl-figure figcaption{font-size:.7rem;color:var(--muted-text);margin:.25rem 0 0;line-height:1.35}
+        .pvl-figure-wide{grid-column:1/-1}
+        .pvg-plot{width:100%;height:136px!important;min-height:136px;max-width:100%;display:block}
+        .pvg-plot-sm{height:130px!important;min-height:130px}
+        .pvl-legend{display:flex;flex-wrap:wrap;gap:.2rem;margin:.25rem 0 0}
+        .pvl-legend button{padding:.1rem .32rem;min-height:20px;font-size:.65rem}
+        .pvg-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
+        .pvg-primary{border-color:var(--accent-color)!important;color:var(--accent-color)!important}
+        .pvg-error{color:var(--accent-color);font-size:.78rem;margin:0}
+        .pvg-error:empty{display:none}
+        .pvg-scroll{overflow-x:auto}
+        .pvg-tool table{border-collapse:collapse;width:100%;font-size:.78rem}
+        .pvg-tool th,.pvg-tool td{text-align:left;padding:.35rem .45rem;border-bottom:1px solid var(--border-color)}
+        .pvg-tool table input{min-width:78px}
+        .pvg-fixture{border-left:2px solid var(--accent-color);padding:.25rem .55rem;background:color-mix(in srgb,var(--accent-color) 5%,var(--bg-color));margin:0!important}
+        .pvg-tool code{font:11.5px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;white-space:normal}
+        @container(max-width:760px){.pvl-cockpit,.pvl-result-grid{grid-template-columns:minmax(0,1fr)}.pvl-col-right{position:static}}
+        @container(max-width:500px){.pvg-settings,.pvg-settings-2,.pvg-stats,.pvl-recommendations,.pvl-month-grid{grid-template-columns:minmax(0,1fr)}}
+        @media(max-width:767px){.pvg-tool button,.pvl-rec-card button,.pvl-legend button{min-height:44px}}
     </style>
-    <h3 id="pvg-title"><i class="fa-solid fa-solar-panel" aria-hidden="true"></i> Solar PV generation</h3>
-    <p>Works entirely in your browser — no API required. Pick a location to explore solar geometry, power, monthly energy and a bounded tilt/azimuth search. The default is a declared local scenario; measured-data modes and optional provider imports remain separate below.</p>
-    <nav class="pvl-quick-links" aria-label="Solar tool sections"><a href="#pvl-plots">Generation plots ↓</a><a href="#pvl-angle">Suggested panel angles ↓</a><a href="#pvl-system">System settings ↓</a></nav>
-    <details class="pvg-card" id="pvl-system">
-        <summary>System settings · panel size, inverter &amp; losses</summary>
-        <div class="pvg-settings">
-            <div><label for="pvg-dc">DC nameplate (kWp at STC)</label><input id="pvg-dc" type="number" value="1" min="0.001" step="any" oninput="PVGeneration.ui.update();PVLocation.ui.update()"></div>
-            <div><label for="pvg-ac">Inverter AC limit (kW)</label><input id="pvg-ac" type="number" value="1" min="0.001" step="any" oninput="PVGeneration.ui.update();PVLocation.ui.update()"></div>
-            <div><label for="pvg-gamma">Pmax coefficient (%/°C)</label><input id="pvg-gamma" type="number" value="-0.35" step="0.01" oninput="PVGeneration.ui.update();PVLocation.ui.update()"></div>
-            <div><label for="pvg-loss">Other DC loss (%)</label><input id="pvg-loss" type="number" value="5" min="0" max="99" step="any" oninput="PVGeneration.ui.update();PVLocation.ui.update()"></div>
-            <div><label for="pvg-eff">Constant inverter efficiency (%)</label><input id="pvg-eff" type="number" value="96" min="0.1" max="100" step="any" oninput="PVGeneration.ui.update();PVLocation.ui.update()"></div>
-            <div><label for="pvg-year">Calendar year</label><input id="pvg-year" type="number" value="2026" min="1900" max="2200" step="1" oninput="PVGeneration.ui.update();PVLocation.ui.update()"></div>
-        </div>
-        <p>Use the module’s Pmax coefficient. DC losses exclude temperature and the separately entered inverter efficiency. Do not count shading, cable or soiling losses twice if already included in the POA series or another allowance. POA already includes orientation; no extra tilt, azimuth or cloud multiplier is applied.</p>
-    </details>
-    <section class="pvg-card pvl-section" aria-labelledby="pvl-title">
-        <h4 id="pvl-title">Explore a location</h4>
-        <p class="pvg-fixture"><strong>Fully local clear-sky model.</strong> Click the map to compare generation and suggested angles. Weather, shading and terrain are not included; these are model estimates rather than expected site yield.</p>
-        <div class="pvl-layout">
-            <div><canvas id="pvl-map" class="pvl-map" width="800" height="400" tabindex="0" role="img" aria-label="World location picker. Click or tap to set latitude and longitude. Arrow keys move the selected location by one degree."></canvas><p>Click or tap the map; use arrow keys when focused, or enter coordinates. Positive latitude = north; longitude = east. Coastlines are a coarse location aid.</p><div class="pvg-settings"><div><label for="pvl-lat">Latitude (°)</label><input id="pvl-lat" type="number" value="34.08" min="-90" max="90" step="any" oninput="PVLocation.ui.update()"></div><div><label for="pvl-lon">Longitude (° east)</label><input id="pvl-lon" type="number" value="74.8" min="-180" max="180" step="any" oninput="PVLocation.ui.update()"></div><div><label for="pvl-month">Month (curve uses day 15)</label><select id="pvl-month" onchange="PVLocation.ui.selection()"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6" selected>June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></div></div></div>
-            <div><div class="pvg-settings"><div><label for="pvl-tilt">Array tilt from horizontal (°)</label><input id="pvl-tilt" type="number" value="30" min="0" max="90" step="1" oninput="PVLocation.ui.update()"></div><div><label for="pvl-azimuth">Array azimuth (° clockwise from north)</label><input id="pvl-azimuth" type="number" value="180" min="0" max="360" step="1" oninput="PVLocation.ui.update()"></div><div><label for="pvl-cell">Assumed fixed cell temperature (°C)</label><input id="pvl-cell" type="number" value="25" min="-100" max="150" step="any" oninput="PVLocation.ui.update()"></div></div><p>Azimuth: north 0°, east 90°, south 180°, west 270°. The location scenario uses the common DC/AC ratings and losses above, with this fixed cell temperature; advanced interval temperature settings are independent.</p><label for="pvl-time">Selected local apparent solar time</label><input id="pvl-time" type="range" min="0" max="24" step="0.25" value="12" oninput="PVLocation.ui.redraw()"><p id="pvl-time-label">12:00 solar time</p><p>Solar noon is 12:00. Longitude identifies the site and weather request; these axes are solar time, not local civil time or a timezone conversion.</p><div class="pvg-stats"><div><span>Selected scenario AC power</span><strong id="pvl-power">—</strong></div><div><span>Selected model POA</span><strong id="pvl-poa">—</strong></div><div><span>Sun position</span><strong id="pvl-sun">—</strong></div></div></div>
-        </div>
-        <details><summary>Atmosphere and ground assumptions</summary><div class="pvg-settings"><div><label for="pvl-tau">Assumed normal transmittance τ</label><input id="pvl-tau" type="number" min="0.1" max="1" step="0.01" value="0.75" oninput="PVLocation.ui.update()"></div><div><label for="pvl-diffuse">Diffuse fraction of attenuated horizontal beam</label><input id="pvl-diffuse" type="number" min="0" max="1" step="0.01" value="0.15" oninput="PVLocation.ui.update()"></div><div><label for="pvl-albedo">Ground albedo</label><input id="pvl-albedo" type="number" min="0" max="1" step="0.01" value="0.2" oninput="PVLocation.ui.update()"></div></div><p>DNI = extraterrestrial normal irradiance × τ<sup>1/sin(elevation)</sup>; a 0.01 minimum sine bounds the near-horizon approximation. DHI = entered fraction × (extraterrestrial normal irradiance − DNI) × sin(elevation). This returns only part of the attenuated beam as diffuse light, keeping horizontal irradiance within the extraterrestrial energy bound. These are declared scenario assumptions, not a calibrated Hottel model or an atmospheric forecast. Sky diffuse and reflected-ground irradiance use isotropic view factors.</p></details>
-        <p id="pvl-error" class="pvg-error" role="status"></p>
-        <div class="pvg-stats"><div><span>Selected 15th-day scenario energy</span><strong id="pvl-day-energy">—</strong></div><div><span>Selected month, every calendar day</span><strong id="pvl-month-energy">—</strong></div><div><span>Clear-sky scenario annual energy</span><strong id="pvl-year-energy">—</strong></div></div>
-        <h4 id="pvl-angle">Suggested panel angles</h4>
-        <div class="pvl-recommendations">
-            <div><h5>Fixed angle for the year</h5><strong id="pvl-recommended-annual">Calculating…</strong><button type="button" onclick="PVLocation.ui.applyRecommendation('annual')">Use annual angle</button></div>
-            <div><h5>Angle for the selected month</h5><strong id="pvl-recommended-month">Calculating…</strong><button type="button" onclick="PVLocation.ui.applyRecommendation('month')">Use monthly angle</button></div>
-        </div>
-        <p>Updated automatically for your location and settings. Tilt is measured from horizontal; azimuth is clockwise from north. These are the best angles found in the local clear-sky model, not a weather- or roof-qualified installation recommendation. Applying a monthly angle changes the fixed angle used in every plotted month; it does not assume automatic monthly adjustment.</p>
-        <section id="pvl-plots" aria-labelledby="pvl-plots-title">
-            <h4 id="pvl-plots-title">Generation throughout the day and year</h4>
-            <div class="pvl-result-grid">
-                <figure class="pvl-figure pvl-figure-wide"><h5>Full-day generation · all 12 months</h5><canvas id="pvl-daily-chart" class="pvg-plot" width="800" height="250" aria-label="Twelve monthly full-day AC generation curves in local apparent solar time"></canvas><div id="pvl-month-legend" class="pvl-legend" aria-label="Month curve legend"></div><figcaption>Each curve represents the 15th of its month, from midnight to midnight in solar time. The selected month is emphasized. Power is in kW.</figcaption></figure>
-                <figure class="pvl-figure"><h5>Energy generated each month</h5><canvas id="pvl-annual-chart" class="pvg-plot" width="800" height="250" aria-label="Monthly AC energy in kilowatt hours"></canvas><figcaption>Integrates every calendar day using the same fixed panel angle and model assumptions.</figcaption></figure>
-                <figure class="pvl-figure"><h5>Total energy accumulated through the year</h5><canvas id="pvl-cumulative-chart" class="pvg-plot" width="800" height="250" aria-label="Cumulative AC energy from the start to the end of the calendar year"></canvas><figcaption>Starts at zero and adds each day’s generation. The final value equals the annual total in kWh.</figcaption></figure>
-            </div>
-            <details id="pvl-individual-plots" ontoggle="PVLocation.ui.redraw()"><summary>Individual full-day curves for every month</summary><div class="pvl-month-grid">
-                <figure class="pvl-figure"><h5>January</h5><canvas id="pvl-month-chart-1" class="pvg-plot" width="600" height="250" aria-label="January full-day AC power curve"></canvas></figure>
-                <figure class="pvl-figure"><h5>February</h5><canvas id="pvl-month-chart-2" class="pvg-plot" width="600" height="250" aria-label="February full-day AC power curve"></canvas></figure>
-                <figure class="pvl-figure"><h5>March</h5><canvas id="pvl-month-chart-3" class="pvg-plot" width="600" height="250" aria-label="March full-day AC power curve"></canvas></figure>
-                <figure class="pvl-figure"><h5>April</h5><canvas id="pvl-month-chart-4" class="pvg-plot" width="600" height="250" aria-label="April full-day AC power curve"></canvas></figure>
-                <figure class="pvl-figure"><h5>May</h5><canvas id="pvl-month-chart-5" class="pvg-plot" width="600" height="250" aria-label="May full-day AC power curve"></canvas></figure>
-                <figure class="pvl-figure"><h5>June</h5><canvas id="pvl-month-chart-6" class="pvg-plot" width="600" height="250" aria-label="June full-day AC power curve"></canvas></figure>
-                <figure class="pvl-figure"><h5>July</h5><canvas id="pvl-month-chart-7" class="pvg-plot" width="600" height="250" aria-label="July full-day AC power curve"></canvas></figure>
-                <figure class="pvl-figure"><h5>August</h5><canvas id="pvl-month-chart-8" class="pvg-plot" width="600" height="250" aria-label="August full-day AC power curve"></canvas></figure>
-                <figure class="pvl-figure"><h5>September</h5><canvas id="pvl-month-chart-9" class="pvg-plot" width="600" height="250" aria-label="September full-day AC power curve"></canvas></figure>
-                <figure class="pvl-figure"><h5>October</h5><canvas id="pvl-month-chart-10" class="pvg-plot" width="600" height="250" aria-label="October full-day AC power curve"></canvas></figure>
-                <figure class="pvl-figure"><h5>November</h5><canvas id="pvl-month-chart-11" class="pvg-plot" width="600" height="250" aria-label="November full-day AC power curve"></canvas></figure>
-                <figure class="pvl-figure"><h5>December</h5><canvas id="pvl-month-chart-12" class="pvg-plot" width="600" height="250" aria-label="December full-day AC power curve"></canvas></figure>
-            </div></details>
-            <details><summary>Monthly energy values</summary><div class="pvg-scroll"><table><thead><tr><th>Month</th><th>Generated (kWh)</th><th>Year to date (kWh)</th></tr></thead><tbody id="pvl-monthly-values"></tbody></table></div></details>
-        </section>
-        <details><summary>Angle search details &amp; evidence export</summary>
-        <label for="pvl-scope">Search objective</label><select id="pvl-scope" onchange="PVLocation.ui.selection()"><option value="annual">Annual scenario (12 weighted representative days)</option><option value="month">Selected-month scenario (day 15 × calendar days)</option></select><div class="pvg-actions"><button type="button" onclick="PVLocation.ui.search()">Search tilt &amp; azimuth</button><button type="button" onclick="PVLocation.ui.apply()">Apply searched angles</button><button type="button" onclick="PVLocation.ui.exportJSON()">Export location &amp; provider evidence</button></div><p id="pvl-search-result">Search evaluates only this explicitly assumed scenario.</p>
-        <p>The search checks a 5° tilt / 15° azimuth grid, then a 1° local refinement, under the selected model. It is a bounded numerical search, not a global optimum or a recommendation for weather, roofs, shading, structural loading or installation cost. The main monthly/annual chart integrates all calendar days at 15-minute midpoints; the search uses weighted representative days for speed.</p></details>
-    </section>
-    <details class="pvg-card"><summary>Optional: weather-based PVGIS download &amp; import</summary><h4 id="pvl-weather-title">Separate provider result</h4><p>Open an official PVGIS request for the chosen coordinates, DC rating, orientation and provider loss allowance. Download its JSON, then import it here. Browser CORS restrictions prevent a direct fetch; there is no invented-data fallback. Imported energy already contains the provider’s models and losses and is never multiplied by the local scenario’s losses or temperature correction.</p><div class="pvg-settings"><div><label for="pvl-pvgis-loss">PVGIS combined system loss allowance (%)</label><input id="pvl-pvgis-loss" type="number" value="14" min="0" max="99" step="any" oninput="PVLocation.ui.update()"></div><div><label><input id="pvl-pvgis-optimize" type="checkbox" checked onchange="PVLocation.ui.update()"> Ask PVGIS to optimize tilt and azimuth</label></div></div><p><a id="pvl-pvgis-download" href="https://re.jrc.ec.europa.eu/pvg_tools/en/" target="_blank" rel="noopener">Open / download official PVGIS JSON ↗</a> · <a href="https://re.jrc.ec.europa.eu/pvg_tools/en/" target="_blank" rel="noopener">Open PVGIS interface ↗</a></p><label for="pvl-import">Import a fixed-mount PVGIS PVcalc JSON response (up to 3 MB)</label><input id="pvl-import" type="file" accept=".json,application/json" onchange="PVLocation.ui.importJSON(this)"><p id="pvl-import-result" class="reference-note" role="status">No weather-based provider result imported. It will remain separate from the geometric scenario.</p><canvas id="pvl-import-chart" class="pvg-plot" width="800" height="230" aria-label="Imported PVGIS monthly energy, separate from clear-sky scenario"></canvas><p>File structure, complete months, numeric ranges and monthly/annual agreement are checked; source authenticity is user stated, not independently authenticated. The imported response’s actual coordinates, database, years, rating and optimized-angle metadata are displayed and retained in the evidence export. Editing the local scenario does not recompute imported provider results.</p></details>
 
-    <details class="pvg-card" ontoggle="PVGeneration.ui.redraw()"><summary>Advanced: supplied interval data</summary>
-        <h4>1. Interval data → power and energy</h4>
-        <div class="pvg-settings">
-            <div><label for="pvg-temp-model">Interval cell temperature</label><select id="pvg-temp-model" onchange="PVGeneration.ui.update()"><option value="provided">Supplied cell_c in CSV</option><option value="noct">NOCT-linear screening approximation</option></select></div>
-            <div id="pvg-noct-wrap" hidden><label for="pvg-noct">Module NOCT (°C)</label><input id="pvg-noct" type="number" value="45" min="20" max="80" step="any" oninput="PVGeneration.ui.update()"></div>
+    <div class="calc-header">
+        <h3 id="pvg-title"><i class="fa-solid fa-solar-panel" aria-hidden="true"></i> Solar PV generation</h3>
+        <span class="calc-badge">Local clear-sky scenario · interval &amp; PVGIS modes</span>
+    </div>
+
+    <div class="pvl-cockpit">
+        <div class="pvl-col-left" aria-labelledby="pvl-title">
+            <div class="calc-label-row">
+                <span id="pvl-title" class="calc-section-label">Location &amp; array geometry</span>
+                <span class="calc-unit">Click map or arrow keys</span>
+            </div>
+            <p class="pvg-fixture"><strong>Local clear-sky model:</strong> excludes clouds, shading and terrain (scenario estimate, not expected weather yield).</p>
+            <canvas id="pvl-map" class="pvl-map" width="800" height="400" tabindex="0" role="img" aria-label="World location picker. Click or tap to set latitude and longitude. Arrow keys move the selected location by one degree."></canvas>
+
+            <div class="pvg-settings">
+                <div><label for="pvl-lat">Latitude (°N)</label><input id="pvl-lat" type="number" value="34.08" min="-90" max="90" step="any" oninput="PVLocation.ui.update()"></div>
+                <div><label for="pvl-lon">Longitude (°E)</label><input id="pvl-lon" type="number" value="74.8" min="-180" max="180" step="any" oninput="PVLocation.ui.update()"></div>
+                <div><label for="pvl-month">Month (day 15)</label><select id="pvl-month" onchange="PVLocation.ui.selection()"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6" selected>June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></div>
+            </div>
+
+            <div class="pvg-settings">
+                <div><label for="pvl-tilt">Array tilt (°)</label><input id="pvl-tilt" type="number" value="30" min="0" max="90" step="1" oninput="PVLocation.ui.update()"></div>
+                <div><label for="pvl-azimuth">Azimuth (°CW N)</label><input id="pvl-azimuth" type="number" value="180" min="0" max="360" step="1" oninput="PVLocation.ui.update()"></div>
+                <div><label for="pvl-cell">Cell temp (°C)</label><input id="pvl-cell" type="number" value="25" min="-100" max="150" step="any" oninput="PVLocation.ui.update()"></div>
+            </div>
+
+            <div class="pvl-time-bar">
+                <div class="pvl-time-head">
+                    <label for="pvl-time" style="margin:0">Apparent solar time (noon = 12:00)</label>
+                    <span id="pvl-time-label">12:00 solar time</span>
+                </div>
+                <input id="pvl-time" type="range" min="0" max="24" step="0.25" value="12" oninput="PVLocation.ui.redraw()">
+            </div>
+
+            <details class="calc-advanced" id="pvl-system">
+                <summary>System settings · panel size, inverter &amp; losses</summary>
+                <div class="calc-advanced-body">
+                    <div class="pvg-settings">
+                        <div><label for="pvg-dc">DC nameplate (kWp)</label><input id="pvg-dc" type="number" value="1" min="0.001" step="any" oninput="PVGeneration.ui.update();PVLocation.ui.update()"></div>
+                        <div><label for="pvg-ac">Inverter AC limit (kW)</label><input id="pvg-ac" type="number" value="1" min="0.001" step="any" oninput="PVGeneration.ui.update();PVLocation.ui.update()"></div>
+                        <div><label for="pvg-gamma">Pmax coeff (%/°C)</label><input id="pvg-gamma" type="number" value="-0.35" step="0.01" oninput="PVGeneration.ui.update();PVLocation.ui.update()"></div>
+                        <div><label for="pvg-loss">Other DC loss (%)</label><input id="pvg-loss" type="number" value="5" min="0" max="99" step="any" oninput="PVGeneration.ui.update();PVLocation.ui.update()"></div>
+                        <div><label for="pvg-eff">Inverter eff. (%)</label><input id="pvg-eff" type="number" value="96" min="0.1" max="100" step="any" oninput="PVGeneration.ui.update();PVLocation.ui.update()"></div>
+                        <div><label for="pvg-year">Calendar year</label><input id="pvg-year" type="number" value="2026" min="1900" max="2200" step="1" oninput="PVGeneration.ui.update();PVLocation.ui.update()"></div>
+                    </div>
+                    <p>DC losses exclude temperature and inverter efficiency. Avoid double-counting shading/soiling already in POA.</p>
+                </div>
+            </details>
+
+            <details class="calc-advanced">
+                <summary>Atmosphere, ground &amp; angle-search options</summary>
+                <div class="calc-advanced-body">
+                    <div class="pvg-settings">
+                        <div><label for="pvl-tau">Transmittance τ</label><input id="pvl-tau" type="number" min="0.1" max="1" step="0.01" value="0.75" oninput="PVLocation.ui.update()"></div>
+                        <div><label for="pvl-diffuse">Diffuse fraction</label><input id="pvl-diffuse" type="number" min="0" max="1" step="0.01" value="0.15" oninput="PVLocation.ui.update()"></div>
+                        <div><label for="pvl-albedo">Ground albedo</label><input id="pvl-albedo" type="number" min="0" max="1" step="0.01" value="0.2" oninput="PVLocation.ui.update()"></div>
+                    </div>
+                    <div>
+                        <label for="pvl-scope">Angle search objective</label>
+                        <select id="pvl-scope" onchange="PVLocation.ui.selection()"><option value="annual">Annual scenario (12 weighted representative days)</option><option value="month">Selected-month scenario (day 15 × calendar days)</option></select>
+                    </div>
+                    <div class="pvg-actions">
+                        <button type="button" onclick="PVLocation.ui.search()">Search tilt &amp; azimuth</button>
+                        <button type="button" onclick="PVLocation.ui.apply()">Apply searched angles</button>
+                        <button type="button" onclick="PVLocation.ui.exportJSON()">Export evidence JSON</button>
+                    </div>
+                    <p id="pvl-search-result">Search evaluates only this explicitly assumed scenario.</p>
+                    <p>DNI = E₀·τ<sup>1/sin(el)</sup> (0.01 min sine); DHI = fraction·(E₀ − DNI)·sin(el); isotropic sky/ground view factors. Bounded 5°/15° → 1° local search.</p>
+                </div>
+            </details>
         </div>
-        <p class="pvg-fixture">The starting data is an <strong>analytic constant-irradiance test fixture, not site weather</strong>. Replace it with measured or documented model inputs for a site study.</p>
-        <label for="pvg-source">Data source, site/orientation, time convention and provenance (user stated)</label><input id="pvg-source" type="text" value="" placeholder="e.g. POA sensor, south-facing 30°, interval means, local offset +05:30">
-        <label for="pvg-csv">CSV: interval-mean POA (W/m²), temperature and explicit duration</label><textarea id="pvg-csv" spellcheck="false" aria-describedby="pvg-csv-help" oninput="PVGeneration.ui.edited()"></textarea>
-        <p id="pvg-csv-help">Relative schema: <code>time_h,duration_h,poa_w_m2,ambient_c,cell_c</code>. Absolute schema: <code>start_iso,end_iso,poa_w_m2,ambient_c,cell_c</code> with Z or an explicit UTC offset. Every row describes its entire interval; values are treated as constant interval means. Duration is never inferred from the next row. Use <code>cell_c</code> for supplied-temperature mode, or <code>ambient_c</code> for the NOCT approximation. Optional <code>wind_m_s</code> is retained but not used.</p>
-        <div class="pvg-actions"><button class="pvg-primary" type="button" onclick="PVGeneration.ui.update()">Calculate supplied intervals</button><button type="button" onclick="PVGeneration.ui.example()">Reset analytic fixture</button><button type="button" onclick="PVGeneration.ui.exportCSV()">Export interval results CSV</button><button type="button" onclick="PVGeneration.ui.exportJSON()">Export inputs &amp; evidence JSON</button></div>
-        <label for="pvg-file">Import interval CSV (up to 2 MB; processed locally)</label><input id="pvg-file" type="file" accept=".csv,text/csv" onchange="PVGeneration.ui.importFile(this)">
-        <div id="pvg-interval-error" class="pvg-error" role="status"></div>
-        <div class="pvg-stats"><div><span>AC energy, supplied intervals only</span><strong id="pvg-energy">—</strong></div><div><span>AC-equivalent energy clipped</span><strong id="pvg-clip">—</strong></div><div><span>Coverage</span><strong id="pvg-covered">—</strong></div></div>
-        <p id="pvg-gaps">—</p><p id="pvg-annual">—</p><p id="pvg-ledger">—</p><p id="pvg-wind-note"></p>
-        <label for="pvg-day">Chart day (optional; 0-based relative day or YYYY-MM-DD in UTC)</label><input id="pvg-day" type="text" placeholder="Blank: all supplied intervals" onchange="PVGeneration.ui.redraw()">
-        <p id="pvg-chart-note">Horizontal axis: hours from the first supplied interval. Bars show each interval’s mean AC power; gaps are left empty.</p>
-        <canvas id="pvg-power-chart" class="pvg-plot" width="800" height="250" aria-label="Calculated interval AC power curve"></canvas>
+
+        <div class="pvl-col-right" id="pvl-plots" aria-labelledby="pvl-plots-title">
+            <p id="pvl-error" class="pvg-error" role="status"></p>
+
+            <div class="pvg-stats">
+                <div class="pvg-stat-box"><span>Instantaneous AC power</span><strong id="pvl-power">—</strong></div>
+                <div class="pvg-stat-box"><span>Model POA irradiance</span><strong id="pvl-poa">—</strong></div>
+                <div class="pvg-stat-box"><span>Sun position</span><strong id="pvl-sun">—</strong></div>
+                <div class="pvg-stat-box"><span>15th-day energy</span><strong id="pvl-day-energy">—</strong></div>
+                <div class="pvg-stat-box"><span>Selected month total</span><strong id="pvl-month-energy">—</strong></div>
+                <div class="pvg-stat-box"><span>Clear-sky annual total</span><strong id="pvl-year-energy">—</strong></div>
+            </div>
+
+            <div id="pvl-angle" class="pvl-recommendations">
+                <div class="pvl-rec-card"><h5>Suggested annual fixed angle</h5><strong id="pvl-recommended-annual">Calculating…</strong><button type="button" onclick="PVLocation.ui.applyRecommendation('annual')">Use annual angle</button></div>
+                <div class="pvl-rec-card"><h5>Suggested selected-month angle</h5><strong id="pvl-recommended-month">Calculating…</strong><button type="button" onclick="PVLocation.ui.applyRecommendation('month')">Use monthly angle</button></div>
+            </div>
+
+            <div class="pvl-result-grid">
+                <figure class="pvl-figure">
+                    <h5 id="pvl-plots-title">Full-day AC power · 12 months (kW)</h5>
+                    <canvas id="pvl-daily-chart" class="pvg-plot" width="800" height="136" aria-label="Twelve monthly full-day AC generation curves in local apparent solar time"></canvas>
+                </figure>
+                <figure class="pvl-figure">
+                    <h5>Monthly energy (kWh)</h5>
+                    <canvas id="pvl-annual-chart" class="pvg-plot" width="800" height="136" aria-label="Monthly AC energy in kilowatt hours"></canvas>
+                </figure>
+                <div id="pvl-month-legend" class="pvl-legend pvl-figure-wide" aria-label="Month curve legend"></div>
+            </div>
+
+            <div class="calc-grid-3">
+                <details class="calc-advanced" ontoggle="PVLocation.ui.redraw()">
+                    <summary>Cumulative annual plot</summary>
+                    <div class="calc-advanced-body">
+                        <canvas id="pvl-cumulative-chart" class="pvg-plot pvg-plot-sm" width="800" height="130" aria-label="Cumulative AC energy from the start to the end of the calendar year"></canvas>
+                    </div>
+                </details>
+                <details class="calc-advanced" id="pvl-individual-plots" ontoggle="PVLocation.ui.redraw()">
+                    <summary>12 individual monthly curves</summary>
+                    <div class="calc-advanced-body">
+                        <div class="pvl-month-grid">
+                            <figure class="pvl-figure"><h5>Jan</h5><canvas id="pvl-month-chart-1" class="pvg-plot pvg-plot-sm" width="600" height="135" aria-label="January full-day AC power curve"></canvas></figure>
+                            <figure class="pvl-figure"><h5>Feb</h5><canvas id="pvl-month-chart-2" class="pvg-plot pvg-plot-sm" width="600" height="135" aria-label="February full-day AC power curve"></canvas></figure>
+                            <figure class="pvl-figure"><h5>Mar</h5><canvas id="pvl-month-chart-3" class="pvg-plot pvg-plot-sm" width="600" height="135" aria-label="March full-day AC power curve"></canvas></figure>
+                            <figure class="pvl-figure"><h5>Apr</h5><canvas id="pvl-month-chart-4" class="pvg-plot pvg-plot-sm" width="600" height="135" aria-label="April full-day AC power curve"></canvas></figure>
+                            <figure class="pvl-figure"><h5>May</h5><canvas id="pvl-month-chart-5" class="pvg-plot pvg-plot-sm" width="600" height="135" aria-label="May full-day AC power curve"></canvas></figure>
+                            <figure class="pvl-figure"><h5>Jun</h5><canvas id="pvl-month-chart-6" class="pvg-plot pvg-plot-sm" width="600" height="135" aria-label="June full-day AC power curve"></canvas></figure>
+                            <figure class="pvl-figure"><h5>Jul</h5><canvas id="pvl-month-chart-7" class="pvg-plot pvg-plot-sm" width="600" height="135" aria-label="July full-day AC power curve"></canvas></figure>
+                            <figure class="pvl-figure"><h5>Aug</h5><canvas id="pvl-month-chart-8" class="pvg-plot pvg-plot-sm" width="600" height="135" aria-label="August full-day AC power curve"></canvas></figure>
+                            <figure class="pvl-figure"><h5>Sep</h5><canvas id="pvl-month-chart-9" class="pvg-plot pvg-plot-sm" width="600" height="135" aria-label="September full-day AC power curve"></canvas></figure>
+                            <figure class="pvl-figure"><h5>Oct</h5><canvas id="pvl-month-chart-10" class="pvg-plot pvg-plot-sm" width="600" height="135" aria-label="October full-day AC power curve"></canvas></figure>
+                            <figure class="pvl-figure"><h5>Nov</h5><canvas id="pvl-month-chart-11" class="pvg-plot pvg-plot-sm" width="600" height="135" aria-label="November full-day AC power curve"></canvas></figure>
+                            <figure class="pvl-figure"><h5>Dec</h5><canvas id="pvl-month-chart-12" class="pvg-plot pvg-plot-sm" width="600" height="135" aria-label="December full-day AC power curve"></canvas></figure>
+                        </div>
+                    </div>
+                </details>
+                <details class="calc-advanced">
+                    <summary>Monthly energy table</summary>
+                    <div class="calc-advanced-body">
+                        <div class="pvg-scroll"><table><thead><tr><th>Month</th><th>kWh</th><th>YTD kWh</th></tr></thead><tbody id="pvl-monthly-values"></tbody></table></div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <details class="calc-details">
+        <summary>Optional: weather-based PVGIS download &amp; import</summary>
+        <div class="calc-details-body">
+            <p id="pvl-weather-title"><strong>Separate provider result:</strong> Download official PVGIS JSON for your chosen coordinates/rating and import it locally (browser CORS prevents direct fetch; no synthetic weather fallback). Imported provider energy is kept separate from local clear-sky losses.</p>
+            <div class="pvg-settings-2">
+                <div><label for="pvl-pvgis-loss">PVGIS combined system loss (%)</label><input id="pvl-pvgis-loss" type="number" value="14" min="0" max="99" step="any" oninput="PVLocation.ui.update()"></div>
+                <div><label><input id="pvl-pvgis-optimize" type="checkbox" checked onchange="PVLocation.ui.update()"> Ask PVGIS to optimize tilt &amp; azimuth</label></div>
+            </div>
+            <p><a id="pvl-pvgis-download" href="https://re.jrc.ec.europa.eu/pvg_tools/en/" target="_blank" rel="noopener">Open / download official PVGIS JSON ↗</a> · <a href="https://re.jrc.ec.europa.eu/pvg_tools/en/" target="_blank" rel="noopener">Open PVGIS interface ↗</a></p>
+            <label for="pvl-import">Import fixed-mount PVGIS PVcalc JSON (up to 3 MB)</label>
+            <input id="pvl-import" type="file" accept=".json,application/json" onchange="PVLocation.ui.importJSON(this)">
+            <p id="pvl-import-result" role="status">No weather-based provider result imported. It will remain separate from the geometric scenario.</p>
+            <canvas id="pvl-import-chart" class="pvg-plot" width="800" height="160" aria-label="Imported PVGIS monthly energy, separate from clear-sky scenario"></canvas>
+        </div>
     </details>
-    <details class="pvg-card" ontoggle="PVGeneration.ui.redraw()"><summary>Advanced: supplied monthly POA / peak-sun-hours</summary>
-        <h4>2. Monthly irradiation → energy before clipping</h4>
-        <p>Enter each month’s mean daily <strong>plane-of-array</strong> irradiation (kWh/m²/day; numerically equivalent to peak-sun-hours) and an irradiance-weighted representative cell temperature. Unknown months stay blank. Constant-temperature/efficiency screening estimate only: monthly totals cannot reconstruct inverter clipping, intraday temperature, outages or self-consumption.</p>
-        <div class="pvg-scroll"><table><thead><tr><th>Month</th><th>Days</th><th>POA kWh/m²/day</th><th>Cell °C (representative)</th><th>AC before clipping</th></tr></thead><tbody id="pvg-monthly-rows"></tbody></table></div>
-        <p id="pvg-monthly-error" class="pvg-error" role="status"></p><p><strong id="pvg-monthly-total">Annual unknown</strong></p><p id="pvg-monthly-partial">—</p>
-        <canvas id="pvg-month-chart" class="pvg-plot" width="800" height="250" aria-label="Monthly energy estimate before inverter clipping"></canvas>
+
+    <details class="calc-details" ontoggle="PVGeneration.ui.redraw()">
+        <summary>Advanced: supplied interval POA &amp; temperature CSV</summary>
+        <div class="calc-details-body">
+            <div class="pvg-settings-2">
+                <div><label for="pvg-temp-model">Interval cell temperature</label><select id="pvg-temp-model" onchange="PVGeneration.ui.update()"><option value="provided">Supplied cell_c in CSV</option><option value="noct">NOCT-linear screening approximation</option></select></div>
+                <div id="pvg-noct-wrap" hidden><label for="pvg-noct">Module NOCT (°C)</label><input id="pvg-noct" type="number" value="45" min="20" max="80" step="any" oninput="PVGeneration.ui.update()"></div>
+            </div>
+            <p class="pvg-fixture">Default CSV is an <strong>analytic constant-irradiance test fixture, not site weather</strong>. Replace with measured/documented interval means and enter provenance.</p>
+            <label for="pvg-source">Data source, site/orientation, time convention &amp; provenance (user stated)</label>
+            <input id="pvg-source" type="text" value="" placeholder="e.g. POA sensor, south-facing 30°, interval means, local offset +05:30">
+            <label for="pvg-csv">CSV: interval-mean POA (W/m²), temperature and explicit duration</label>
+            <textarea id="pvg-csv" spellcheck="false" aria-describedby="pvg-csv-help" oninput="PVGeneration.ui.edited()"></textarea>
+            <p id="pvg-csv-help">Schemas: <code>time_h,duration_h,poa_w_m2,ambient_c,cell_c</code> or <code>start_iso,end_iso,poa_w_m2,ambient_c,cell_c</code> (explicit UTC offset). Duration is never inferred from the next row.</p>
+            <div class="pvg-actions">
+                <button class="pvg-primary" type="button" onclick="PVGeneration.ui.update()">Calculate supplied intervals</button>
+                <button type="button" onclick="PVGeneration.ui.example()">Reset analytic fixture</button>
+                <button type="button" onclick="PVGeneration.ui.exportCSV()">Export results CSV</button>
+                <button type="button" onclick="PVGeneration.ui.exportJSON()">Export evidence JSON</button>
+            </div>
+            <div class="pvg-settings-2">
+                <div><label for="pvg-file">Import interval CSV (≤ 2 MB; local)</label><input id="pvg-file" type="file" accept=".csv,text/csv" onchange="PVGeneration.ui.importFile(this)"></div>
+                <div><label for="pvg-day">Chart day (optional; 0-based or YYYY-MM-DD UTC)</label><input id="pvg-day" type="text" placeholder="Blank: all supplied intervals" onchange="PVGeneration.ui.redraw()"></div>
+            </div>
+            <div id="pvg-interval-error" class="pvg-error" role="status"></div>
+            <div class="pvg-stats" style="margin:.45rem 0">
+                <div class="pvg-stat-box"><span>AC energy (supplied)</span><strong id="pvg-energy">—</strong></div>
+                <div class="pvg-stat-box"><span>AC-equiv. clipped</span><strong id="pvg-clip">—</strong></div>
+                <div class="pvg-stat-box"><span>Coverage</span><strong id="pvg-covered">—</strong></div>
+            </div>
+            <p id="pvg-gaps">—</p><p id="pvg-annual">—</p><p id="pvg-ledger">—</p><p id="pvg-wind-note"></p>
+            <p id="pvg-chart-note">Horizontal axis: hours from first supplied interval; gaps remain empty.</p>
+            <canvas id="pvg-power-chart" class="pvg-plot" width="800" height="160" aria-label="Calculated interval AC power curve"></canvas>
+        </div>
     </details>
-    <details><summary>Supplied-data equations, input contract and limits</summary><p>Interval DC: Pdc = P<sub>STC</sub> × (G<sub>POA</sub>/1000) × [1 + γ(Tcell − 25)] × (1 − Ldc). γ is converted from %/°C to 1/°C. Available AC = Pdc × ηinv; delivered AC = min(available AC, inverter AC rating). Energy = Σ(power in kW × explicit duration in hours). This is a linear nameplate model with constant inverter efficiency; it does not reproduce the complete PVWatts model.</p><p>Optional NOCT-linear approximation: Tcell = Tamb + (NOCT − 20) × G<sub>POA</sub>/800. It scales the nominal test-condition rise with irradiance; it does not model wind, mounting, thermal inertia or calibrated module behavior. Supplied effective cell temperatures are preferred. It is not a thermal-design or safety tool.</p><p>Monthly estimate before clipping = DC kWp × POA kWh/m²/day × month days × representative temperature factor × DC remaining fraction × inverter efficiency. AC rating is deliberately not used for monthly clipping: a daily irradiation total is insufficient to calculate it.</p><p>Overlaps, duplicate starts, missing duration, nonfinite or negative irradiance are rejected. Gaps are reported and not filled. ISO results use UTC for completeness and day selection. Relative times cannot establish an annual result. A complete Jan 1 → next Jan 1 UTC interval series with no gaps is required for an interval annual total; all 12 monthly inputs are required for a monthly annual estimate. No short-period annualization or weather fallback is performed.</p><p>Provider timestamps may represent instantaneous samples, preceding-hour totals or interval means. Convert to this explicit interval-mean schema using the provider’s documentation before import. The location workflow above is a separate declared geometric scenario with a bounded angle search, not synthetic expected weather. Battery dispatch, economics, IV/MPPT, spectral, bifacial and snow-cover models are not implemented.</p></details>
-    <details><summary>Primary references and obtaining data</summary><p><a href="https://research-hub.nlr.gov/en/publications/pvwatts-version-5-manual/" target="_blank" rel="noopener">NREL PVWatts v5 technical manual</a> for the nameplate/irradiance/temperature model basis; this implementation uses a simpler constant-efficiency inverter.</p><p><a href="https://pvpmc.sandia.gov/modeling-guide/2-dc-module-iv/cell-temperature/noct-cell-temperature/" target="_blank" rel="noopener">Sandia PVPMC — NOCT model</a> describes a fuller model with mounting and wind corrections; the optional linear screening approximation here omits those corrections.</p><p><a href="https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-tools/grid-connected-pv_en" target="_blank" rel="noopener">JRC PVGIS output definitions</a>: H(i)<sub>d</sub> is daily global POA irradiation in kWh/m²/day. <a href="https://re.jrc.ec.europa.eu/pvg_tools/en/" target="_blank" rel="noopener">Open PVGIS</a> to obtain location-, orientation- and database-specific inputs. This page does not silently fetch, resample or invent weather data.</p></details>
+
+    <details class="calc-details" ontoggle="PVGeneration.ui.redraw()">
+        <summary>Advanced: supplied monthly POA / peak-sun-hours</summary>
+        <div class="calc-details-body">
+            <p>Enter monthly mean daily <strong>plane-of-array</strong> irradiation (kWh/m²/day) and representative cell temperature. Unknown months stay blank; monthly totals cannot reconstruct inverter clipping.</p>
+            <div class="pvg-scroll"><table><thead><tr><th>Month</th><th>Days</th><th>POA kWh/m²/day</th><th>Cell °C</th><th>AC before clipping</th></tr></thead><tbody id="pvg-monthly-rows"></tbody></table></div>
+            <p id="pvg-monthly-error" class="pvg-error" role="status"></p>
+            <p><strong id="pvg-monthly-total">Annual unknown</strong> · <span id="pvg-monthly-partial">—</span></p>
+            <canvas id="pvg-month-chart" class="pvg-plot" width="800" height="160" aria-label="Monthly energy estimate before inverter clipping"></canvas>
+        </div>
+    </details>
+
+    <details class="calc-details">
+        <summary>Equations, input contract, limits &amp; primary references</summary>
+        <div class="calc-details-body">
+            <p><strong>Power &amp; energy:</strong> Pdc = P<sub>STC</sub>·(G<sub>POA</sub>/1000)·[1 + γ(Tcell − 25)]·(1 − Ldc); Pac = min(Pdc·ηinv, Pac,max); E = Σ(Pac·Δt). Optional NOCT screening: Tcell = Tamb + (NOCT − 20)·G<sub>POA</sub>/800 (omits wind/mounting thermal inertia). Monthly PSH screening omits AC clipping. Overlaps, missing durations or negative irradiance are rejected; gaps are never filled or short-period annualized.</p>
+            <p><strong>References:</strong> <a href="https://research-hub.nlr.gov/en/publications/pvwatts-version-5-manual/" target="_blank" rel="noopener">NREL PVWatts v5 manual</a> · <a href="https://pvpmc.sandia.gov/modeling-guide/2-dc-module-iv/cell-temperature/noct-cell-temperature/" target="_blank" rel="noopener">Sandia PVPMC NOCT model</a> · <a href="https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-tools/grid-connected-pv_en" target="_blank" rel="noopener">JRC PVGIS definitions</a>.</p>
+        </div>
+    </details>
 </section>
 <script src="/assets/js/pv-generation.js?v=2"></script>
 <script src="/assets/js/pv-location.js?v=2"></script>

@@ -239,11 +239,25 @@ const TOOL_REGISTRY = [
 let loadedScripts = new Set();
 let loadedStyles = new Set();
 
+function findRequestedTool() {
+    const all = TOOL_REGISTRY.flatMap(category => category.tools);
+    const param = new URL(location.href).searchParams.get('tool');
+    const hash = location.hash.replace(/^#/, '').trim();
+    const key = param || hash;
+    if (!key) return null;
+    return all.find(item => item.id === key || item.id === 'tool-' + key || item.file.replace(/\.html$/, '') === key) || null;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initSidebar();
-    const requested = new URL(location.href).searchParams.get('tool');
-    const tool = TOOL_REGISTRY.flatMap(category => category.tools).find(item => item.id === requested);
+    const tool = findRequestedTool();
     if (tool) loadTool(tool.id, tool.file);
+});
+
+window.addEventListener('hashchange', () => {
+    const tool = findRequestedTool();
+    const current = document.getElementById('tools-content')?.dataset?.toolId;
+    if (tool && tool.id !== current) loadTool(tool.id, tool.file);
 });
 
 function initSidebar() {
@@ -383,6 +397,12 @@ async function loadTool(toolId, fileName, btnElement) {
     const tool = TOOL_REGISTRY.flatMap(category => category.tools).find(tool => tool.id === toolId);
     const label = document.getElementById('tools-current-label');
     if (label) label.textContent = tool ? tool.name : 'Engineering tool';
+    const shortSlug = toolId.replace(/^tool-/, '');
+    if (typeof history !== 'undefined' && history.replaceState && location.hash !== '#' + shortSlug) {
+        history.replaceState(null, '', '#' + shortSlug);
+    }
+    const scrollPane = document.getElementById('tools-main-area');
+    if (scrollPane) scrollPane.scrollTop = 0;
     if (window.matchMedia('(max-width: 767px)').matches) setToolBrowserCollapsed(true);
     // Update Active State on Buttons
     document.querySelectorAll('#tools-sidebar button').forEach(b => {

@@ -1,15 +1,46 @@
-<article class="reference-sheet" id="reluctance-tool">
-<header><p class="reference-kicker">Magnetics · linear model</p><h2>Magnetic reluctance &amp; inductance</h2><p>Uniform core and air gap, constant relative permeability, negligible leakage and no fringing. Enter effective geometry and material data; the defaults are an arithmetic example, not a core recommendation.</p></header>
-<div class="reference-fields">
-<label>Core path length (mm)<input id="rel-length" type="number" min="0" step="any" value="50"></label>
-<label>Effective area (mm²)<input id="rel-area" type="number" min="0" step="any" value="25"></label>
-<label>Relative permeability<input id="rel-mu" type="number" min="1" step="any" value="2000"></label>
-<label>Total air gap (mm)<input id="rel-gap" type="number" min="0" step="any" value="0.5"></label>
-<label>Turns<input id="rel-turns" type="number" min="1" step="1" value="10"></label>
-<label>Current (A)<input id="rel-current" type="number" min="0" step="any" value="2"></label>
-</div><div id="rel-results" class="reference-note" aria-live="polite"></div>
-<h3>Equations &amp; limits</h3><p><code>ℜ = le/(μ0 μr Ae) + lg/(μ0 Ae)</code>; <code>L = N²/ℜ</code>; <code>B = LI/(N Ae)</code>; <code>E = ½LI²</code>, with μ0 = 4π × 10⁻⁷ H/m. Geometry is converted to SI before calculation.</p><p>Flux density is the linear-model value. It is not a nonlinear saturation simulation. Compare it with the actual material’s B–H curve at temperature; this tool gives no core-loss, winding-loss, temperature-rise or current-rating result.</p>
-<p class="reference-source">Material definitions and effective geometry: <a href="https://www.tdk-electronics.tdk.com/download/187036/dbcde584d155cc270f5d5dbf1efec233/pdf-generaldefinitions.pdf">TDK ferrite definitions</a>.</p></article>
+<article class="calc-shell" id="reluctance-tool">
+    <div class="calc-header">
+        <h3><i class="fa-solid fa-magnet" aria-hidden="true"></i> Magnetic Reluctance &amp; Inductance</h3>
+        <span class="calc-badge">Linear core + air-gap reluctance model</span>
+    </div>
+
+    <div class="calc-workbench">
+        <div class="calc-inputs">
+            <p class="calc-section-label">Core geometry &amp; winding</p>
+            <div class="calc-grid-2">
+                <label class="calc-field"><span>Core path le <span class="calc-unit">mm</span></span><input id="rel-length" type="number" min="0" step="any" value="50"></label>
+                <label class="calc-field"><span>Effective area Ae <span class="calc-unit">mm²</span></span><input id="rel-area" type="number" min="0" step="any" value="25"></label>
+                <label class="calc-field"><span>Total air gap lg <span class="calc-unit">mm</span></span><input id="rel-gap" type="number" min="0" step="any" value="0.5"></label>
+                <label class="calc-field"><span>Turns (N)</span><input id="rel-turns" type="number" min="1" step="1" value="10"></label>
+            </div>
+
+            <details class="calc-advanced">
+                <summary>Advanced · Relative permeability &amp; excitation current</summary>
+                <div class="calc-advanced-body">
+                    <div class="calc-grid-2">
+                        <label class="calc-field"><span>Relative permeability μr</span><input id="rel-mu" type="number" min="1" step="any" value="2000"></label>
+                        <label class="calc-field"><span>Current (I) <span class="calc-unit">A</span></span><input id="rel-current" type="number" min="0" step="any" value="2"></label>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <div class="calc-outputs">
+            <div class="calc-kpi-hero">
+                <span class="calc-kpi-label">Linear magnetic circuit results</span>
+                <div id="rel-results" aria-live="polite" style="font:600 .92rem/1.55 'JetBrains Mono',ui-monospace,monospace;color:var(--text-color)"></div>
+            </div>
+        </div>
+    </div>
+
+    <details class="calc-details">
+        <summary>Equations, saturation boundaries &amp; reference</summary>
+        <div class="calc-details-body">
+            <p><code>ℜ = le/(μ₀ μr Ae) + lg/(μ₀ Ae)</code>; <code>L = N²/ℜ</code>; <code>B = L·I/(N·Ae)</code>; <code>E = ½L·I²</code> (μ₀ = 4π × 10⁻⁷ H/m).</p>
+            <p>Uniform core &amp; gap, constant μr, negligible leakage and no fringing. Compare linear B against material B–H saturation at operating temperature; excludes core/winding loss and thermal rise. Ref: <a href="https://www.tdk-electronics.tdk.com/download/187036/dbcde584d155cc270f5d5dbf1efec233/pdf-generaldefinitions.pdf" target="_blank" rel="noopener" style="color:var(--accent-color);text-decoration:underline">TDK Ferrite General Definitions</a>.</p>
+        </div>
+    </details>
+</article>
 <script>
 (function () {
     const root = document.getElementById('reluctance-tool');

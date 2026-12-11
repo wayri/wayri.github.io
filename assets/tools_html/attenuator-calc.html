@@ -1,101 +1,70 @@
-<div class="doc-container flex flex-col w-full h-full">
-    <div class="p-3 border-b border-themeBorder bg-themeBorder text-themeBg flex justify-between items-center" title="RF Attenuator Calculator">
-        <div class="flex items-center gap-2"><i class="fa-solid fa-compress-alt"></i><h3 class="font-bold font-mono">Attenuator Calculator</h3></div>
-        <span class="font-mono text-[10px] opacity-70">Equal-impedance Pi & Tee</span>
+<div class="doc-container calc-shell">
+    <div class="calc-header" title="RF Attenuator Calculator">
+        <h3><i class="fa-solid fa-compress-alt" aria-hidden="true"></i> RF Pi &amp; Tee Attenuator Pad</h3>
+        <span class="calc-badge">Matched Z₀ resistor values &amp; branch dissipation</span>
     </div>
-    
-    <div class="p-4 font-mono text-sm flex flex-col flex-grow overflow-y-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 h-full">
-            
-            <!-- Parameters -->
-            <div class="space-y-4 bg-themeContainer border border-themeBorder/30 p-4 shadow-inner flex flex-col">
-                <h4 class="text-xs font-bold text-themeAccent mb-2 border-b border-themeBorder/30 pb-1">DESIGN PARAMETERS</h4>
-                
-                <div class="flex justify-between items-center mb-1">
-                    <span class="text-[10px] text-themeMuted uppercase tracking-wider font-bold">Topology</span>
-                    <select id="att-type" class="bg-themeBg border border-themeBorder text-themeText text-xs p-1 outline-none focus:border-themeAccent" onchange="updateAttenuator()">
-                        <option value="pi">Pi Network (π)</option>
-                        <option value="tee">Tee Network (T)</option>
+
+    <div class="calc-workbench">
+        <div class="calc-inputs">
+            <p class="calc-section-label">Pad specification</p>
+            <div class="calc-grid-3">
+                <div class="calc-field">
+                    <label for="att-type">Topology</label>
+                    <select id="att-type" onchange="updateAttenuator()">
+                        <option value="pi">Pi (π)</option>
+                        <option value="tee">Tee (T)</option>
                     </select>
                 </div>
-                
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <div class="flex justify-between text-[10px] mb-1"><span class="whitespace-nowrap text-themeMuted">Z_in (Source)</span></div>
-                        <div class="flex">
-                            <input type="number" id="att-z1" class="w-full bg-themeBg border border-themeBorder p-1.5 text-themeText font-bold text-sm" value="50" step="1" oninput="updateAttenuator()">
-                            <span class="bg-themeBorder text-themeBg px-1.5 flex items-center text-[10px]">&Omega;</span>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="flex justify-between text-[10px] mb-1"><span class="whitespace-nowrap text-themeMuted">Z_out (Load)</span></div>
-                        <div class="flex">
-                            <input type="number" id="att-z2" class="w-full bg-themeBg border border-themeBorder p-1.5 text-themeText font-bold text-sm" value="50" step="1" oninput="updateAttenuator()">
-                            <span class="bg-themeBorder text-themeBg px-1.5 flex items-center text-[10px]">&Omega;</span>
-                        </div>
-                    </div>
+                <div class="calc-field">
+                    <label for="att-z1">System Z₀ <span class="calc-unit">Ω</span></label>
+                    <input type="number" id="att-z1" value="50" step="1" oninput="updateAttenuator()">
                 </div>
-                
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <div class="flex justify-between text-[10px] mb-1"><span class="whitespace-nowrap text-themeMuted">Attenuation</span></div>
-                        <div class="flex">
-                            <input type="number" id="att-db" class="w-full bg-themeBg border border-themeBorder p-1.5 text-themeAccent font-bold text-sm" value="3" step="0.5" oninput="updateAttenuator()">
-                            <span class="bg-themeBorder text-themeBg px-1.5 flex items-center text-[10px]">dB</span>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="flex justify-between text-[10px] mb-1"><span class="whitespace-nowrap text-themeMuted">Input Power</span></div>
-                        <div class="flex">
-                            <input type="number" id="att-pin" class="w-full bg-themeBg border border-themeBorder p-1.5 text-themeText font-bold text-sm" value="1" step="0.1" oninput="updateAttenuator()">
-                            <span class="bg-themeBorder text-themeBg px-1.5 flex items-center text-[10px]">W</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="att-warn" class="hidden text-orange-400 text-[10px] bg-orange-400/10 border border-orange-400/30 p-2 rounded mt-2">
-                    Minimum attenuation for chosen impedance ratio is <span id="att-min-db"></span> dB.
-                </div>
-                
-                <div class="mt-2 pt-3 border-t border-themeBorder/20 text-[10px] text-themeMuted leading-relaxed">
-                    Ideal resistor networks with equal, real source and load impedances. Input power is power delivered into the matched pad. Resistor dissipation is calculated, not a component power rating; tolerances, parasitics, frequency response and derating are excluded.
+                <div class="calc-field">
+                    <label for="att-db">Loss <span class="calc-unit">dB</span></label>
+                    <input type="number" id="att-db" value="3" step="0.5" oninput="updateAttenuator()">
                 </div>
             </div>
 
-            <!-- Visualization & Results -->
-            <div class="flex flex-col gap-4">
-                
-                <!-- SVG Diagram -->
-                <div class="w-full bg-themeBg border border-themeBorder/50 flex items-center justify-center p-2 min-h-[140px]" id="att-diagram-container">
-                    <!-- Dynamic SVG injected here -->
+            <details class="calc-advanced">
+                <summary>Advanced · Input power &amp; matched load Zout</summary>
+                <div class="calc-advanced-body">
+                    <div class="calc-grid-2">
+                        <div class="calc-field">
+                            <label for="att-pin">Delivered Pin <span class="calc-unit">W</span></label>
+                            <input type="number" id="att-pin" value="1" step="0.1" oninput="updateAttenuator()">
+                        </div>
+                        <div class="calc-field">
+                            <label for="att-z2">Load Zout (= Z₀) <span class="calc-unit">Ω</span></label>
+                            <input type="number" id="att-z2" value="50" step="1" disabled oninput="updateAttenuator()">
+                        </div>
+                    </div>
                 </div>
+            </details>
 
-                <div class="grid grid-cols-2 gap-3 flex-grow" id="att-resistor-results">
-                    <!-- Resistor results injected here -->
-                </div>
-                
-                <div class="bg-themeContainer border border-themeBorder p-3 text-[10px] text-themeMuted text-center">
-                    Power Output: <strong id="att-pout" class="text-themeText text-xs">--</strong> W | Total Dissipated: <strong id="att-pdiss" class="text-orange-400 text-xs">--</strong> W
-                </div>
+            <div id="att-warn" class="hidden text-orange-400 text-xs">
+                Minimum attenuation is <span id="att-min-db"></span> dB.
+            </div>
+        </div>
 
+        <div class="calc-outputs">
+            <div class="calc-grid-3" id="att-resistor-results"></div>
+
+            <div class="calc-grid-2">
+                <div class="calc-kpi-card">
+                    <span class="calc-kpi-label">Output / Dissipated power</span>
+                    <div class="calc-kpi-value" style="font-size:.95rem">Out: <strong id="att-pout">--</strong> W · Loss: <strong id="att-pdiss" style="color:var(--accent-color)">--</strong> W</div>
+                </div>
+                <div class="calc-diagram-compact" id="att-diagram-container" style="min-height:84px;max-height:96px"></div>
             </div>
         </div>
     </div>
-    
-    <!-- Theory & Math Section -->
-    <div class="border-t border-themeBorder bg-themeContainer p-4 text-sm font-mono flex flex-col gap-2 mt-auto flex-shrink-0">
-        <div class="flex items-center justify-between cursor-pointer" onclick="document.getElementById('att-theory').classList.toggle('hidden')">
-            <h4 class="font-bold text-themeAccent"><i class="fa-solid fa-calculator mr-2"></i>Math & Theory</h4>
-            <i class="fa-solid fa-chevron-down text-themeMuted"></i>
+
+    <details class="calc-details">
+        <summary>Matched Pi / Tee synthesis formulas &amp; limits</summary>
+        <div class="calc-details-body">
+            <p>With K = 10<sup>A<sub>dB</sub>/20</sup> and Z<sub>in</sub> = Z<sub>out</sub> = Z₀: <strong>Pi (π):</strong> R<sub>shunt</sub> = Z₀(K + 1)/(K − 1), R<sub>series</sub> = Z₀(K² − 1)/(2K). <strong>Tee (T):</strong> R<sub>series</sub> = Z₀(K − 1)/(K + 1), R<sub>shunt</sub> = 2Z₀K/(K² − 1). Ideal real resistors; verify standard values, RF parasitics and thermal derating separately.</p>
         </div>
-        <div id="att-theory" class="hidden text-themeMuted mt-2 space-y-2 text-xs">
-            <p>Let K = 10^(A_dB / 20) (Voltage ratio) or K_p = 10^(A_dB / 10) (Power ratio)</p>
-            <p><strong>Pi Network (Zin = Zout = Z0):</strong></p>
-            <p>R_shunt = Z0 * (K+1)/(K-1) ; R_series = Z0 * (K^2-1)/(2K)</p>
-            <p><strong>Tee Network (Zin = Zout = Z0):</strong></p>
-            <p>R_series = Z0 * (K-1)/(K+1) ; R_shunt = Z0 * (2K)/(K^2-1)</p>
-        </div>
-    </div>
+    </details>
 </div>
 
 <script>
@@ -104,57 +73,42 @@
     }
 
     function attDiagramPi() {
-        return `<svg viewBox="0 0 200 100" width="100%" height="120" xmlns="http://www.w3.org/2000/svg" style="font-family:monospace">
-            <style>.bl{stroke:var(--theme-text,#ccc);fill:none;stroke-width:1.5}.bt{fill:var(--theme-text,#ccc);font-size:10px;text-anchor:middle}.bc{fill:var(--theme-accent,#D4AF37)}</style>
-            <!-- In/Out lines -->
-            <line x1="10" y1="20" x2="40" y2="20" class="bl"/>
-            <line x1="160" y1="20" x2="190" y2="20" class="bl"/>
-            <line x1="10" y1="80" x2="190" y2="80" class="bl"/>
-            <!-- R3 (Series) -->
-            <line x1="40" y1="20" x2="85" y2="20" class="bl"/>
-            <g transform="translate(85,15)" class="bl text-themeAccent">${getResistorSVG()}</g>
-            <line x1="115" y1="20" x2="160" y2="20" class="bl"/>
-            <text x="100" y="10" class="bt bc font-bold">R3</text>
-            <!-- R1 (Shunt) -->
-            <line x1="50" y1="20" x2="50" y2="35" class="bl"/>
-            <g transform="translate(45,35) rotate(90 5 15)" class="bl">${getResistorSVG()}</g>
-            <line x1="50" y1="65" x2="50" y2="80" class="bl"/>
-            <text x="35" y="55" class="bt">R1</text>
-            <!-- R2 (Shunt) -->
-            <line x1="150" y1="20" x2="150" y2="35" class="bl"/>
-            <g transform="translate(145,35) rotate(90 5 15)" class="bl">${getResistorSVG()}</g>
-            <line x1="150" y1="65" x2="150" y2="80" class="bl"/>
-            <text x="165" y="55" class="bt">R2</text>
-            <!-- Dots -->
-            <circle cx="50" cy="20" r="2" class="bc"/><circle cx="50" cy="80" r="2" class="bc"/>
-            <circle cx="150" cy="20" r="2" class="bc"/><circle cx="150" cy="80" r="2" class="bc"/>
-            <text x="10" y="15" class="bt" text-anchor="start" fill="var(--theme-muted)">IN</text>
-            <text x="190" y="15" class="bt" text-anchor="end" fill="var(--theme-muted)">OUT</text>
+        return `<svg viewBox="0 0 200 92" width="100%" height="78" xmlns="http://www.w3.org/2000/svg" style="font-family:monospace">
+            <style>.bl{stroke:currentColor;fill:none;stroke-width:1.5}.bt{fill:currentColor;font-size:10px;text-anchor:middle}.bc{fill:var(--accent-color,#D4AF37)}</style>
+            <line x1="10" y1="20" x2="85" y2="20" class="bl"/>
+            <g transform="translate(85,15)" style="color:var(--accent-color)">${getResistorSVG()}</g>
+            <line x1="115" y1="20" x2="190" y2="20" class="bl"/>
+            <line x1="10" y1="78" x2="190" y2="78" class="bl"/>
+            <text x="100" y="11" class="bt bc font-bold">R3</text>
+            <line x1="50" y1="20" x2="50" y2="34" class="bl"/>
+            <g transform="translate(45,34) rotate(90 5 15)">${getResistorSVG()}</g>
+            <line x1="50" y1="64" x2="50" y2="78" class="bl"/>
+            <text x="33" y="53" class="bt">R1</text>
+            <line x1="150" y1="20" x2="150" y2="34" class="bl"/>
+            <g transform="translate(145,34) rotate(90 5 15)">${getResistorSVG()}</g>
+            <line x1="150" y1="64" x2="150" y2="78" class="bl"/>
+            <text x="167" y="53" class="bt">R2</text>
+            <circle cx="50" cy="20" r="2" class="bc"/><circle cx="50" cy="78" r="2" class="bc"/>
+            <circle cx="150" cy="20" r="2" class="bc"/><circle cx="150" cy="78" r="2" class="bc"/>
         </svg>`;
     }
 
     function attDiagramTee() {
-        return `<svg viewBox="0 0 200 100" width="100%" height="120" xmlns="http://www.w3.org/2000/svg" style="font-family:monospace">
-            <style>.bl{stroke:var(--theme-text,#ccc);fill:none;stroke-width:1.5}.bt{fill:var(--theme-text,#ccc);font-size:10px;text-anchor:middle}.bc{fill:var(--theme-accent,#D4AF37)}</style>
+        return `<svg viewBox="0 0 200 92" width="100%" height="78" xmlns="http://www.w3.org/2000/svg" style="font-family:monospace">
+            <style>.bl{stroke:currentColor;fill:none;stroke-width:1.5}.bt{fill:currentColor;font-size:10px;text-anchor:middle}.bc{fill:var(--accent-color,#D4AF37)}</style>
             <line x1="10" y1="20" x2="35" y2="20" class="bl"/>
+            <g transform="translate(35,15)">${getResistorSVG()}</g>
+            <line x1="65" y1="20" x2="135" y2="20" class="bl"/>
+            <g transform="translate(135,15)">${getResistorSVG()}</g>
             <line x1="165" y1="20" x2="190" y2="20" class="bl"/>
-            <line x1="10" y1="80" x2="190" y2="80" class="bl"/>
-            <!-- R1 Series -->
-            <g transform="translate(35,15)" class="bl">${getResistorSVG()}</g>
-            <line x1="65" y1="20" x2="100" y2="20" class="bl"/>
-            <text x="50" y="10" class="bt">R1</text>
-            <!-- R2 Series -->
-            <line x1="100" y1="20" x2="135" y2="20" class="bl"/>
-            <g transform="translate(135,15)" class="bl">${getResistorSVG()}</g>
-            <text x="150" y="10" class="bt">R2</text>
-            <!-- R3 Shunt -->
-            <line x1="100" y1="20" x2="100" y2="35" class="bl"/>
-            <g transform="translate(95,35) rotate(90 5 15)" class="bl text-themeAccent">${getResistorSVG()}</g>
-            <line x1="100" y1="65" x2="100" y2="80" class="bl"/>
-            <text x="115" y="55" class="bt bc font-bold">R3</text>
-            <circle cx="100" cy="20" r="2" class="bc"/><circle cx="100" cy="80" r="2" class="bc"/>
-            <text x="10" y="15" class="bt" text-anchor="start" fill="var(--theme-muted)">IN</text>
-            <text x="190" y="15" class="bt" text-anchor="end" fill="var(--theme-muted)">OUT</text>
+            <line x1="10" y1="78" x2="190" y2="78" class="bl"/>
+            <text x="50" y="11" class="bt">R1</text>
+            <text x="150" y="11" class="bt">R2</text>
+            <line x1="100" y1="20" x2="100" y2="34" class="bl"/>
+            <g transform="translate(95,34) rotate(90 5 15)" style="color:var(--accent-color)">${getResistorSVG()}</g>
+            <line x1="100" y1="64" x2="100" y2="78" class="bl"/>
+            <text x="117" y="53" class="bt bc font-bold">R3</text>
+            <circle cx="100" cy="20" r="2" class="bc"/><circle cx="100" cy="78" r="2" class="bc"/>
         </svg>`;
     }
 
@@ -193,7 +147,8 @@
         document.getElementById('att-diagram-container').innerHTML = type === 'pi' ? attDiagramPi() : attDiagramTee();
         document.getElementById('att-pout').innerText = result.outputPower.toFixed(3);
         document.getElementById('att-pdiss').innerText = result.dissipated.toFixed(3);
-        document.getElementById('att-resistor-results').innerHTML = result.resistors.map(r => `<div class="bg-themeBorder/10 border border-themeBorder p-3 text-center"><span class="text-xs text-themeMuted">${r.lbl}</span><div class="text-xl font-bold text-themeText">${r.val.toFixed(2)} Ω</div><div class="text-xs text-themeMuted">${r.pwr.toFixed(4)} W dissipated</div></div>`).join('');
+        document.getElementById('att-resistor-results').innerHTML = result.resistors.map(r => `<div class="calc-kpi-card"${r.hl ? ' style="border-left:3px solid var(--accent-color)"' : ''}><span class="calc-kpi-label">${r.lbl}</span><div class="calc-kpi-value">${r.val.toFixed(2)} <span class="calc-kpi-unit">Ω</span></div><span class="calc-kpi-sub">${r.pwr.toFixed(4)} W</span></div>`).join('');
     }
+    updateAttenuator();
     setTimeout(updateAttenuator, 100);
 </script>

@@ -1,41 +1,110 @@
-<section class="doc-container smith-tool" aria-labelledby="smith-title">
+<section class="doc-container calc-shell smith-tool" aria-labelledby="smith-title">
     <style>
-        .smith-tool{font-family:system-ui,sans-serif;line-height:1.55;padding:1rem;color:var(--text-color)}.smith-tool h3{font-size:1.65rem;margin:0 0 .4rem}.smith-tool h4{font-size:1.05rem;margin:.8rem 0}.smith-tool p{font-size:.9rem;color:var(--muted-text);margin:.5rem 0 1rem}
-        .smith-workspace{display:grid;grid-template-columns:minmax(220px,1fr) minmax(300px,1.65fr);gap:1.25rem}.smith-tool label{display:block;font-size:.85rem;margin:.65rem 0 .2rem}
-        .smith-tool input,.smith-tool select,.smith-tool button{background:var(--bg-color);color:var(--text-color);border:1px solid var(--border-color);padding:.6rem;min-height:44px;border-radius:3px;font:inherit;max-width:100%}.smith-tool input,.smith-tool select{width:100%}.smith-tool button{cursor:pointer}.smith-tool button:hover{border-color:var(--accent-color)}
-        .smith-row{display:flex;gap:.5rem;flex-wrap:wrap}.smith-row button{font-size:.85rem}.smith-plot{min-width:0}#smith-chart{display:block;width:100%;max-width:700px;aspect-ratio:1;margin:auto;touch-action:pan-y;border:1px solid var(--border-color)}
-        .smith-metrics{display:grid;grid-template-columns:minmax(100px,1fr) 2fr;gap:.4rem;font-size:.9rem;margin:1rem 0}.smith-metrics dt{color:var(--muted-text)}.smith-metrics dd{margin:0;overflow-wrap:anywhere}
-        .smith-scroll{overflow-x:auto}.smith-tool table{border-collapse:collapse;width:100%;font-size:.85rem}.smith-tool th,.smith-tool td{text-align:left;padding:.5rem;border-bottom:1px solid var(--border-color);white-space:nowrap}#smith-error{padding:.65rem;border:1px solid var(--accent-color);font-size:.9rem}.smith-tool details{margin-top:1rem}.smith-tool summary{cursor:pointer;color:var(--accent-color)}
-        @media(max-width:700px){.smith-workspace{grid-template-columns:1fr}.smith-tool{padding:.6rem}.smith-tool h3{font-size:1.4rem}}
+        .smith-tool{color:var(--text-color);container-type:inline-size}
+        .smith-workspace{display:grid;grid-template-columns:minmax(255px,1fr) minmax(320px,1.45fr);gap:.85rem;padding:.75rem .85rem;align-items:start}
+        .smith-tool p{font-size:.76rem;color:var(--muted-text);line-height:1.4;margin:0}
+        .smith-tool button{background:var(--bg-color);color:var(--text-color);border:1px solid color-mix(in srgb,var(--border-color) 75%,transparent);padding:.32rem .6rem;min-height:30px;border-radius:3px;font:600 .75rem/1.2 'JetBrains Mono',ui-monospace,monospace;cursor:pointer}
+        .smith-tool button:hover{border-color:var(--accent-color);color:var(--accent-color)}
+        .smith-row{display:flex;gap:.35rem;flex-wrap:wrap}
+        .smith-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+        .smith-kpi{padding:.4rem .55rem;border:1px solid color-mix(in srgb,var(--border-color) 55%,transparent);border-radius:4px;background:var(--bg-color);min-width:0}
+        .smith-kpi span{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-text)}
+        .smith-kpi strong{display:block;font:700 .84rem/1.25 'JetBrains Mono',ui-monospace,monospace;color:var(--text-color);margin-top:.12rem;overflow-wrap:anywhere}
+        .smith-visual-row{display:grid;grid-template-columns:minmax(195px,225px) minmax(0,1fr);gap:.55rem;align-items:start}
+        .smith-chart-box{display:flex;flex-direction:column;gap:.25rem;padding:.4rem;border:1px solid color-mix(in srgb,var(--border-color) 55%,transparent);border-radius:4px;background:var(--bg-color)}
+        #smith-chart{display:block;width:100%;max-width:215px;aspect-ratio:1;margin:auto;touch-action:pan-y;border:1px solid var(--border-color);border-radius:3px;cursor:crosshair}
+        .smith-ladder-box{padding:.4rem .5rem;border:1px solid color-mix(in srgb,var(--border-color) 55%,transparent);border-radius:4px;background:var(--bg-color);min-width:0}
+        .smith-scroll{overflow-x:auto;max-height:225px;overflow-y:auto}
+        .smith-tool table{border-collapse:collapse;width:100%;font-size:.72rem}
+        .smith-tool th,.smith-tool td{text-align:left;padding:.26rem .28rem;border-bottom:1px solid var(--border-color);white-space:nowrap}
+        .smith-tool td input{width:70px!important;padding:.2rem .35rem!important;min-height:26px!important}
+        #smith-error{padding:.4rem .6rem;border-left:3px solid var(--accent-color);background:var(--bg-color);font-size:.78rem}
+        @container(max-width:760px){.smith-workspace,.smith-visual-row{grid-template-columns:minmax(0,1fr)}.calc-outputs{position:static}#smith-chart{max-width:340px}}
+        @container(max-width:480px){.smith-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:767px){.smith-tool button{min-height:44px}}
     </style>
-    <h3 id="smith-title"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Smith chart &amp; matching network</h3>
-    <p>Explore a passive load, its reflection coefficient and an ideal lumped matching network. Click inside the chart to select a new load; each matching element is added toward the source.</p>
+
+    <div class="calc-header">
+        <h3 id="smith-title"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Smith chart &amp; matching network</h3>
+        <span class="calc-badge">Click chart to pick load · series/shunt L-C-R ladder</span>
+    </div>
+
     <div class="smith-workspace">
-        <div>
-            <label for="smith-z0">Real reference resistance, Z₀ (Ω)</label><input id="smith-z0" type="number" value="50" min="0.01" step="any" oninput="SmithTools.ui.update()">
-            <label for="smith-freq">Frequency (MHz)</label><input id="smith-freq" type="number" value="100" min="0.000001" step="any" oninput="SmithTools.ui.update()">
-            <label for="smith-r">Load resistance, R (Ω)</label><input id="smith-r" type="number" value="25" min="0" step="any" oninput="SmithTools.ui.update()">
-            <label for="smith-x">Load reactance, X (Ω)</label><input id="smith-x" type="number" value="25" step="any" oninput="SmithTools.ui.update()">
-            <p>Z = R + jX. Positive X is inductive; negative X is capacitive.</p>
-            <div class="smith-row"><button type="button" onclick="SmithTools.ui.preset(50,0)">50 Ω</button><button type="button" onclick="SmithTools.ui.preset(25,25)">25 + j25 Ω</button><button type="button" onclick="SmithTools.ui.preset(0,0)">Short</button></div>
-            <h4>Add matching element</h4>
-            <label for="smith-connection">Connection</label><select id="smith-connection"><option value="series">Series impedance</option><option value="shunt">Shunt branch to ground</option></select>
-            <label for="smith-kind">Component</label><select id="smith-kind" onchange="SmithTools.ui.units()"><option value="L">Inductor</option><option value="C">Capacitor</option><option value="R">Resistor</option></select>
-            <label for="smith-value">Value (<span id="smith-units">nH</span>)</label><input id="smith-value" type="number" min="0" value="10" step="any">
-            <div class="smith-row" style="margin-top:.75rem"><button type="button" onclick="SmithTools.ui.add()">+ Add element</button><button type="button" onclick="SmithTools.ui.reset()">Clear network</button></div>
-            <p>Changing frequency recalculates every L/C element. The load impedance itself stays fixed; enter measured Z at the new frequency when needed.</p>
+        <div class="calc-inputs">
+            <p class="calc-section-label">Reference &amp; load (Z = R + jX)</p>
+            <div class="calc-grid-2">
+                <div class="calc-field"><label for="smith-z0">Ref. Z₀ <span class="calc-unit">Ω</span></label><input id="smith-z0" type="number" value="50" min="0.01" step="any" oninput="SmithTools.ui.update()"></div>
+                <div class="calc-field"><label for="smith-freq">Frequency <span class="calc-unit">MHz</span></label><input id="smith-freq" type="number" value="100" min="0.000001" step="any" oninput="SmithTools.ui.update()"></div>
+                <div class="calc-field"><label for="smith-r">Load R <span class="calc-unit">Ω</span></label><input id="smith-r" type="number" value="25" min="0" step="any" oninput="SmithTools.ui.update()"></div>
+                <div class="calc-field"><label for="smith-x">Load X <span class="calc-unit">Ω</span></label><input id="smith-x" type="number" value="25" step="any" oninput="SmithTools.ui.update()"></div>
+            </div>
+            <div class="smith-row">
+                <button type="button" onclick="SmithTools.ui.preset(50,0)">50 Ω</button>
+                <button type="button" onclick="SmithTools.ui.preset(25,25)">25 + j25 Ω</button>
+                <button type="button" onclick="SmithTools.ui.preset(0,0)">Short</button>
+            </div>
+
+            <hr style="border:0;border-top:1px solid color-mix(in srgb,var(--border-color) 45%,transparent);margin:.15rem 0">
+            <p class="calc-section-label">Add matching element (toward source)</p>
+            <div class="calc-grid-2">
+                <div class="calc-field"><label for="smith-connection">Connection</label><select id="smith-connection"><option value="series">Series impedance</option><option value="shunt">Shunt to ground</option></select></div>
+                <div class="calc-field"><label for="smith-kind">Component</label><select id="smith-kind" onchange="SmithTools.ui.units()"><option value="L">Inductor</option><option value="C">Capacitor</option><option value="R">Resistor</option></select></div>
+            </div>
+            <div class="calc-field">
+                <label for="smith-value"><span>Element value</span><span class="calc-unit" id="smith-units">nH</span></label>
+                <input id="smith-value" type="number" min="0" value="10" step="any">
+            </div>
+            <div class="smith-row">
+                <button type="button" onclick="SmithTools.ui.add()">+ Add element</button>
+                <button type="button" onclick="SmithTools.ui.reset()">Clear network</button>
+            </div>
+
+            <div id="smith-error" role="status" hidden></div>
+
+            <details class="calc-advanced">
+                <summary>Grid mode &amp; frequency notes</summary>
+                <div class="calc-advanced-body">
+                    <div class="calc-field">
+                        <label for="smith-mode">Chart grid overlay</label>
+                        <select id="smith-mode" onchange="SmithTools.ui.update()"><option value="z">Normalized impedance (r + jx)</option><option value="y">Normalized admittance (g + jb)</option></select>
+                    </div>
+                    <p>+X is inductive, −X capacitive. Changing frequency recalculates L/C reactances while holding the entered load R + jX fixed.</p>
+                </div>
+            </details>
         </div>
-        <div class="smith-plot">
-            <label for="smith-mode">Chart grid</label><select id="smith-mode" onchange="SmithTools.ui.update()"><option value="z">Normalized impedance (r + jx)</option><option value="y">Normalized admittance (g + jb)</option></select>
-            <canvas id="smith-chart" width="600" height="600" aria-label="Smith chart with passive reflection unit circle, selected load and matching trajectory"></canvas>
-            <p>Labels 0, 1, 2… follow load → input. In admittance mode the grid is mirrored; the physical reflection coefficient and load remain unchanged.</p>
-            <dl class="smith-metrics"><dt>Input impedance</dt><dd id="smith-result-z">—</dd><dt>Input admittance</dt><dd id="smith-admittance">—</dd><dt>Γ (complex / polar)</dt><dd id="smith-gamma">—</dd><dt>VSWR</dt><dd id="smith-swr">—</dd><dt>Return loss</dt><dd id="smith-rl">—</dd><dt>Reflected power</dt><dd id="smith-power">—</dd></dl>
+
+        <div class="calc-outputs">
+            <div class="smith-kpis">
+                <div class="smith-kpi"><span>Input Z</span><strong id="smith-result-z">—</strong></div>
+                <div class="smith-kpi"><span>Input Y</span><strong id="smith-admittance">—</strong></div>
+                <div class="smith-kpi"><span>Γ (rect / polar)</span><strong id="smith-gamma">—</strong></div>
+                <div class="smith-kpi"><span>VSWR</span><strong id="smith-swr">—</strong></div>
+                <div class="smith-kpi"><span>Return loss</span><strong id="smith-rl">—</strong></div>
+                <div class="smith-kpi"><span>Reflected power</span><strong id="smith-power">—</strong></div>
+            </div>
+
+            <div class="smith-visual-row">
+                <div class="smith-chart-box">
+                    <canvas id="smith-chart" width="600" height="600" aria-label="Smith chart with passive reflection unit circle, selected load and matching trajectory"></canvas>
+                    <p style="text-align:center">Nodes 0 → N trace load → source</p>
+                </div>
+                <div class="smith-ladder-box">
+                    <p class="calc-section-label" style="margin-bottom:.3rem">Network steps (load → source)</p>
+                    <div class="smith-scroll">
+                        <table><thead><tr><th>Step</th><th>Z</th><th>|Γ|</th><th>RL</th><th></th></tr></thead><tbody id="smith-steps"></tbody></table>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-    <div id="smith-error" role="status" hidden></div>
-    <h4>Network, from load toward source</h4>
-    <div class="smith-scroll"><table><thead><tr><th>Step</th><th>Impedance</th><th>|Γ|</th><th>Return loss</th><th></th></tr></thead><tbody id="smith-steps"></tbody></table></div>
-    <details><summary>Equations, assumptions and references</summary><p>Γ = (Z − Z₀)/(Z + Z₀); z = Z/Z₀; y = Z₀/Z; VSWR = (1 + |Γ|)/(1 − |Γ|); RL = −20 log₁₀|Γ|. Series elements add impedance; shunt branches add admittance. Z<sub>L</sub> = j2πfL; Z<sub>C</sub> = 1/(j2πfC).</p><p>Passive finite R ≥ 0, positive real Z₀ and frequency. Components are ideal and lumped. No parasitic models, transmission lines, frequency-dependent load data, stability, losses in L/C or power ratings are inferred. A good input match with resistors may dissipate power: low reflection alone does not establish efficient transfer to the load.</p><p>Reference: <a href="https://www.analog.com/en/resources/technical-articles/impedance-matching-and-smith-chart-impedance-maxim-integrated.html" target="_blank" rel="noopener">Analog Devices — impedance matching and Smith chart impedance</a>. Chart values are normalized; use the exact interface and component requirements for a design.</p></details>
+
+    <details class="calc-details">
+        <summary>Equations, assumptions &amp; references</summary>
+        <div class="calc-details-body">
+            <p>Γ = (Z − Z₀)/(Z + Z₀); z = Z/Z₀; y = Z₀/Z; VSWR = (1 + |Γ|)/(1 − |Γ|); RL = −20 log₁₀|Γ|. Series adds Z; shunt adds Y; Z<sub>L</sub> = j2πfL; Z<sub>C</sub> = 1/(j2πfC).</p>
+            <p>Ideal lumped passive elements (R ≥ 0, Z₀ &gt; 0, f &gt; 0); excludes Q/ESR loss, parasitics, transmission-line lengths and resistive-match insertion loss. Ref: <a href="https://www.analog.com/en/resources/technical-articles/impedance-matching-and-smith-chart-impedance-maxim-integrated.html" target="_blank" rel="noopener" style="color:var(--accent-color);text-decoration:underline">Analog Devices — Impedance Matching &amp; Smith Chart</a>.</p>
+        </div>
+    </details>
 </section>
 <script src="/assets/js/smith-tools.js?v=1"></script>
 <script>SmithTools.ui.init();</script>

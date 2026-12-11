@@ -1,8 +1,44 @@
-<article class="reference-sheet" id="skin-depth-tool">
-<header><p class="reference-kicker">Conductors · analytical estimate</p><h2>Skin depth &amp; round-wire DC resistance</h2><p>Homogeneous good conductor with constant conductivity and permeability. Skin depth is a field-penetration estimate, not an AC-resistance or ampacity calculation.</p></header>
-<div class="reference-fields"><label>Frequency (Hz)<input id="skin-frequency" type="number" min="0" step="any" value="1000000"></label><label>Conductivity (MS/m)<input id="skin-conductivity" type="number" min="0" step="any" value="58"></label><label>Relative permeability<input id="skin-mu" type="number" min="1" step="any" value="1"></label><label>Wire diameter (mm)<input id="skin-diameter" type="number" min="0" step="any" value="1"></label><label>Conductor length (m)<input id="skin-length" type="number" min="0" step="any" value="1"></label></div>
-<div class="reference-note" id="skin-result" aria-live="polite"></div><h3>Equations &amp; interpretation</h3><p><code>δ = √[1/(π f μ0 μr σ)]</code>; <code>Rdc = length / (σ π radius²)</code>, in SI units, μ0 = 4π × 10⁻⁷ H/m. Conductivity is an input, not a temperature-corrected material lookup.</p><p>The classical good-conductor skin-depth expression describes exponential decay into a conductor. If the penetration depth is comparable to or larger than the wire radius, it does not justify replacing the wire cross-section with a thin annulus. Proximity effect, plating, roughness, magnetic dispersion and return-path geometry are excluded. No AC resistance, wire current rating or thermal result is inferred.</p>
-<p class="reference-source">Equation background: <a href="https://fab.cba.mit.edu/classes/862.16/notes/circuits.pdf">MIT circuit notes, skin depth</a>.</p></article>
+<article class="calc-shell" id="skin-depth-tool">
+    <div class="calc-header">
+        <h3><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Skin Depth &amp; Round-Wire DC Resistance</h3>
+        <span class="calc-badge">Homogeneous good-conductor δ &amp; Rdc</span>
+    </div>
+
+    <div class="calc-workbench">
+        <div class="calc-inputs">
+            <p class="calc-section-label">Frequency &amp; wire diameter</p>
+            <div class="calc-grid-2">
+                <label class="calc-field"><span>Frequency <span class="calc-unit">Hz</span></span><input id="skin-frequency" type="number" min="0" step="any" value="1000000"></label>
+                <label class="calc-field"><span>Wire diameter <span class="calc-unit">mm</span></span><input id="skin-diameter" type="number" min="0" step="any" value="1"></label>
+            </div>
+
+            <details class="calc-advanced">
+                <summary>Advanced · Material conductivity, permeability &amp; length</summary>
+                <div class="calc-advanced-body">
+                    <div class="calc-grid-3">
+                        <label class="calc-field"><span>σ <span class="calc-unit">MS/m</span></span><input id="skin-conductivity" type="number" min="0" step="any" value="58"></label>
+                        <label class="calc-field"><span>Rel. μr</span><input id="skin-mu" type="number" min="1" step="any" value="1"></label>
+                        <label class="calc-field"><span>Length <span class="calc-unit">m</span></span><input id="skin-length" type="number" min="0" step="any" value="1"></label>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <div class="calc-outputs">
+            <div class="calc-kpi-hero">
+                <span class="calc-kpi-label">Penetration depth &amp; DC resistance</span>
+                <div id="skin-result" aria-live="polite" style="font:600 .95rem/1.55 'JetBrains Mono',ui-monospace,monospace;color:var(--text-color)"></div>
+            </div>
+        </div>
+    </div>
+
+    <details class="calc-details">
+        <summary>Equations, interpretation &amp; reference</summary>
+        <div class="calc-details-body">
+            <p><code>δ = √[1/(π f μ₀ μr σ)]</code>; <code>Rdc = length / (σ π r²)</code> (μ₀ = 4π × 10⁻⁷ H/m). Classical exponential penetration depth only (not full Bessel AC resistance, proximity effect, surface roughness or ampacity). Ref: <a href="https://fab.cba.mit.edu/classes/862.16/notes/circuits.pdf" target="_blank" rel="noopener" style="color:var(--accent-color);text-decoration:underline">MIT 6.862 Circuit &amp; Skin-Depth Notes</a>.</p>
+        </div>
+    </details>
+</article>
 <script>
 (function () {
     const root = document.getElementById('skin-depth-tool');

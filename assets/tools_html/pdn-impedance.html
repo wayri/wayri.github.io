@@ -1,79 +1,53 @@
-<div class="doc-container flex flex-col w-full h-full">
-    <div class="p-4 border-b border-themeBorder bg-themeBorder text-themeBg flex justify-between items-center" title="Power Delivery Network (PDN) Target Impedance">
-        <div class="flex items-center gap-2"><i class="fa-solid fa-bolt"></i><h3 class="font-bold font-mono">PDN Target Impedance</h3></div>
-        <span class="font-mono text-[10px] opacity-70">Voltage-budget / current-step ratio</span>
+<div class="doc-container calc-shell">
+    <div class="calc-header" title="Power Delivery Network (PDN) Target Impedance">
+        <h3><i class="fa-solid fa-bolt" aria-hidden="true"></i> PDN Target Impedance</h3>
+        <span class="calc-badge">Dynamic droop budget ÷ transient ΔI</span>
     </div>
-    
-    <div class="p-4 font-mono text-sm flex flex-col flex-grow overflow-y-auto">
-        <div class="flex flex-col md:flex-row gap-6">
-            
-            <!-- Parameters -->
-            <div class="w-full md:w-1/2 space-y-4 border-r border-themeBorder/30 pr-4">
-                <h4 class="text-xs font-bold text-themeMuted mb-2 border-b border-themeBorder/20 pb-1">POWER RAIL REQUIREMENTS</h4>
-                
-                <div class="space-y-3">
-                    <div>
-                        <div class="flex justify-between text-xs mb-1"><span class="whitespace-nowrap">Supply Voltage (Vdd)</span><span class="text-themeMuted">V</span></div>
-                        <input type="number" id="pdn-vdd" class="w-full bg-themeContainer border border-themeBorder p-1 text-themeText" value="1.2" step="0.1" oninput="updatePdn()">
-                    </div>
-                    <div>
-                        <div class="flex justify-between text-xs mb-1"><span>Dynamic droop budget</span><span class="text-themeMuted">%</span></div>
-                        <input type="number" id="pdn-ripple" class="w-full bg-themeContainer border border-themeBorder p-1 text-themeText" value="5" step="1" oninput="updatePdn()">
-                    </div>
-                    <div>
-                        <div class="flex justify-between text-xs mb-1"><span class="whitespace-nowrap">Actual current step (ΔI)</span><span class="text-themeMuted">A</span></div>
-                        <input type="number" id="pdn-imax" class="w-full bg-themeContainer border border-themeBorder p-1 text-themeText" value="2.5" step="0.1" oninput="updatePdn()">
-                    </div>
-                    <div>
-                        <div class="flex justify-between text-xs mb-1"><span class="whitespace-nowrap">Use the load’s current step</span><span class="text-themeMuted">A</span></div>
-                        <div class="text-[10px] text-themeMuted mb-1 leading-tight">Enter the current change, not total steady-state current. Reserve separate voltage budget for DC regulation, tolerance and other errors.</div>
-                    </div>
-                </div>
 
-                <p class="text-xs text-themeMuted mt-4">This is a target, not a predicted board impedance or capacitor recommendation. Establish the frequency range from the device requirements and evaluate VRM, package, planes, capacitors, ESR and ESL separately. <a href="https://www.ti.com/lit/an/swpa222a/swpa222a.pdf" target="_blank" rel="noopener">TI PDN analysis</a>.</p>
+    <div class="calc-workbench">
+        <div class="calc-inputs">
+            <p class="calc-section-label">Power rail transient budget</p>
+            <div class="calc-grid-3">
+                <div class="calc-field">
+                    <label for="pdn-vdd">Rail Vdd <span class="calc-unit">V</span></label>
+                    <input type="number" id="pdn-vdd" value="1.2" step="0.1" oninput="updatePdn()">
+                </div>
+                <div class="calc-field">
+                    <label for="pdn-ripple">Droop budget <span class="calc-unit">%</span></label>
+                    <input type="number" id="pdn-ripple" value="5" step="1" oninput="updatePdn()">
+                </div>
+                <div class="calc-field">
+                    <label for="pdn-imax">Current step ΔI <span class="calc-unit">A</span></label>
+                    <input type="number" id="pdn-imax" value="2.5" step="0.1" oninput="updatePdn()">
+                </div>
             </div>
+            <p class="calc-status" style="display:block">Enter transient current change ΔI (not total steady-state DC load). Keep DC tolerance &amp; regulation errors separate.</p>
+        </div>
 
-            <!-- Results -->
-            <div class="w-full md:w-1/2 flex flex-col justify-center gap-6">
-                
-                <div class="bg-themeBg border-l-4 border-themeAccent p-6 relative overflow-hidden">
-                    <i class="fa-solid fa-bullseye absolute -right-4 -bottom-4 text-8xl text-themeAccent/5"></i>
-                    <div class="text-xs text-themeMuted uppercase tracking-widest mb-2 font-bold">Target Impedance (Z_target)</div>
-                    <div class="text-5xl font-bold text-themeText flex items-end gap-2 drop-shadow-md">
-                        <span id="pdn-ztarget">0.00</span> <span class="text-lg text-themeAccent mb-2">mohms</span>
-                    </div>
-                    <p class="text-[10px] text-themeMuted mt-4">
-                        First-order target: allocated dynamic droop divided by actual load-current step. A flat target does not by itself establish transient compliance.
-                    </p>
+        <div class="calc-outputs">
+            <div class="calc-kpi-hero">
+                <span class="calc-kpi-label">Target impedance (Ztarget)</span>
+                <div class="calc-kpi-value"><span id="pdn-ztarget">24.0</span> <span class="calc-kpi-unit">mohms</span></div>
+            </div>
+            <div class="calc-grid-2">
+                <div class="calc-kpi-card">
+                    <span class="calc-kpi-label">Allowable dynamic droop</span>
+                    <div id="pdn-vripple" class="calc-kpi-value">0.060 V</div>
                 </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="border border-themeBorder bg-themeContainer p-3 flex flex-col items-center justify-center">
-                        <span class="whitespace-nowrap text-[10px] text-themeMuted uppercase">Allowable Ripple (V)</span>
-                        <span id="pdn-vripple" class="text-xl font-bold text-themeText mt-1">0.0 V</span>
-                    </div>
-                    <div class="border border-themeBorder bg-themeContainer p-3 flex flex-col items-center justify-center">
-                        <span class="whitespace-nowrap text-[10px] text-themeMuted uppercase">Actual current step</span>
-                        <span id="pdn-delta-i" class="text-xl font-bold text-themeText mt-1">0.0 A</span>
-                    </div>
+                <div class="calc-kpi-card">
+                    <span class="calc-kpi-label">Load current step (ΔI)</span>
+                    <div id="pdn-delta-i" class="calc-kpi-value">2.50 A</div>
                 </div>
-
             </div>
         </div>
     </div>
-    
-    <!-- Theory & Math Section -->
-    <div class="border-t border-themeBorder bg-themeContainer p-4 text-sm font-mono flex flex-col gap-2 mt-auto">
-        <div class="flex items-center justify-between cursor-pointer" onclick="document.getElementById('pdn-theory').classList.toggle('hidden')">
-            <h4 class="font-bold text-themeAccent"><i class="fa-solid fa-calculator mr-2"></i>Math & Theory</h4>
-            <i class="fa-solid fa-chevron-down text-themeMuted"></i>
+
+    <details class="calc-details">
+        <summary>Equation, scope &amp; PDN design reference</summary>
+        <div class="calc-details-body">
+            <p>Z<sub>target</sub> = [V<sub>dd</sub>·(p/100)] / ΔI. First-order target impedance budget only (not a board impedance prediction or capacitor recommendation). Evaluate VRM bandwidth, plane spreading inductance, capacitor ESR/ESL and package resonances over the required frequency band separately. Ref: <a href="https://www.ti.com/lit/an/swpa222a/swpa222a.pdf" target="_blank" rel="noopener" style="color:var(--accent-color);text-decoration:underline">TI SWPA222A PDN Analysis</a>.</p>
         </div>
-        <div id="pdn-theory" class="hidden text-themeMuted mt-2 space-y-2 text-xs">
-            <p><strong>Target Impedance (Z_target):</strong></p>
-            <p>$$ Z_{target} = \frac{V_{dd} \times (p/100)}{\Delta I} $$</p>
-            <p>Where $p$ is the entered dynamic droop percentage and $\Delta I$ is the actual transient current step.</p>
-        </div>
-    </div>
+    </details>
 </div>
 
 <script>
@@ -90,5 +64,6 @@ function updatePdn() {
     document.getElementById('pdn-vripple').innerText = droop.toFixed(3) + ' V';
     document.getElementById('pdn-delta-i').innerText = step.toFixed(2) + ' A';
 }
+updatePdn();
 setTimeout(updatePdn, 100);
 </script>

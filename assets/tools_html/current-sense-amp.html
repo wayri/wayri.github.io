@@ -1,130 +1,88 @@
-<div class="doc-container flex flex-col w-full h-full">
-    <div class="p-4 border-b border-themeBorder bg-themeBorder text-themeBg flex justify-between items-center" title="Current Sense Amplifier Design">
-        <div class="flex items-center gap-2"><i class="fa-solid fa-microchip"></i><h3 class="font-bold font-mono">Current Sense Amplifier</h3></div>
-        <span class="font-mono text-[10px] opacity-70">Shunt Resistor Sizing</span>
+<div class="doc-container calc-shell">
+    <div class="calc-header" title="Current Sense Amplifier Design">
+        <h3><i class="fa-solid fa-microchip" aria-hidden="true"></i> Current Sense Amplifier &amp; Shunt</h3>
+        <span class="calc-badge">Unipolar shunt · gain &amp; ADC LSB sizing</span>
     </div>
-    
-    <div class="p-4 font-mono text-sm flex flex-col flex-grow overflow-y-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 h-full">
-            
-            <!-- Parameters -->
-            <div class="space-y-4 bg-themeContainer border border-themeBorder/30 p-4 shadow-inner flex flex-col overflow-y-auto">
-                <h4 class="text-xs font-bold text-themeMuted mb-2 border-b border-themeBorder/20 pb-1">SYSTEM REQUIREMENTS</h4>
-                
-                <div class="flex gap-4">
-                    <div class="w-1/2">
-                        <div class="flex justify-between text-xs mb-1"><span class="whitespace-nowrap">Max Current ($I_{max}$)</span><span class="text-themeMuted">A</span></div>
-                        <input type="number" id="csa-imax" class="w-full bg-themeBg border border-themeBorder p-1.5 text-themeText font-bold text-red-400" value="10" step="1" oninput="updateCSA()">
-                    </div>
-                    <div class="w-1/2">
-                        <div class="flex justify-between text-xs mb-1"><span class="whitespace-nowrap">ADC Range ($V_{ADC}$)</span><span class="text-themeMuted">V</span></div>
-                        <input type="number" id="csa-vadc" class="w-full bg-themeBg border border-themeBorder p-1.5 text-themeText font-bold text-blue-400" value="3.3" step="0.1" oninput="updateCSA()">
-                    </div>
-                </div>
 
-                <div class="text-[9px] text-themeMuted leading-relaxed">
-                    $V_{ADC}$ is the maximum voltage the ADC can read. The amplifier output will be designed to hit this voltage at $I_{max}$.
+    <div class="calc-workbench">
+        <div class="calc-inputs">
+            <p class="calc-section-label">System full-scale requirements</p>
+            <div class="calc-grid-3">
+                <div class="calc-field">
+                    <label for="csa-imax">Max I <span class="calc-unit">A</span></label>
+                    <input type="number" id="csa-imax" value="10" step="1" oninput="updateCSA()">
                 </div>
-
-                <h4 class="text-xs font-bold text-themeMuted mt-4 mb-2 border-b border-themeBorder/20 pb-1">SHUNT SIZING & GAIN</h4>
-                
-                <div>
-                    <div class="flex justify-between text-xs mb-1"><span>Max Shunt Voltage Drop</span><span class="text-themeMuted">mV</span></div>
-                    <input type="number" id="csa-vshunt-max" class="w-full bg-themeBg border border-themeBorder p-1.5 text-themeText" value="50" step="10" oninput="updateCSA()" title="Target max voltage drop across the shunt resistor">
+                <div class="calc-field">
+                    <label for="csa-vadc">ADC FS <span class="calc-unit">V</span></label>
+                    <input type="number" id="csa-vadc" value="3.3" step="0.1" oninput="updateCSA()">
                 </div>
-
-                <div class="flex gap-4">
-                    <div class="w-1/2">
-                        <div class="flex justify-between text-xs mb-1"><span>Actual Shunt Value</span><span class="text-themeMuted">mohms</span></div>
-                        <input type="number" id="csa-rshunt" class="w-full bg-themeBg border border-themeBorder p-1.5 text-themeText" value="5" step="0.5" oninput="updateCSA_FromShunt()">
-                    </div>
-                    <div class="w-1/2">
-                        <div class="flex justify-between text-xs mb-1"><span class="whitespace-nowrap">Amp Gain ($A_v$)</span><span class="text-themeMuted">V/V</span></div>
-                        <input type="number" id="csa-gain" class="w-full bg-themeBg border border-themeBorder p-1.5 text-themeText" value="50" step="1" oninput="updateCSA_FromGain()">
-                    </div>
+                <div class="calc-field">
+                    <label for="csa-vshunt-max">Max Vshunt <span class="calc-unit">mV</span></label>
+                    <input type="number" id="csa-vshunt-max" value="50" step="10" oninput="updateCSA()">
                 </div>
-                
-                <div class="text-[9px] text-themeMuted">
-                    * Adjusting Actual Shunt will recalculate Gain. Adjusting Gain will recalculate Actual Shunt.
-                </div>
-
             </div>
 
-            <!-- Visualization & Results -->
-            <div class="flex flex-col gap-4">
-                
-                <!-- Circuit Diagram -->
-                <div class="w-full h-32 bg-themeBg border border-themeBorder/50 flex flex-col items-center justify-center relative overflow-hidden">
-                    <svg width="250" height="100" viewBox="0 0 250 100" class="text-themeText">
-                        <!-- Shunt -->
-                        <line x1="20" y1="20" x2="60" y2="20" stroke="currentColor" stroke-width="2"/>
-                        <rect x="60" y="10" width="40" height="20" fill="var(--bg-color)" stroke="var(--accent-color)" stroke-width="2"/>
-                        <text x="80" y="25" font-size="10" fill="var(--accent-color)" text-anchor="middle" font-weight="bold">R_s</text>
-                        <line x1="100" y1="20" x2="140" y2="20" stroke="currentColor" stroke-width="2"/>
-                        
-                        <!-- Tap Lines -->
-                        <line x1="50" y1="20" x2="50" y2="50" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2"/>
-                        <line x1="110" y1="20" x2="110" y2="70" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2"/>
-                        
-                        <!-- Amp -->
-                        <polygon points="110,40 110,80 150,60" fill="var(--container-bg)" stroke="var(--border-color)" stroke-width="2"/>
-                        <line x1="50" y1="50" x2="110" y2="50" stroke="currentColor" stroke-width="1.5"/>
-                        <text x="115" y="53" font-size="10" fill="currentColor">+</text>
-                        <text x="115" y="73" font-size="10" fill="currentColor">-</text>
-
-                        <!-- ADC -->
-                        <line x1="150" y1="60" x2="180" y2="60" stroke="currentColor" stroke-width="1.5"/>
-                        <rect x="180" y="45" width="40" height="30" fill="none" stroke="var(--blue-400)" stroke-width="2"/>
-                        <text x="200" y="63" font-size="10" fill="var(--blue-400)" text-anchor="middle">ADC</text>
-
-                        <text x="80" y="8" font-size="8" fill="currentColor" text-anchor="middle">V_shunt</text>
-                        <text x="165" y="55" font-size="8" fill="currentColor" text-anchor="middle">V_out</text>
-                    </svg>
-                </div>
-
-                <div class="grid grid-cols-2 gap-4 flex-grow">
-                    <div class="bg-themeBorder/10 border border-themeBorder p-4 flex flex-col justify-center items-center text-center">
-                        <span class="text-[10px] text-themeMuted uppercase tracking-wider mb-2 font-bold">Shunt Power Dissipation</span>
-                        <div class="text-3xl font-bold text-themeText flex items-baseline gap-1">
-                            <span id="csa-pd-val">0.0</span> <span class="text-sm text-themeAccent">W</span>
+            <details class="calc-advanced">
+                <summary>Advanced · Override shunt R (mΩ) or amplifier gain (V/V)</summary>
+                <div class="calc-advanced-body">
+                    <div class="calc-grid-2">
+                        <div class="calc-field">
+                            <label for="csa-rshunt">Shunt R <span class="calc-unit">mΩ</span></label>
+                            <input type="number" id="csa-rshunt" value="5" step="0.5" oninput="updateCSA_FromShunt()">
                         </div>
-                    </div>
-                    
-                    <div class="bg-themeContainer border border-themeBorder p-4 flex flex-col justify-center items-center text-center shadow-[inset_0_0_15px_rgba(212,175,55,0.05)]">
-                        <span class="whitespace-nowrap text-[10px] text-themeMuted uppercase tracking-wider mb-2 font-bold">Resolution (per LSB)</span>
-                        <div class="text-2xl font-bold text-themeText flex items-baseline gap-1 mb-1">
-                            <span id="csa-res10-val">0.0</span> <span class="whitespace-nowrap text-[10px] text-themeMuted">mA (10-bit)</span>
-                        </div>
-                        <div class="text-2xl font-bold text-themeText flex items-baseline gap-1">
-                            <span id="csa-res12-val">0.0</span> <span class="whitespace-nowrap text-[10px] text-themeMuted">mA (12-bit)</span>
+                        <div class="calc-field">
+                            <label for="csa-gain">Amp gain Av <span class="calc-unit">V/V</span></label>
+                            <input type="number" id="csa-gain" value="50" step="1" oninput="updateCSA_FromGain()">
                         </div>
                     </div>
                 </div>
+            </details>
+        </div>
 
+        <div class="calc-outputs">
+            <div class="calc-kpi-hero">
+                <span class="calc-kpi-label">Shunt power dissipation at Imax</span>
+                <div class="calc-kpi-value"><span id="csa-pd-val">0.500</span> <span class="calc-kpi-unit">W</span></div>
+            </div>
+            <div class="calc-grid-2">
+                <div class="calc-kpi-card">
+                    <span class="calc-kpi-label">10-bit ADC step</span>
+                    <div class="calc-kpi-value"><span id="csa-res10-val">0.0</span> <span class="calc-kpi-unit">mA/LSB</span></div>
+                </div>
+                <div class="calc-kpi-card">
+                    <span class="calc-kpi-label">12-bit ADC step</span>
+                    <div class="calc-kpi-value"><span id="csa-res12-val">0.0</span> <span class="calc-kpi-unit">mA/LSB</span></div>
+                </div>
+            </div>
+            <div class="calc-diagram-compact">
+                <svg width="230" height="72" viewBox="0 0 250 86" class="text-themeText" aria-hidden="true">
+                    <line x1="20" y1="16" x2="60" y2="16" stroke="currentColor" stroke-width="2"/>
+                    <rect x="60" y="7" width="40" height="18" fill="var(--bg-color)" stroke="var(--accent-color)" stroke-width="2"/>
+                    <text x="80" y="20" font-size="9" fill="var(--accent-color)" text-anchor="middle" font-weight="bold">R_s</text>
+                    <line x1="100" y1="16" x2="140" y2="16" stroke="currentColor" stroke-width="2"/>
+                    <line x1="50" y1="16" x2="50" y2="44" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2"/>
+                    <line x1="110" y1="16" x2="110" y2="62" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2"/>
+                    <polygon points="110,35 110,71 150,53" fill="var(--container-bg)" stroke="var(--border-color)" stroke-width="2"/>
+                    <line x1="50" y1="44" x2="110" y2="44" stroke="currentColor" stroke-width="1.4"/>
+                    <line x1="150" y1="53" x2="180" y2="53" stroke="currentColor" stroke-width="1.5"/>
+                    <rect x="180" y="40" width="42" height="26" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                    <text x="201" y="56" font-size="9.5" fill="#3b82f6" text-anchor="middle">ADC</text>
+                </svg>
             </div>
         </div>
     </div>
-    
-    <!-- Theory & Math Section -->
-    <div class="border-t border-themeBorder bg-themeContainer p-4 text-sm font-mono flex flex-col gap-2 mt-auto">
-        <div class="flex items-center justify-between cursor-pointer" onclick="document.getElementById('csa-theory').classList.toggle('hidden')">
-            <h4 class="font-bold text-themeAccent"><i class="fa-solid fa-calculator mr-2"></i>Math & Theory</h4>
-            <i class="fa-solid fa-chevron-down text-themeMuted"></i>
+
+    <details class="calc-details">
+        <summary>Equations &amp; amplifier design limits</summary>
+        <div class="calc-details-body">
+            <p>R<sub>shunt</sub> = V<sub>shunt,max</sub>/I<sub>max</sub>; A<sub>v</sub> = V<sub>ADC</sub>/V<sub>shunt,max</sub>; P = I<sub>max</sub>²·R<sub>shunt</sub>; I<sub>LSB</sub> = V<sub>ADC</sub>/(2<sup>N</sup>·A<sub>v</sub>·R<sub>shunt</sub>). Ideal unipolar scaling; reserve output swing headroom and check input offset, CMRR, bandwidth and shunt Kelvin thermal derating separately.</p>
         </div>
-        <div id="csa-theory" class="hidden text-themeMuted mt-2 space-y-2 text-xs">
-            <p><strong>Ideal Shunt Value:</strong> $R_{shunt} = \frac{V_{shunt\_max}}{I_{max}}$</p>
-            <p><strong>Required Gain:</strong> $A_v = \frac{V_{ADC\_max}}{V_{shunt\_max}} = \frac{V_{ADC\_max}}{I_{max} \cdot R_{shunt}}$</p>
-            <p><strong>Power Dissipation:</strong> $P = I_{max}^2 \cdot R_{shunt}$ (Verify the resistor’s ratings and derating curve separately)</p>
-            <p><strong>Resolution:</strong> $I_{LSB} = \frac{V_{ADC\_max}}{2^N \cdot A_v \cdot R_{shunt}}$ (where $N$ is the ADC bit depth).</p>
-        </div>
-    </div>
+    </details>
 </div>
-
-<p class="p-4 text-xs text-themeMuted">Ideal unipolar shunt/amplifier scaling: Rshunt = Vshunt/Imax, gain = Vadc/Vshunt, shunt loss = Imax²R. ADC step size is full-scale/2ⁿ. Uses the ADC full-scale voltage as the target output; actual designs need output headroom. Offset, common-mode range, bandwidth, noise, tolerances and overload ratings are not modeled.</p><script>
+<script>
 (function(){
 
     function updateCSA() {
-        // Master recalculate from Vshunt max
         const Imax = parseFloat(document.getElementById('csa-imax').value);
         const Vadc = parseFloat(document.getElementById('csa-vadc').value);
         const Vshunt_max_mV = parseFloat(document.getElementById('csa-vshunt-max').value);
@@ -135,12 +93,9 @@
         if (Imax > 0 && Vadc > 0 && Vshunt_max_mV > 0) {
             const Vshunt_V = Vshunt_max_mV / 1000;
             const Rshunt_ohm = Vshunt_V / Imax;
-            
-            document.getElementById('csa-rshunt').value = (Rshunt_ohm * 1000).toFixed(2); // in mOhm
-            
+            document.getElementById('csa-rshunt').value = (Rshunt_ohm * 1000).toFixed(2);
             const Gain = Vadc / Vshunt_V;
             document.getElementById('csa-gain').value = Gain.toFixed(1);
-
             calcOutputs(Imax, Vadc, Rshunt_ohm, Gain);
         }
     }
@@ -157,10 +112,8 @@
             const Rshunt_ohm = Rshunt_mOhm / 1000;
             const Vshunt_V = Imax * Rshunt_ohm;
             document.getElementById('csa-vshunt-max').value = (Vshunt_V * 1000).toFixed(1);
-            
             const Gain = Vadc / Vshunt_V;
             document.getElementById('csa-gain').value = Gain.toFixed(1);
-
             calcOutputs(Imax, Vadc, Rshunt_ohm, Gain);
         }
     }
@@ -176,10 +129,8 @@
         if (Imax > 0 && Vadc > 0 && Gain > 0) {
             const Vshunt_V = Vadc / Gain;
             document.getElementById('csa-vshunt-max').value = (Vshunt_V * 1000).toFixed(1);
-            
             const Rshunt_ohm = Vshunt_V / Imax;
             document.getElementById('csa-rshunt').value = (Rshunt_ohm * 1000).toFixed(2);
-
             calcOutputs(Imax, Vadc, Rshunt_ohm, Gain);
         }
     }
@@ -187,15 +138,10 @@
     function calcOutputs(Imax, Vadc, Rshunt, Gain) {
         const Power = Imax * Imax * Rshunt;
         document.getElementById('csa-pd-val').innerText = Power.toFixed(3);
-
         const v_per_amp = Rshunt * Gain;
-        
-        // 10-bit resolution (mA/LSB)
         const lsb_10 = Vadc / 1024;
         const res_10_ma = (lsb_10 / v_per_amp) * 1000;
         document.getElementById('csa-res10-val').innerText = res_10_ma.toFixed(1);
-
-        // 12-bit resolution
         const lsb_12 = Vadc / 4096;
         const res_12_ma = (lsb_12 / v_per_amp) * 1000;
         document.getElementById('csa-res12-val').innerText = res_12_ma.toFixed(2);

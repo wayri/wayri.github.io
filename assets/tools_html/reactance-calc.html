@@ -1,114 +1,77 @@
-<div class="doc-container flex flex-col w-full h-full">
-    <div class="p-4 border-b border-themeBorder bg-themeBorder text-themeBg flex justify-between items-center" title="Reactance Calculator">
-        <div class="flex items-center gap-2"><i class="fa-solid fa-wave-square"></i><h3 class="font-bold font-mono">Reactance Calculator</h3></div>
-        <span class="whitespace-nowrap font-mono text-[10px] opacity-70">Capacitive (Xc) & Inductive (Xl)</span>
+<div class="doc-container calc-shell">
+    <div class="calc-header" title="Reactance Calculator">
+        <h3><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Capacitive &amp; Inductive Reactance</h3>
+        <span class="calc-badge">Xc · XL · LC resonance fr</span>
     </div>
-    
-    <div class="p-4 font-mono text-sm flex flex-col flex-grow overflow-y-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 h-full">
-            
-            <!-- Parameters -->
-            <div class="space-y-4 bg-themeContainer border border-themeBorder/30 p-4 shadow-inner">
-                <h4 class="text-xs font-bold text-themeMuted mb-2 border-b border-themeBorder/20 pb-1">COMPONENT VALUES</h4>
-                
-                <div>
-                    <div class="flex justify-between text-xs mb-1"><span class="whitespace-nowrap">Frequency (f)</span><span class="text-themeMuted">Hz</span></div>
-                    <div class="flex gap-2">
-                        <input type="number" id="react-f" class="w-full bg-themeBg border border-themeBorder p-1.5 text-themeText" value="1000" step="100" oninput="updateReactance()">
-                        <select id="react-f-unit" class="bg-themeBg border border-themeBorder p-1.5 text-xs outline-none" onchange="updateReactance()">
-                            <option value="1">Hz</option>
-                            <option value="1e3" selected>kHz</option>
-                            <option value="1e6">MHz</option>
-                            <option value="1e9">GHz</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <div class="pt-2">
-                    <div class="flex justify-between text-xs mb-1"><span class="whitespace-nowrap text-blue-400 font-bold">Capacitance (C)</span></div>
-                    <div class="flex gap-2">
-                        <input type="number" id="react-c" class="w-full bg-themeBg border border-themeBorder p-1.5 text-themeText" value="1" step="0.1" oninput="updateReactance()">
-                        <select id="react-c-unit" class="bg-themeBg border border-themeBorder p-1.5 text-xs outline-none" onchange="updateReactance()">
-                            <option value="1e-12">pF</option>
-                            <option value="1e-9">nF</option>
-                            <option value="1e-6" selected>μF</option>
-                            <option value="1e-3">mF</option>
-                            <option value="1">F</option>
-                        </select>
-                    </div>
-                </div>
 
-                <div class="pt-2 border-b border-themeBorder/20 pb-4">
-                    <div class="flex justify-between text-xs mb-1"><span class="whitespace-nowrap text-red-400 font-bold">Inductance (L)</span></div>
-                    <div class="flex gap-2">
-                        <input type="number" id="react-l" class="w-full bg-themeBg border border-themeBorder p-1.5 text-themeText" value="10" step="1" oninput="updateReactance()">
-                        <select id="react-l-unit" class="bg-themeBg border border-themeBorder p-1.5 text-xs outline-none" onchange="updateReactance()">
-                            <option value="1e-9">nH</option>
-                            <option value="1e-6" selected>μH</option>
-                            <option value="1e-3">mH</option>
-                            <option value="1">H</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <div class="flex items-center justify-between text-xs pt-2">
-                    <span class="text-themeMuted whitespace-nowrap">Resonant Frequency ($f_r$)</span>
-                    <span id="react-fr" class="font-bold text-themeAccent">0 Hz</span>
+    <div class="calc-workbench">
+        <div class="calc-inputs">
+            <p class="calc-section-label">Frequency &amp; L/C values</p>
+            <div class="calc-field">
+                <label for="react-f">Frequency (f)</label>
+                <div class="calc-input-group">
+                    <input type="number" id="react-f" value="1000" step="100" oninput="updateReactance()">
+                    <select id="react-f-unit" onchange="updateReactance()">
+                        <option value="1">Hz</option>
+                        <option value="1e3" selected>kHz</option>
+                        <option value="1e6">MHz</option>
+                        <option value="1e9">GHz</option>
+                    </select>
                 </div>
             </div>
 
-            <!-- Visualization & Results -->
-            <div class="flex flex-col gap-4">
-                
-                <!-- Results -->
-                <div class="flex flex-col gap-4 flex-grow">
-                    <!-- Xc Result -->
-                    <div class="bg-blue-900/10 border border-blue-500/30 p-4 flex flex-col justify-center relative overflow-hidden group hover:border-blue-500 transition-colors">
-                        <span class="text-[10px] text-blue-400 uppercase tracking-wider mb-2 font-bold whitespace-nowrap">Capacitive Reactance ($X_C$)</span>
-                        <div class="text-3xl font-bold text-themeText flex items-baseline gap-1">
-                            <span id="react-xc-val">0.00</span> <span id="react-xc-unit" class="text-sm text-blue-400">ohms</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Xl Result -->
-                    <div class="bg-red-900/10 border border-red-500/30 p-4 flex flex-col justify-center relative overflow-hidden group hover:border-red-500 transition-colors">
-                        <span class="text-[10px] text-red-400 uppercase tracking-wider mb-2 font-bold whitespace-nowrap">Inductive Reactance ($X_L$)</span>
-                        <div class="text-3xl font-bold text-themeText flex items-baseline gap-1">
-                            <span id="react-xl-val">0.00</span> <span id="react-xl-unit" class="text-sm text-red-400">ohms</span>
-                        </div>
-                    </div>
+            <div class="calc-field">
+                <label for="react-c">Capacitance (C)</label>
+                <div class="calc-input-group">
+                    <input type="number" id="react-c" value="1" step="0.1" oninput="updateReactance()">
+                    <select id="react-c-unit" onchange="updateReactance()">
+                        <option value="1e-12">pF</option>
+                        <option value="1e-9">nF</option>
+                        <option value="1e-6" selected>μF</option>
+                        <option value="1e-3">mF</option>
+                        <option value="1">F</option>
+                    </select>
                 </div>
+            </div>
 
-                <!-- Frequency Response Hint -->
-                <div class="w-full h-24 bg-themeBg border border-themeBorder/50 flex flex-col justify-center relative overflow-hidden text-[10px] text-themeMuted p-2">
-                    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-themeText to-transparent"></div>
-                    <div class="z-10 flex justify-between px-4 w-full border-b border-dashed border-themeMuted/50 mb-1">
-                        <span>Low Freq</span> <span>High Freq</span>
-                    </div>
-                    <div class="z-10 flex justify-between px-4 w-full">
-                        <span class="whitespace-nowrap text-blue-400">$X_C$ dominates (Open)</span> <span class="whitespace-nowrap text-red-400">$X_L$ dominates (Open)</span>
-                    </div>
+            <div class="calc-field">
+                <label for="react-l">Inductance (L)</label>
+                <div class="calc-input-group">
+                    <input type="number" id="react-l" value="10" step="1" oninput="updateReactance()">
+                    <select id="react-l-unit" onchange="updateReactance()">
+                        <option value="1e-9">nH</option>
+                        <option value="1e-6" selected>μH</option>
+                        <option value="1e-3">mH</option>
+                        <option value="1">H</option>
+                    </select>
                 </div>
+            </div>
+        </div>
 
+        <div class="calc-outputs">
+            <div class="calc-grid-2">
+                <div class="calc-kpi-card" style="border-left:3px solid #3b82f6">
+                    <span class="calc-kpi-label">Capacitive reactance (Xc)</span>
+                    <div class="calc-kpi-value"><span id="react-xc-val">0.00</span> <span id="react-xc-unit" class="calc-kpi-unit">ohms</span></div>
+                </div>
+                <div class="calc-kpi-card" style="border-left:3px solid #ef4444">
+                    <span class="calc-kpi-label">Inductive reactance (XL)</span>
+                    <div class="calc-kpi-value"><span id="react-xl-val">0.00</span> <span id="react-xl-unit" class="calc-kpi-unit">ohms</span></div>
+                </div>
+            </div>
+            <div class="calc-kpi-hero">
+                <span class="calc-kpi-label">LC Resonant frequency (Xc = XL)</span>
+                <div class="calc-kpi-value" id="react-fr">0 Hz</div>
             </div>
         </div>
     </div>
-    
-    <!-- Theory & Math Section -->
-    <div class="border-t border-themeBorder bg-themeContainer p-4 text-sm font-mono flex flex-col gap-2 mt-auto">
-        <div class="flex items-center justify-between cursor-pointer" onclick="document.getElementById('react-theory').classList.toggle('hidden')">
-            <h4 class="font-bold text-themeAccent"><i class="fa-solid fa-calculator mr-2"></i>Math & Theory</h4>
-            <i class="fa-solid fa-chevron-down text-themeMuted"></i>
+
+    <details class="calc-details">
+        <summary>Equations &amp; ideal lumped model</summary>
+        <div class="calc-details-body">
+            <p>X<sub>C</sub> = 1/(2πfC); X<sub>L</sub> = 2πfL; f<sub>r</sub> = 1/(2π√(LC)). Ideal lossless reactances; excludes capacitor ESR/ESL and inductor DCR/self-resonance.</p>
         </div>
-        <div id="react-theory" class="hidden text-themeMuted mt-2 space-y-2 text-xs">
-            <p><strong>Capacitive Reactance:</strong></p>
-            <p>$$ X_C = \frac{1}{2 \pi f C} $$</p>
-            <p><strong>Inductive Reactance:</strong></p>
-            <p>$$ X_L = 2 \pi f L $$</p>
-            <p><strong>LC Resonant Frequency:</strong> (Frequency where $X_C = X_L$)</p>
-            <p>$$ f_r = \frac{1}{2 \pi \sqrt{L C}} $$</p>
-        </div>
-    </div>
+    </details>
 </div>
 
 <script>
@@ -143,31 +106,13 @@
             ['react-xc-val', 'react-xc-unit', 'react-xl-val', 'react-xl-unit', 'react-fr'].forEach(id => document.getElementById(id).innerText = '—');
             return;
         }
-        let Xc = 0;
-        if(f > 0 && C > 0) {
-            Xc = 1 / (2 * Math.PI * f * C);
-        } else if (f === 0) {
-            Xc = Infinity;
-        }
+        let Xc = 1 / (2 * Math.PI * f * C);
+        let Xl = 2 * Math.PI * f * L;
+        let fr = 1 / (2 * Math.PI * Math.sqrt(L * C));
 
-        let Xl = 0;
-        if(f > 0 && L > 0) {
-            Xl = 2 * Math.PI * f * L;
-        }
-
-        let fr = 0;
-        if(L > 0 && C > 0) {
-            fr = 1 / (2 * Math.PI * Math.sqrt(L * C));
-        }
-
-        if(Xc === Infinity) {
-            document.getElementById('react-xc-val').innerText = "∞";
-            document.getElementById('react-xc-unit').innerText = "ohms";
-        } else {
-            const fXc = formatReactance(Xc);
-            document.getElementById('react-xc-val').innerText = fXc.v;
-            document.getElementById('react-xc-unit').innerText = fXc.u;
-        }
+        const fXc = formatReactance(Xc);
+        document.getElementById('react-xc-val').innerText = fXc.v;
+        document.getElementById('react-xc-unit').innerText = fXc.u;
 
         const fXl = formatReactance(Xl);
         document.getElementById('react-xl-val').innerText = fXl.v;
@@ -176,5 +121,6 @@
         document.getElementById('react-fr').innerText = formatFreq(fr);
     }
     
+    updateReactance();
     setTimeout(updateReactance, 100);
 </script>

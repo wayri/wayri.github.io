@@ -1,63 +1,50 @@
-<div class="doc-container flex flex-col w-full h-full">
-    <div class="p-4 border-b border-themeBorder bg-themeBorder text-themeBg flex justify-between items-center" title="SMD Resistor Code Decoder">
-        <div class="flex items-center gap-2"><i class="fa-solid fa-hashtag"></i><h3 class="font-bold font-mono">SMD Resistor Code</h3></div>
-        <span class="font-mono text-[10px] opacity-70">3-digit, 4-digit, EIA-96</span>
+<div class="doc-container calc-shell">
+    <div class="calc-header" title="SMD Resistor Code Decoder">
+        <h3><i class="fa-solid fa-hashtag" aria-hidden="true"></i> SMD Resistor Code Decoder</h3>
+        <span class="calc-badge">3-digit · 4-digit · R-decimal · EIA-96</span>
     </div>
-    
-    <div class="p-4 font-mono text-sm flex flex-col flex-grow items-center justify-center relative overflow-y-auto">
-        
-        <div class="w-full max-w-md space-y-6">
-            <!-- Visual Component -->
-            <div class="flex justify-center mb-8">
-                <div class="w-48 h-24 bg-[#1a1a1a] border-x-8 border-[#d4d4d4] rounded-sm shadow-xl flex items-center justify-center relative">
-                    <div class="absolute inset-0 shadow-[inset_0_0_20px_rgba(0,0,0,0.8)]"></div>
-                    <span id="smd-display" class="text-white text-3xl font-mono tracking-widest z-10 font-bold opacity-90 drop-shadow-md">103</span>
+
+    <div class="calc-workbench">
+        <div class="calc-inputs">
+            <div class="calc-label-row">
+                <label for="smd-input" class="calc-section-label">Package marking</label>
+                <span id="smd-type" class="calc-unit" style="color:var(--accent-color);font-weight:700">3-digit nominal code</span>
+            </div>
+            <input type="text" id="smd-input" value="103" placeholder="e.g. 4R7, 103, 1002, 01C" oninput="decodeSMD()" maxlength="4" style="text-align:center;font-size:1.15rem;letter-spacing:.18em;text-transform:uppercase">
+
+            <div class="calc-diagram-compact" style="min-height:58px">
+                <div style="width:128px;height:44px;background:#1a1a1a;border-left:7px solid #d4d4d4;border-right:7px solid #d4d4d4;border-radius:2px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 12px rgba(0,0,0,.75)">
+                    <span id="smd-display" style="color:#fff;font:700 1.25rem/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.15em">103</span>
                 </div>
             </div>
 
-            <!-- Input -->
-            <div class="bg-themeContainer border border-themeBorder p-4">
-                <div class="flex justify-between text-xs mb-2"><span>Enter SMD Code</span><span id="smd-type" class="text-themeAccent font-bold">3-Digit Standard</span></div>
-                <input type="text" id="smd-input" class="w-full bg-themeBg border border-themeBorder p-3 text-center text-xl text-themeText font-bold uppercase tracking-widest focus:border-themeAccent focus:outline-none transition-colors" value="103" placeholder="e.g. 4R7, 103, 01C" oninput="decodeSMD()" maxlength="4">
-            </div>
+            <div id="smd-error" class="hidden text-red-500 text-xs">Invalid SMD marking format.</div>
+        </div>
 
-            <!-- Results -->
-            <div class="grid grid-cols-2 gap-4">
-                <div class="bg-themeBorder/10 border border-themeBorder p-4 flex flex-col justify-center items-center text-center">
-                    <span class="text-[10px] text-themeMuted uppercase tracking-wider mb-1">Resistance</span>
-                    <div class="text-2xl font-bold text-themeText flex items-baseline gap-1">
-                        <span id="smd-res-val">10</span> <span id="smd-res-unit" class="text-sm text-themeAccent">kohms</span>
-                    </div>
-                </div>
-                <div class="bg-themeBorder/10 border border-themeBorder p-4 flex flex-col justify-center items-center text-center">
-                    <span class="text-[10px] text-themeMuted uppercase tracking-wider mb-1">Tolerance</span>
-                    <div class="text-2xl font-bold text-themeText flex items-baseline gap-1">
-                        <span id="smd-tol-val">Check datasheet</span>
-                    </div>
+        <div class="calc-outputs">
+            <div class="calc-kpi-hero">
+                <span class="calc-kpi-label">Decoded nominal resistance</span>
+                <div class="calc-kpi-value">
+                    <span id="smd-res-val">10000</span> <span id="smd-res-unit" class="calc-kpi-unit">ohms</span>
                 </div>
             </div>
-            
-            <div id="smd-error" class="hidden text-red-500 text-xs text-center p-2 bg-red-500/10 border border-red-500/30">
-                Invalid SMD Code Format
+            <div class="calc-kpi-card">
+                <span class="calc-kpi-label">Tolerance</span>
+                <div class="calc-kpi-value"><span id="smd-tol-val">Check datasheet</span></div>
+                <span class="calc-kpi-sub">Nominal package codes do not guarantee tolerance</span>
             </div>
         </div>
     </div>
-    
-    <!-- Theory Section -->
-    <div class="border-t border-themeBorder bg-themeContainer p-4 text-sm font-mono flex flex-col gap-2 mt-auto">
-        <div class="flex items-center justify-between cursor-pointer" onclick="document.getElementById('smd-theory').classList.toggle('hidden')">
-            <h4 class="font-bold text-themeAccent"><i class="fa-solid fa-calculator mr-2"></i>Standards</h4>
-            <i class="fa-solid fa-chevron-down text-themeMuted"></i>
+
+    <details class="calc-details">
+        <summary>Marking conventions &amp; decoding boundaries</summary>
+        <div class="calc-details-body">
+            <p><strong>3-Digit / 4-Digit:</strong> Leading digits are significant figures; final digit is 10<sup>x</sup> multiplier. <code>0</code>, <code>000</code>, <code>0000</code> indicate a zero-ohm jumper; <code>R</code> marks the decimal point (e.g. <code>4R7</code> = 4.7 Ω, <code>R047</code> = 0.047 Ω).</p>
+            <p><strong>EIA-96:</strong> Two-digit index (01–96) into the E96 table followed by multiplier letter (Z = 0.001, Y = 0.01, X = 0.1, A = 1, B = 10, C = 100, D = 10³, E = 10⁴, F = 10⁵). Vendor-specific non-standard markings can differ.</p>
         </div>
-        <div id="smd-theory" class="hidden text-themeMuted mt-2 space-y-2 text-xs">
-            <p><strong>3-Digit:</strong> First two digits are significant figures, third is multiplier ($10^x$). 'R' indicates decimal. Tolerance is not determined by this nominal code.</p>
-            <p><strong>4-Digit:</strong> First three digits are significant, fourth is multiplier. 'R' indicates decimal. Tolerance is not determined by this nominal code.</p>
-            <p><strong>EIA-96:</strong> Two digits (code for value from EIA-96 table) followed by a letter (multiplier). Check the part datasheet for tolerance.</p>
-        </div>
-    </div>
+    </details>
 </div>
-
-<p class="p-4 text-xs text-themeMuted">Decodes common nominal markings, not a component identification or tolerance guarantee. Vendor-specific markings can differ. EIA-96 multipliers supported here: Z, Y, X, A–F. Decimal R codes are treated as decimal notation; ambiguous aliases are intentionally not inferred.</p><script>
+<script>
 (function(){
 
     var eia96Vals=[100, 102, 105, 107, 110, 113, 115, 118, 121, 124, 127, 130, 133, 137, 140, 143, 147, 150, 154, 158, 162, 165, 169, 174, 178, 182, 187, 191, 196, 200, 205, 210, 215, 221, 226, 232, 237, 243, 249, 255, 261, 267, 274, 280, 287, 294, 301, 309, 316, 324, 332, 340, 348, 357, 365, 374, 383, 392, 402, 412, 422, 432, 442, 453, 464, 475, 487, 499, 511, 523, 536, 549, 562, 576, 590, 604, 619, 634, 649, 665, 681, 698, 715, 732, 750, 768, 787, 806, 825, 845, 866, 887, 909, 931, 953, 976];

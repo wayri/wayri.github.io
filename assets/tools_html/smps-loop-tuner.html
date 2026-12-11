@@ -1,27 +1,188 @@
-<div id="smps-output-network" class="doc-container w-full">
+<div id="smps-output-network" class="doc-container calc-shell w-full">
 <style>
-#smps-output-network { color:var(--text-color); font-size:14px; line-height:1.6; }
-#smps-output-network h3 { font-size:1.65rem; line-height:1.2; margin:0 0 .5rem; }
-#smps-output-network h4 { font-size:1.1rem; color:var(--accent-color); margin:0 0 1rem; }
-#smps-output-network p { margin:.75rem 0; }
-#smps-output-network .smps-card { border:1px solid var(--border-color); background:var(--container-bg); padding:1.25rem; margin:1rem 0; border-radius:4px; }
-#smps-output-network .smps-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:1rem; }
-#smps-output-network .smps-field { display:flex; flex-direction:column; gap:.3rem; color:var(--muted-text); font-size:.85rem; }
-#smps-output-network .smps-input { display:flex; align-items:center; gap:.5rem; color:var(--text-color); }
-#smps-output-network input[type=number] { width:100%; min-width:0; padding:.55rem; background:var(--input-bg); color:var(--text-color); border:1px solid var(--border-color); border-radius:3px; }
-#smps-output-network .smps-input > span { min-width:2.2rem; }
-#smps-output-network .smps-note { color:var(--muted-text); font-size:.875rem; }
-#smps-output-network .smps-results { padding:.75rem; margin:.75rem 0; background:color-mix(in srgb,var(--accent-color) 7%,var(--container-bg)); border-left:3px solid var(--accent-color); overflow-wrap:anywhere; }
-#smps-output-network .smps-values { display:grid; grid-template-columns:1fr 1fr; gap:.5rem 1rem; margin:0; }
-#smps-output-network dt { color:var(--muted-text); } #smps-output-network dd { margin:0; }
-#smps-output-network textarea { display:block; width:100%; min-height:150px; padding:.75rem; font:inherit; background:var(--input-bg); color:var(--text-color); border:1px solid var(--border-color); }
-#smps-output-network details > summary { cursor:pointer; color:var(--accent-color); min-height:44px; }
-#smps-output-network code { overflow-wrap:anywhere; }
-#smps-output-network a { color:var(--accent-color); text-decoration:underline; }
-#smps-output-network .smps-error { color:var(--text-color); border-left:3px solid #d26042; padding-left:.75rem; }
-@media(max-width:600px) { #smps-output-network .smps-values { grid-template-columns:1fr; } #smps-output-network dd { margin-bottom:.5rem; } #smps-output-network .smps-card { padding:.9rem; } }
+#smps-output-network { color:var(--text-color); container-type:inline-size; }
+#smps-output-network .smps-tabs { display:flex; flex-wrap:wrap; gap:.35rem; }
+#smps-output-network .smps-tab { padding:.25rem .55rem; border:1px solid color-mix(in srgb,var(--border-color) 70%,transparent); border-radius:3px; background:var(--bg-color); color:var(--text-color); font:600 .73rem/1.2 'JetBrains Mono',ui-monospace,monospace; cursor:pointer; }
+#smps-output-network .smps-tab[aria-pressed="true"] { border-color:var(--accent-color); color:var(--accent-color); background:color-mix(in srgb,var(--accent-color) 10%,var(--bg-color)); }
+#smps-output-network[data-smps-view="1"] [data-smps-pane]:not([data-smps-pane="1"]),
+#smps-output-network[data-smps-view="2"] [data-smps-pane]:not([data-smps-pane="2"]),
+#smps-output-network[data-smps-view="3"] [data-smps-pane]:not([data-smps-pane="3"]),
+#smps-output-network[data-smps-view="4"] [data-smps-pane]:not([data-smps-pane="4"]) { display:none; }
+#smps-output-network .smps-pane { border-bottom:1px solid color-mix(in srgb,var(--border-color) 45%,transparent); }
+#smps-output-network .smps-workbench { display:grid; grid-template-columns:minmax(260px,1fr) minmax(290px,1.18fr); gap:.85rem; padding:.75rem .85rem; align-items:start; }
+#smps-output-network .smps-left { display:flex; flex-direction:column; gap:.55rem; padding:.65rem .75rem; border:1px solid color-mix(in srgb,var(--border-color) 50%,transparent); border-radius:4px; background:color-mix(in srgb,var(--bg-color) 35%,var(--container-bg)); min-width:0; }
+#smps-output-network .smps-right { display:flex; flex-direction:column; gap:.5rem; position:sticky; top:.35rem; min-width:0; }
+#smps-output-network h4 { font:700 .8rem/1.3 'JetBrains Mono',ui-monospace,monospace; text-transform:uppercase; letter-spacing:.04em; color:var(--accent-color); margin:0; }
+#smps-output-network .smps-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem .55rem; }
+#smps-output-network .smps-fields-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.45rem; }
+#smps-output-network .smps-field { display:flex; flex-direction:column; gap:.18rem; color:var(--text-color); font-size:.76rem; min-width:0; }
+#smps-output-network .smps-input { display:flex; align-items:center; gap:.35rem; color:var(--text-color); }
+#smps-output-network .smps-input > span { font:600 .72rem/1 'JetBrains Mono',ui-monospace,monospace; color:var(--muted-text); white-space:nowrap; }
+#smps-output-network input[type=checkbox] { width:auto!important; min-height:auto!important; accent-color:var(--accent-color); }
+#smps-output-network .smps-note { color:var(--muted-text); font-size:.75rem; line-height:1.45; margin:0; }
+#smps-output-network .smps-results { padding:.55rem .7rem; background:color-mix(in srgb,var(--accent-color) 7%,var(--bg-color)); border:1px solid color-mix(in srgb,var(--accent-color) 35%,var(--border-color)); border-left:3px solid var(--accent-color); border-radius:4px; font-size:.8rem; overflow-wrap:anywhere; }
+#smps-output-network .smps-values { display:grid; grid-template-columns:minmax(130px,1fr) 1.35fr; gap:.3rem .75rem; margin:0; font-size:.79rem; }
+#smps-output-network dt { color:var(--muted-text); }
+#smps-output-network dd { margin:0; font-family:'JetBrains Mono',ui-monospace,monospace; font-weight:600; }
+#smps-output-network .smps-plot-box { padding:.4rem .5rem; border:1px solid color-mix(in srgb,var(--border-color) 55%,transparent); border-radius:4px; background:var(--bg-color); }
+#smps-output-network .smps-plot-box svg { max-height:175px; width:100%; height:auto; display:block; }
+#smps-output-network .smps-dual-plots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+#smps-output-network textarea { display:block; width:100%; min-height:92px; font:12px/1.45 ui-monospace,monospace; resize:vertical; }
+#smps-output-network .smps-error { color:var(--text-color); border-left:3px solid #d26042; padding:.3rem .65rem; font-size:.78rem; margin:0; }
+#smps-output-network .smps-error:empty { display:none; }
+@container(max-width:700px) { #smps-output-network .smps-workbench, #smps-output-network .smps-dual-plots { grid-template-columns:minmax(0,1fr); } #smps-output-network .smps-right { position:static; } }
+@media(max-width:767px) { #smps-output-network .smps-tab { min-height:40px; } }
+@media(max-width:520px) { #smps-output-network .smps-fields, #smps-output-network .smps-fields-3, #smps-output-network .smps-values { grid-template-columns:minmax(0,1fr); } }
 </style>
-<header><p class="text-themeAccent font-mono text-xs">POWER / CAPACITORS / FILTERS</p><h3>SMPS Output Network &amp; Loop Tuner</h3><p>Explore capacitor resonance, budget output capacitance, inspect a loaded LC filter, and adjust a measured loop response.</p><p class="smps-note">Explicit small-signal and ideal buck models. Use effective capacitance at operating voltage and temperature, measured or manufacturer ESR/ESL, and your regulator’s stability requirements. This tool does not identify a controller model from a load-step waveform.</p></header>
-<section class="smps-card"><h4>1. Capacitor self-resonance &amp; parallel banks</h4><div class="smps-fields"><label class="smps-field"><span>Effective C per capacitor</span><span class="smps-input"><input type="number" id="smps-c1" value="47" step="any"><span>µF</span></span></label><label class="smps-field"><span>ESR per capacitor</span><span class="smps-input"><input type="number" id="smps-r1" value="10" step="any"><span>mΩ</span></span></label><label class="smps-field"><span>ESL per capacitor</span><span class="smps-input"><input type="number" id="smps-e1" value="1" step="any"><span>nH</span></span></label><label class="smps-field"><span>Quantity, bank 1</span><span class="smps-input"><input type="number" id="smps-n1" value="2" step="1"><span>pcs</span></span></label></div><p><label><input type="checkbox" id="smps-bank2"> Add a second parallel bank</label></p><div class="smps-fields"><label class="smps-field"><span>Effective C per capacitor, bank 2</span><span class="smps-input"><input type="number" id="smps-c2" value="0.1" step="any"><span>µF</span></span></label><label class="smps-field"><span>ESR per capacitor, bank 2</span><span class="smps-input"><input type="number" id="smps-r2" value="30" step="any"><span>mΩ</span></span></label><label class="smps-field"><span>ESL per capacitor, bank 2</span><span class="smps-input"><input type="number" id="smps-e2" value="0.5" step="any"><span>nH</span></span></label><label class="smps-field"><span>Quantity, bank 2</span><span class="smps-input"><input type="number" id="smps-n2" value="1" step="1"><span>pcs</span></span></label></div><div class="smps-fields"><label class="smps-field"><span>Sweep start</span><span class="smps-input"><input type="number" id="smps-low" value="100" step="any"><span>Hz</span></span></label><label class="smps-field"><span>Sweep end</span><span class="smps-input"><input type="number" id="smps-high" value="100000000" step="any"><span>Hz</span></span></label></div><p class="smps-note">Each branch is ESR + jωESL + 1/(jωC); identical parts within a bank are parallel. Different banks combine as complex admittances. Quantities do not include common mounting or plane inductance. ESR/ESL must be positive; ideal lossless singularities are excluded.</p><div id="smps-bank-results" class="smps-results" aria-live="polite"></div><div id="smps-impedance-plot"></div><p id="smps-bank-peaks" class="smps-note"></p><p class="smps-note">Plot: |Z| in Ω on a logarithmic vertical axis. Local maxima can reveal anti-resonance between banks. Extrema use 501 log-spaced samples and can miss a narrow peak; narrow the sweep to inspect it. A lower ESR may make an anti-resonant peak worse.</p></section><section class="smps-card"><h4>2. Output-capacitor selection / ideal buck CCM</h4><div class="smps-fields"><label class="smps-field"><span>Input voltage</span><span class="smps-input"><input type="number" id="smps-vin" value="12" step="any"><span>V</span></span></label><label class="smps-field"><span>Output voltage</span><span class="smps-input"><input type="number" id="smps-vout" value="5" step="any"><span>V</span></span></label><label class="smps-field"><span>Buck inductor</span><span class="smps-input"><input type="number" id="smps-l" value="4.7" step="any"><span>µH</span></span></label><label class="smps-field"><span>Switching frequency</span><span class="smps-input"><input type="number" id="smps-fs" value="500" step="any"><span>kHz</span></span></label><label class="smps-field"><span>DC load</span><span class="smps-input"><input type="number" id="smps-load" value="3" step="any"><span>A</span></span></label><label class="smps-field"><span>Ripple target</span><span class="smps-input"><input type="number" id="smps-ripple" value="30" step="any"><span>mV p-p</span></span></label><label class="smps-field"><span>Load-current increase</span><span class="smps-input"><input type="number" id="smps-step" value="1" step="any"><span>A</span></span></label><label class="smps-field"><span>Current-deficit duration</span><span class="smps-input"><input type="number" id="smps-hold" value="10" step="any"><span>µs</span></span></label><label class="smps-field"><span>Load-step edge time</span><span class="smps-input"><input type="number" id="smps-edge" value="100" step="any"><span>ns</span></span></label><label class="smps-field"><span>Transient droop target</span><span class="smps-input"><input type="number" id="smps-droop" value="100" step="any"><span>mV</span></span></label></div><div id="smps-sizing-results" class="smps-results" aria-live="polite"></div><p class="smps-note">Ripple sizing assumes an ideal buck in continuous conduction, triangular ripple current and a lumped output capacitor below self-resonance. The ripple estimate adds C and ESR contributions as an engineering budget; it does not reconstruct their exact waveform. Capacitance is effective total C, not the nameplate value.</p><p class="smps-note">Transient budget assumes the capacitor supplies the entire specified load-current increase for the entered deficit duration: ΔV ≈ ΔI·t/C + ΔI·ESR + ESL·ΔI/t<sub>edge</sub>. This combines separate approximate contributions, not an exact transient simulation. The duration is an input assumption, not an inferred loop response. Mixed-bank ESR uses the low-frequency equivalent; ESL uses the high-frequency parallel limit. Shared routing inductance, ringing, load release, saturation and controller recovery are excluded.</p><details><summary>Equations &amp; selection checks</summary><p><code>D = Vout/Vin; ΔIL = Vout(1−D)/(L·fs); ΔVripple ≈ ΔIL/(8·fs·C) + ΔIL·ESR; IC,rms = ΔIL/√12</code></p><p>Required C is calculated after subtracting ESR (and for the transient, ESL) contributions from the voltage target. If no budget remains, more capacitance alone cannot meet that model’s target. Check capacitor ripple-current ratings, DC bias derating, operating voltage and controller-approved C/ESR ranges separately. Do not choose a part solely from the calculated minimum.</p></details></section><section class="smps-card"><h4>3. Loaded output LC filter &amp; damping</h4><div class="smps-fields"><label class="smps-field"><span>Filter inductance</span><span class="smps-input"><input type="number" id="smps-fl" value="1" step="any"><span>µH</span></span></label><label class="smps-field"><span>Source resistance + inductor DCR</span><span class="smps-input"><input type="number" id="smps-fr" value="0.1" step="any"><span>Ω</span></span></label><label class="smps-field"><span>Resistive load</span><span class="smps-input"><input type="number" id="smps-fload" value="5" step="any"><span>Ω</span></span></label></div><p><code>source → (Rseries + Lfilter) → output; output → capacitor bank ∥ Rload → return</code></p><div id="smps-filter-results" class="smps-results" aria-live="polite"></div><div id="smps-filter-plot"></div><div id="smps-filter-phase"></div><p class="smps-note">Plots: absolute voltage gain in dB and phase in degrees. H(f) = Zshunt / (Rseries + jωLfilter + Zshunt). This is the passive filter transfer from an ideal source, including the capacitor-bank RLC model above. Positive gain identifies modeled peaking. Increasing series resistance can damp the peak but increases DC loss. The nominal ideal LC frequency is only a reference, not the actual peak or −3 dB corner.</p><p class="smps-note">An extra output filter can interact with regulator feedback or a constant-power load. This resistive-load model does not determine converter-loop stability, nor include magnetic saturation, inductor self-resonance, distributed geometry or EMI compliance.</p></section><section class="smps-card"><h4>4. Measured-loop lead/lag adjustment</h4><p>Paste an open-loop return-ratio sweep using the negative-feedback convention (unity-gain crossing and phase approaching −180°). Enter strictly increasing frequency in Hz, gain in dB, and <strong>unwrapped</strong> phase in degrees. No header row. Comments begin with #.</p><div data-loop-input><label for="smps-loop-data">Measured loop sweep</label><textarea id="smps-loop-data" spellcheck="false" placeholder="# frequency_Hz, gain_dB, unwrapped_phase_deg"></textarea><div class="smps-fields"><label class="smps-field"><span>Gain adjustment</span><span class="smps-input"><input type="number" id="smps-loop-adjust" value="0" step="any"><span>dB</span></span></label><label class="smps-field"><span>Added lead/lag zero</span><span class="smps-input"><input type="number" id="smps-loop-zero" value="10000" step="any"><span>Hz</span></span></label><label class="smps-field"><span>Added lead/lag pole</span><span class="smps-input"><input type="number" id="smps-loop-pole" value="10000" step="any"><span>Hz</span></span></label></div></div><div id="smps-loop-error" class="smps-error" role="alert"></div><div id="smps-loop-results" class="smps-results" aria-live="polite"></div><div id="smps-loop-gain"></div><div id="smps-loop-phase"></div><p class="smps-note">Gray = supplied sweep; accent = adjusted model. The extra transfer is K(1+jf/fz)/(1+jf/fp), with K = 10^(gain_dB/20). Equal zero and pole leave the phase unchanged. A zero below the pole adds phase lead; a pole below the zero adds phase lag.</p><p class="smps-note">Crossovers are interpolated in log frequency between the supplied samples; PM = 180° + phase at each 0 dB crossing. No extrapolation, gain-margin claim, or stable/unstable verdict is generated. Multiple crossings, phase wrapping, sparse measurements, delays and right-half-plane poles/zeros require a complete loop/Nyquist review. This is a hypothetical transfer adjustment; actual compensator component values depend on the controller topology and must be remeasured.</p></section><p id="smps-error" class="smps-error" role="alert"></p><details class="smps-card"><summary>Engineering basis &amp; sources</summary><ul><li><a href="https://www.analog.com/en/resources/app-notes/buck-power-stage-design-equations.html" target="_blank" rel="noopener">Analog Devices — Buck power-stage equations</a>: ideal buck ripple and capacitor-current basis.</li><li><a href="https://www.ti.com/document-viewer/lit/html/SSZTAL7/GUID-3EDE487C-5BCB-45E3-8940-52FAA90331EA" target="_blank" rel="noopener">TI — Input/output capacitor considerations</a>: ripple and load-transient contributions.</li><li><a href="https://www.analog.com/media/en/training-seminars/tutorials/MT-101.pdf" target="_blank" rel="noopener">Analog Devices MT-101 — Decoupling techniques</a>: series RLC capacitor model and self-resonance.</li></ul><p class="smps-note">The loaded filter and lead/lag calculations follow complex impedance and transfer-function algebra shown here. Numerical checks cover analytic examples and invalid inputs; they do not establish agreement with your hardware.</p></details></div>
+
+<div class="calc-header">
+  <h3><i class="fa-solid fa-wave-square" aria-hidden="true"></i> SMPS Output Network &amp; Loop Tuner</h3>
+  <div class="smps-tabs" role="group" aria-label="SMPS calculator stages">
+    <button type="button" class="smps-tab" data-smps-tab="1" aria-pressed="true">1. Cap Bank Z(f)</button>
+    <button type="button" class="smps-tab" data-smps-tab="2" aria-pressed="false">2. Buck Sizing</button>
+    <button type="button" class="smps-tab" data-smps-tab="3" aria-pressed="false">3. LC Filter</button>
+    <button type="button" class="smps-tab" data-smps-tab="4" aria-pressed="false">4. Loop Tuner</button>
+    <button type="button" class="smps-tab" data-smps-tab="all" aria-pressed="false">All</button>
+  </div>
+</div>
+
+<p id="smps-error" class="smps-error" role="alert"></p>
+
+<section class="smps-pane" data-smps-pane="1">
+  <div class="smps-workbench">
+    <div class="smps-left">
+      <h4>1. Capacitor self-resonance &amp; parallel banks</h4>
+      <div class="smps-fields">
+        <label class="smps-field"><span>Effective C (bank 1)</span><span class="smps-input"><input type="number" id="smps-c1" value="47" step="any"><span>µF</span></span></label>
+        <label class="smps-field"><span>ESR per cap</span><span class="smps-input"><input type="number" id="smps-r1" value="10" step="any"><span>mΩ</span></span></label>
+        <label class="smps-field"><span>ESL per cap</span><span class="smps-input"><input type="number" id="smps-e1" value="1" step="any"><span>nH</span></span></label>
+        <label class="smps-field"><span>Quantity (bank 1)</span><span class="smps-input"><input type="number" id="smps-n1" value="2" step="1"><span>pcs</span></span></label>
+      </div>
+      <details class="calc-advanced">
+        <summary>Advanced · Parallel Bank 2 &amp; sweep span</summary>
+        <div class="calc-advanced-body">
+          <label style="display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem"><input type="checkbox" id="smps-bank2"> Enable second parallel bank</label>
+          <div class="smps-fields">
+            <label class="smps-field"><span>Effective C (bank 2)</span><span class="smps-input"><input type="number" id="smps-c2" value="0.1" step="any"><span>µF</span></span></label>
+            <label class="smps-field"><span>ESR (bank 2)</span><span class="smps-input"><input type="number" id="smps-r2" value="30" step="any"><span>mΩ</span></span></label>
+            <label class="smps-field"><span>ESL (bank 2)</span><span class="smps-input"><input type="number" id="smps-e2" value="0.5" step="any"><span>nH</span></span></label>
+            <label class="smps-field"><span>Quantity (bank 2)</span><span class="smps-input"><input type="number" id="smps-n2" value="1" step="1"><span>pcs</span></span></label>
+            <label class="smps-field"><span>Sweep start</span><span class="smps-input"><input type="number" id="smps-low" value="100" step="any"><span>Hz</span></span></label>
+            <label class="smps-field"><span>Sweep end</span><span class="smps-input"><input type="number" id="smps-high" value="100000000" step="any"><span>Hz</span></span></label>
+          </div>
+          <p class="smps-note">Branch Z = ESR + jωESL + 1/(jωC); excludes shared plane/via mounting inductance.</p>
+        </div>
+      </details>
+    </div>
+    <div class="smps-right">
+      <div id="smps-bank-results" class="smps-results" aria-live="polite"></div>
+      <div id="smps-impedance-plot" class="smps-plot-box"></div>
+      <p id="smps-bank-peaks" class="smps-note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="smps-pane" data-smps-pane="2">
+  <div class="smps-workbench">
+    <div class="smps-left">
+      <h4>2. Output-capacitor selection / ideal buck CCM</h4>
+      <div class="smps-fields">
+        <label class="smps-field"><span>Input voltage Vin</span><span class="smps-input"><input type="number" id="smps-vin" value="12" step="any"><span>V</span></span></label>
+        <label class="smps-field"><span>Output voltage Vout</span><span class="smps-input"><input type="number" id="smps-vout" value="5" step="any"><span>V</span></span></label>
+        <label class="smps-field"><span>Buck inductor L</span><span class="smps-input"><input type="number" id="smps-l" value="4.7" step="any"><span>µH</span></span></label>
+        <label class="smps-field"><span>Switching freq fs</span><span class="smps-input"><input type="number" id="smps-fs" value="500" step="any"><span>kHz</span></span></label>
+        <label class="smps-field"><span>DC load</span><span class="smps-input"><input type="number" id="smps-load" value="3" step="any"><span>A</span></span></label>
+        <label class="smps-field"><span>Ripple target</span><span class="smps-input"><input type="number" id="smps-ripple" value="30" step="any"><span>mVpp</span></span></label>
+      </div>
+      <details class="calc-advanced">
+        <summary>Advanced · Load-step transient droop budget</summary>
+        <div class="calc-advanced-body">
+          <div class="smps-fields">
+            <label class="smps-field"><span>Load step ΔI</span><span class="smps-input"><input type="number" id="smps-step" value="1" step="any"><span>A</span></span></label>
+            <label class="smps-field"><span>Deficit duration</span><span class="smps-input"><input type="number" id="smps-hold" value="10" step="any"><span>µs</span></span></label>
+            <label class="smps-field"><span>Step edge time</span><span class="smps-input"><input type="number" id="smps-edge" value="100" step="any"><span>ns</span></span></label>
+            <label class="smps-field"><span>Droop target</span><span class="smps-input"><input type="number" id="smps-droop" value="100" step="any"><span>mV</span></span></label>
+          </div>
+          <p class="smps-note">ΔV ≈ ΔI·t/C + ΔI·ESR + ESL·ΔI/t<sub>edge</sub> (uses Bank 1/2 effective C, ESR &amp; ESL).</p>
+        </div>
+      </details>
+    </div>
+    <div class="smps-right">
+      <div id="smps-sizing-results" class="smps-results" aria-live="polite"></div>
+      <p class="smps-note">Ideal CCM buck budget below SRF: <code>D = Vout/Vin; ΔIL = Vout(1−D)/(L·fs); ΔV ≈ ΔIL/(8·fs·C) + ΔIL·ESR</code>. Verify DC-bias derating and RMS ripple rating separately.</p>
+    </div>
+  </div>
+</section>
+
+<section class="smps-pane" data-smps-pane="3">
+  <div class="smps-workbench">
+    <div class="smps-left">
+      <h4>3. Loaded output LC filter &amp; damping</h4>
+      <div class="smps-fields-3">
+        <label class="smps-field"><span>Filter L</span><span class="smps-input"><input type="number" id="smps-fl" value="1" step="any"><span>µH</span></span></label>
+        <label class="smps-field"><span>Rs + DCR</span><span class="smps-input"><input type="number" id="smps-fr" value="0.1" step="any"><span>Ω</span></span></label>
+        <label class="smps-field"><span>Rload</span><span class="smps-input"><input type="number" id="smps-fload" value="5" step="any"><span>Ω</span></span></label>
+      </div>
+      <p class="smps-note"><code>source → (Rseries + Lfilter) → cap bank ∥ Rload</code></p>
+      <p class="smps-note">Passive transfer H(f) = Zshunt / (Rseries + jωL + Zshunt) using the active capacitor bank. Resistive load model; verify regulator feedback &amp; constant-power-load stability separately.</p>
+    </div>
+    <div class="smps-right">
+      <div id="smps-filter-results" class="smps-results" aria-live="polite"></div>
+      <div class="smps-dual-plots">
+        <div id="smps-filter-plot" class="smps-plot-box"></div>
+        <div id="smps-filter-phase" class="smps-plot-box"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="smps-pane" data-smps-pane="4">
+  <div class="smps-workbench">
+    <div class="smps-left" data-loop-input>
+      <h4>4. Measured-loop lead/lag adjustment</h4>
+      <label class="smps-field" for="smps-loop-data"><span>Open-loop sweep (Hz, gain dB, unwrapped phase deg)</span></label>
+      <textarea id="smps-loop-data" spellcheck="false" placeholder="# frequency_Hz, gain_dB, unwrapped_phase_deg"></textarea>
+      <div class="smps-fields-3">
+        <label class="smps-field"><span>Gain adj.</span><span class="smps-input"><input type="number" id="smps-loop-adjust" value="0" step="any"><span>dB</span></span></label>
+        <label class="smps-field"><span>Lead/lag fz</span><span class="smps-input"><input type="number" id="smps-loop-zero" value="10000" step="any"><span>Hz</span></span></label>
+        <label class="smps-field"><span>Lead/lag fp</span><span class="smps-input"><input type="number" id="smps-loop-pole" value="10000" step="any"><span>Hz</span></span></label>
+      </div>
+      <p class="smps-note">Applies K(1 + jf/fz)/(1 + jf/fp) to strictly increasing measured frequencies (negative-feedback return ratio; comments start with #).</p>
+    </div>
+    <div class="smps-right">
+      <div id="smps-loop-error" class="smps-error" role="alert"></div>
+      <div id="smps-loop-results" class="smps-results" aria-live="polite"></div>
+      <div class="smps-dual-plots">
+        <div id="smps-loop-gain" class="smps-plot-box"></div>
+        <div id="smps-loop-phase" class="smps-plot-box"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<details class="calc-details">
+  <summary>Engineering basis, model boundaries &amp; primary sources</summary>
+  <div class="calc-details-body">
+    <p>Explicit small-signal RLC, ideal CCM buck budget and hypothetical lead/lag transfer models. Use effective capacitance under DC bias/temperature and measured ESR/ESL; this tool does not infer controller models from transient waveforms or certify closed-loop Nyquist stability.</p>
+    <p><a href="https://www.analog.com/en/resources/app-notes/buck-power-stage-design-equations.html" target="_blank" rel="noopener">ADI Buck Power-Stage Equations</a> · <a href="https://www.ti.com/document-viewer/lit/html/SSZTAL7/GUID-3EDE487C-5BCB-45E3-8940-52FAA90331EA" target="_blank" rel="noopener">TI Capacitor Ripple &amp; Transient Sizing</a> · <a href="https://www.analog.com/media/en/training-seminars/tutorials/MT-101.pdf" target="_blank" rel="noopener">ADI MT-101 Decoupling RLC</a>.</p>
+  </div>
+</details>
+</div>
 <script src="/assets/js/smps-design-tools.js?v=1"></script>
-<script>window.SMPSDesignTools.mount(document.getElementById('smps-output-network'));</script>
+<script>
+(function(){
+  var root = document.getElementById('smps-output-network');
+  if (!root) return;
+  window.SMPSDesignTools.mount(root);
+  root.setAttribute('data-smps-view', '1');
+  var tabs = root.querySelectorAll('[data-smps-tab]');
+  tabs.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var v = btn.getAttribute('data-smps-tab');
+      if (v === 'all') root.removeAttribute('data-smps-view');
+      else root.setAttribute('data-smps-view', v);
+      tabs.forEach(function(b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    });
+  });
+})();
+</script>

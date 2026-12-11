@@ -1,22 +1,31 @@
-.battery-analysis-tool { font:15px/1.65 system-ui,sans-serif; }
-.battery-analysis-tool .battery-card { padding:1.25rem; margin:1.2rem 0; border:1px solid var(--border-color); border-radius:4px; background:var(--container-bg); }
-.battery-analysis-tool .battery-card h3 { margin-top:0; }
-.battery-analysis-tool :is(select,textarea) { width:100%; min-width:0; padding:.6rem; color:var(--text-color); background:var(--input-bg); border:1px solid var(--border-color); font:inherit; }
-.battery-analysis-tool textarea { font:13px/1.55 ui-monospace,monospace; resize:vertical; display:block; }
-.battery-analysis-tool small { display:block; font-size:.8rem; color:var(--muted-text); line-height:1.5; }
-.battery-editor-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem; }
-.battery-editor-grid label { min-width:0; }
-.battery-actions { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:1rem 0; }
-.battery-analysis-tool button { padding:.6rem .85rem; min-height:44px; border:1px solid var(--accent-color); color:var(--accent-color); background:var(--container-bg); cursor:pointer; }
+.battery-analysis-tool { font:13.5px/1.5 system-ui,sans-serif; max-width:none; margin:0; }
+.battery-analysis-tool .battery-workbench { display:grid; grid-template-columns:minmax(290px,1.05fr) minmax(300px,1.15fr); gap:.75rem; padding:.6rem .75rem; align-items:start; }
+.battery-analysis-tool .battery-col { display:flex; flex-direction:column; gap:.45rem; min-width:0; }
+.battery-analysis-tool .battery-results-sticky { position:sticky; top:.35rem; }
+.battery-analysis-tool .battery-card { padding:.55rem .65rem; margin:0; border:1px solid color-mix(in srgb,var(--border-color) 60%,transparent); border-radius:4px; background:color-mix(in srgb,var(--bg-color) 35%,var(--container-bg)); }
+.battery-analysis-tool .battery-card h4 { margin:0 0 .35rem; font:700 .74rem/1.25 'JetBrains Mono',ui-monospace,monospace; letter-spacing:.03em; color:var(--accent-color); }
+.battery-analysis-tool .reference-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr)); gap:.35rem .45rem; padding:.2rem 0; }
+.battery-analysis-tool .reference-fields label { display:flex; flex-direction:column; gap:.15rem; font-size:.72rem; }
+.battery-analysis-tool :is(input,select,textarea) { width:100%; min-width:0; padding:.28rem .42rem; min-height:1.95rem!important; color:var(--text-color); background:var(--input-bg); border:1px solid color-mix(in srgb,var(--border-color) 65%,transparent); border-radius:3px; font:600 .8rem/1.25 'JetBrains Mono',ui-monospace,monospace; }
+.battery-analysis-tool textarea { font:12px/1.45 ui-monospace,monospace; resize:vertical; display:block; }
+.battery-analysis-tool small { display:block; font-size:.74rem; color:var(--muted-text); line-height:1.4; margin-top:.2rem; }
+.battery-editor-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
+.battery-editor-grid label { min-width:0; font-size:.76rem; }
+.battery-actions { display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; margin:.35rem 0 0; }
+.battery-analysis-tool button { padding:.28rem .55rem; min-height:30px; border:1px solid var(--accent-color); border-radius:3px; color:var(--accent-color); background:var(--container-bg); font-size:.75rem; cursor:pointer; }
 .battery-analysis-tool #ba-run { background:var(--accent-color); color:var(--bg-color); font-weight:700; }
 .battery-analysis-tool button:disabled { opacity:.5; cursor:default; }
-.battery-analysis-tool .battery-source-label { display:block; margin:1rem 0; }
-.battery-analysis-tool .battery-error { border-left:3px solid #b95435; padding-left:.8rem; overflow-wrap:anywhere; }
+.battery-analysis-tool .battery-source-label { display:block; margin:.2rem 0; font-size:.73rem; }
+.battery-analysis-tool .reference-note { margin:.25rem 0; padding:.35rem .55rem; font-size:.75rem; line-height:1.4; }
+.battery-analysis-tool .reference-source { margin:.2rem 0; font-size:.72rem; color:var(--muted-text); line-height:1.4; }
+.battery-analysis-tool .battery-error { border-left:3px solid #b95435; padding-left:.6rem; font-size:.75rem; margin:.25rem 0; overflow-wrap:anywhere; }
 .battery-analysis-tool .battery-error:empty { display:none; }
-.battery-analysis-tool .battery-plot { width:100%; min-height:180px; }
-.battery-analysis-tool .battery-plot svg { width:100%; height:auto; display:block; touch-action:pan-y; }
-.battery-analysis-tool summary { min-height:44px; cursor:pointer; color:var(--accent-color); font-weight:600; }
-.battery-analysis-tool .battery-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:.6rem 1rem; margin:1rem 0; }
-.battery-analysis-tool .battery-metrics strong { display:block; font-size:1.25rem; color:var(--accent-color); }
-.battery-analysis-tool .battery-metrics span { color:var(--muted-text); font-size:.8rem; }
-@media(max-width:650px) { .battery-editor-grid { grid-template-columns:minmax(0,1fr); } .battery-analysis-tool .battery-card { padding:.8rem; } .battery-analysis-tool .battery-actions > label { width:100%; } }
+.battery-analysis-tool .battery-plot { width:100%; min-height:155px; }
+.battery-analysis-tool .battery-plot svg { width:100%; max-height:205px; height:auto; display:block; touch-action:pan-y; }
+.battery-analysis-tool summary { cursor:pointer; color:var(--accent-color); font-weight:600; font-size:.75rem; }
+.battery-analysis-tool .battery-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.3rem .5rem; margin:.35rem 0; }
+.battery-analysis-tool .battery-metrics strong { display:block; font-size:.92rem; color:var(--accent-color); }
+.battery-analysis-tool .battery-metrics span { color:var(--muted-text); font-size:.69rem; line-height:1.2; display:block; }
+@container (max-width:720px) { .battery-analysis-tool .battery-workbench { grid-template-columns:minmax(0,1fr); } .battery-analysis-tool .battery-results-sticky { position:static; } }
+@media(max-width:767px) { .battery-analysis-tool button, .battery-analysis-tool summary { min-height:44px; } }
+@media(max-width:650px) { .battery-editor-grid { grid-template-columns:minmax(0,1fr); } .battery-analysis-tool .battery-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .battery-analysis-tool .battery-actions > label { width:100%; } }

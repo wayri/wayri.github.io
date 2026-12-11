@@ -115,12 +115,12 @@
             let ymin = Math.min(...ys), ymax = Math.max(...ys);
             if (ymin === ymax) { ymin--; ymax++; }
             const xmin = Math.min(...xs), xmax = Math.max(...xs);
-            const px = f => pad + (Math.log10(f) - xmin) / (xmax - xmin) * (w - pad - 16);
+            const px = f => pad + (Math.log10(f) - xmin) / (xmax - xmin) * (w - pad - 34);
             const py = y => h - pad - ((logY ? Math.log10(y) : y) - ymin) / (ymax - ymin) * (h - pad - 16);
             let svg = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}" style="width:100%;height:auto;display:block"><title>${title}</title>`;
             for (let i = 0; i <= 4; i++) {
                 const y = ymin + (ymax - ymin) * i / 4, yy = h - pad - i / 4 * (h - pad - 16);
-                svg += `<path d="M${pad},${yy}H${w - 16}" stroke="currentColor" opacity=".15"/><text x="${pad - 5}" y="${yy + 4}" fill="currentColor" font-size="11" text-anchor="end">${Number((logY ? 10 ** y : y).toPrecision(3))}</text>`;
+                svg += `<path d="M${pad},${yy}H${w - 34}" stroke="currentColor" opacity=".15"/><text x="${pad - 5}" y="${yy + 4}" fill="currentColor" font-size="11" text-anchor="end">${Number((logY ? 10 ** y : y).toPrecision(3))}</text>`;
             }
             for (let x = Math.ceil(xmin); x <= xmax; x++) svg += `<text x="${px(10 ** x)}" y="${h - 26}" fill="currentColor" font-size="11" text-anchor="middle">${fmt(10 ** x, '')}</text>`;
             for (const s of series) svg += `<path d="${s.points.map((p, i) => `${i ? 'L' : 'M'}${px(p.f).toFixed(2)},${py(p.y).toFixed(2)}`).join(' ')}" fill="none" stroke="${s.color}" stroke-width="2"/>`;

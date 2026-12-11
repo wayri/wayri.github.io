@@ -1,5 +1,5 @@
 // Service Worker for Full Offline Engineering Suite Hosting
-const CACHE_NAME = 'eng-tools-suite-v5';
+const CACHE_NAME = 'eng-tools-suite-v6';
 
 const PRECACHE_URLS = [
     '/',

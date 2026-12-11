@@ -1,4 +1,41 @@
-<div id="tool-battery-life-estimator" class="doc-container flex flex-col"><div class="p-4 border-b border-themeBorder bg-themeBorder text-themeBg"><h3 class="font-bold font-mono">Battery Runtime Estimate</h3></div><div class="p-4 space-y-4"><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><label class="flex flex-col gap-1 text-sm">Usable capacity (mAh)<input id="life-cap" type="number" value="2000" step="any" class="border border-themeBorder p-2 bg-themeBg text-themeText" oninput="updateRuntime()"></label><label class="flex flex-col gap-1 text-sm">Active current (mA)<input id="life-active" type="number" value="100" step="any" class="border border-themeBorder p-2 bg-themeBg text-themeText" oninput="updateRuntime()"></label><label class="flex flex-col gap-1 text-sm">Sleep current (mA)<input id="life-sleep" type="number" value="0.1" step="any" class="border border-themeBorder p-2 bg-themeBg text-themeText" oninput="updateRuntime()"></label><label class="flex flex-col gap-1 text-sm">Active duty cycle (%)<input id="life-duty" type="number" value="10" step="any" class="border border-themeBorder p-2 bg-themeBg text-themeText" oninput="updateRuntime()"></label></div><p id="basic-error" role="status" class="text-sm text-themeMuted"></p><div class="grid grid-cols-1 md:grid-cols-2 gap-3"><div class="border border-themeBorder/30 p-3"><span class="text-themeMuted text-xs">Average current</span><div id="life-mean" class="text-lg text-themeAccent font-bold">—</div></div><div class="border border-themeBorder/30 p-3"><span class="text-themeMuted text-xs">Estimated runtime</span><div id="life-hours" class="text-lg text-themeAccent font-bold">—</div></div></div><div class="border-t border-themeBorder/30 pt-4 text-sm text-themeMuted leading-relaxed"><p>Iavg = Iactive·d + Isleep·(1−d); runtime = usable capacity/Iavg. Enter a capacity appropriate to load, temperature, age and cutoff. Constant-current estimate only: no discharge curve, self-discharge, aging prediction or battery safety assessment. Converter losses must already be reflected in battery current.</p></div></div></div><script>
+<div id="tool-battery-life-estimator" class="doc-container calc-shell">
+    <div class="calc-header">
+        <h3><i class="fa-solid fa-battery-three-quarters" aria-hidden="true"></i> Battery Runtime Estimate</h3>
+        <span class="calc-badge">Duty-weighted average current arithmetic</span>
+    </div>
+
+    <div class="calc-workbench">
+        <div class="calc-inputs">
+            <p class="calc-section-label">Capacity &amp; active/sleep currents</p>
+            <div class="calc-grid-2">
+                <label class="calc-field"><span>Usable capacity <span class="calc-unit">mAh</span></span><input id="life-cap" type="number" value="2000" step="any" oninput="updateRuntime()"></label>
+                <label class="calc-field"><span>Active duty <span class="calc-unit">%</span></span><input id="life-duty" type="number" value="10" step="any" oninput="updateRuntime()"></label>
+                <label class="calc-field"><span>Active current <span class="calc-unit">mA</span></span><input id="life-active" type="number" value="100" step="any" oninput="updateRuntime()"></label>
+                <label class="calc-field"><span>Sleep current <span class="calc-unit">mA</span></span><input id="life-sleep" type="number" value="0.1" step="any" oninput="updateRuntime()"></label>
+            </div>
+            <p id="basic-error" role="status" class="calc-status"></p>
+        </div>
+
+        <div class="calc-outputs">
+            <div class="calc-kpi-hero">
+                <span class="calc-kpi-label">Estimated runtime</span>
+                <div id="life-hours" class="calc-kpi-value">—</div>
+            </div>
+            <div class="calc-kpi-card">
+                <span class="calc-kpi-label">Duty-weighted average current</span>
+                <div id="life-mean" class="calc-kpi-value">—</div>
+            </div>
+        </div>
+    </div>
+
+    <details class="calc-details">
+        <summary>Equations &amp; model limits</summary>
+        <div class="calc-details-body">
+            <p>I<sub>avg</sub> = I<sub>active</sub>·d + I<sub>sleep</sub>·(1 − d); Runtime = Q<sub>usable</sub> / I<sub>avg</sub>. Constant-current arithmetic only (include converter efficiency in currents; excludes OCV sag, Peukert effect, self-discharge and temperature derating — use Battery Life &amp; Voltage Profiles for discharge curves).</p>
+        </div>
+    </details>
+</div>
+<script>
 (function(){
 
 function updateRuntime(){const ids=['life-cap','life-active','life-sleep','life-duty']; const raw=ids.map(id=>document.getElementById(id).value);const [cap,a,s,d]=raw.map(Number);let mean=a*d/100+s*(1-d/100);const valid=raw.every(x=>x.trim()!=='')&&[cap,a,s,d,mean].every(Number.isFinite)&&cap>0&&a>=0&&s>=0&&d>=0&&d<=100&&mean>0;document.getElementById('life-mean').innerText=valid?mean.toPrecision(6)+' mA':'—';document.getElementById('life-hours').innerText=valid?(cap/mean).toPrecision(6)+' h':'—';document.getElementById('basic-error').innerText=valid?'':'Use positive capacity, nonnegative currents, 0–100% duty and a nonzero mean current.';}

@@ -1,4 +1,70 @@
-<div id="tool-resistor-divider" class="doc-container flex flex-col"><div class="p-4 border-b border-themeBorder bg-themeBorder text-themeBg"><h3 class="font-bold font-mono">Resistor Divider</h3></div><div class="p-4 space-y-4"><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><label class="flex flex-col gap-1 text-sm">Input voltage (V)<input id="div-vin" type="number" value="12" step="any" class="border border-themeBorder p-2 bg-themeBg text-themeText" oninput="updateDivider()"></label><label class="flex flex-col gap-1 text-sm">Upper resistor R1 (ohm)<input id="div-r1" type="number" value="10000" step="any" class="border border-themeBorder p-2 bg-themeBg text-themeText" oninput="updateDivider()"></label><label class="flex flex-col gap-1 text-sm">Lower resistor R2 (ohm)<input id="div-r2" type="number" value="4700" step="any" class="border border-themeBorder p-2 bg-themeBg text-themeText" oninput="updateDivider()"></label><label class="flex flex-col gap-1 text-sm">Load resistance (ohm; 0 = open circuit)<input id="div-load" type="number" value="0" step="any" class="border border-themeBorder p-2 bg-themeBg text-themeText" oninput="updateDivider()"></label></div><p id="basic-error" role="status" class="text-sm text-themeMuted"></p><div class="grid grid-cols-1 md:grid-cols-2 gap-3"><div class="border border-themeBorder/30 p-3"><span class="text-themeMuted text-xs">Output voltage</span><div id="div-vout" class="text-lg text-themeAccent font-bold">—</div></div><div class="border border-themeBorder/30 p-3"><span class="text-themeMuted text-xs">Source current</span><div id="div-current" class="text-lg text-themeAccent font-bold">—</div></div><div class="border border-themeBorder/30 p-3"><span class="text-themeMuted text-xs">Upper resistor dissipation</span><div id="div-p1" class="text-lg text-themeAccent font-bold">—</div></div><div class="border border-themeBorder/30 p-3"><span class="text-themeMuted text-xs">Lower resistor dissipation</span><div id="div-p2" class="text-lg text-themeAccent font-bold">—</div></div></div><div class="border-t border-themeBorder/30 pt-4 text-sm text-themeMuted leading-relaxed"><p>Rlow = R2 in parallel with the load; Vout = Vin × Rlow/(R1 + Rlow). With no load, Rlow = R2. Dissipation is I²R. This is a linear DC model; resistor tolerances, voltage ratings and temperature effects are not included. Choose component ratings from their datasheets.</p></div></div></div><script>
+<div id="tool-resistor-divider" class="doc-container calc-shell">
+    <div class="calc-header">
+        <h3><i class="fa-solid fa-sliders" aria-hidden="true"></i> Resistor Divider</h3>
+        <span class="calc-badge">Unloaded &amp; loaded DC divider + I²R dissipation</span>
+    </div>
+
+    <div class="calc-workbench">
+        <div class="calc-inputs">
+            <p class="calc-section-label">Divider network</p>
+            <div class="calc-field">
+                <label for="div-vin">Input voltage (Vin) <span class="calc-unit">V</span></label>
+                <input id="div-vin" type="number" value="12" step="any" oninput="updateDivider()">
+            </div>
+            <div class="calc-grid-2">
+                <div class="calc-field">
+                    <label for="div-r1">Upper R1 <span class="calc-unit">Ω</span></label>
+                    <input id="div-r1" type="number" value="10000" step="any" oninput="updateDivider()">
+                </div>
+                <div class="calc-field">
+                    <label for="div-r2">Lower R2 <span class="calc-unit">Ω</span></label>
+                    <input id="div-r2" type="number" value="4700" step="any" oninput="updateDivider()">
+                </div>
+            </div>
+
+            <details class="calc-advanced">
+                <summary>Advanced · Output load resistance</summary>
+                <div class="calc-advanced-body">
+                    <div class="calc-field">
+                        <label for="div-load">Load resistance (0 = open circuit) <span class="calc-unit">Ω</span></label>
+                        <input id="div-load" type="number" value="0" step="any" oninput="updateDivider()">
+                    </div>
+                </div>
+            </details>
+
+            <p id="basic-error" role="status" class="calc-status"></p>
+        </div>
+
+        <div class="calc-outputs">
+            <div class="calc-kpi-hero">
+                <span class="calc-kpi-label">Output voltage (Vout)</span>
+                <div id="div-vout" class="calc-kpi-value">—</div>
+            </div>
+            <div class="calc-grid-3">
+                <div class="calc-kpi-card">
+                    <span class="calc-kpi-label">Source current</span>
+                    <div id="div-current" class="calc-kpi-value">—</div>
+                </div>
+                <div class="calc-kpi-card">
+                    <span class="calc-kpi-label">Upper R1 power</span>
+                    <div id="div-p1" class="calc-kpi-value">—</div>
+                </div>
+                <div class="calc-kpi-card">
+                    <span class="calc-kpi-label">Lower R2 power</span>
+                    <div id="div-p2" class="calc-kpi-value">—</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <details class="calc-details">
+        <summary>Equations &amp; DC model limits</summary>
+        <div class="calc-details-body">
+            <p>R<sub>low</sub> = R2 ∥ R<sub>load</sub> (or R2 when open); V<sub>out</sub> = V<sub>in</sub>·R<sub>low</sub>/(R1 + R<sub>low</sub>); P<sub>R1</sub> = I²·R1; P<sub>R2</sub> = V<sub>out</sub>²/R2. Linear DC model; excludes resistor tolerances, voltage ratings and thermal derating.</p>
+        </div>
+    </details>
+</div>
+<script>
 (function(){
 
 function updateDivider(){
