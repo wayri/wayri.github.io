@@ -65,6 +65,8 @@ const expectedTools = require('../_data/wayricad.json').groups.flatMap(group=>gr
             assert.equal(await page.locator('.wayricad-question').first().getAttribute('open'),'');
             await page.locator('#copy-pcm').click();
             await page.waitForFunction(()=>document.getElementById('copy-status').textContent.length>0);
+            await page.locator('a[href="#automation"]').first().click();
+            await page.waitForSelector('#automation[open] p');
             assert.deepEqual(errors,[]);
             checks.push({viewport,...geometry,status:'passed'});
             await page.close();

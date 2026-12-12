@@ -28,7 +28,9 @@
         function show(value) {
             index = (value + slides.length) % slides.length;
             slides.forEach((slide, i) => slide.hidden = i !== index);
-            status.textContent = (index + 1) + ' / ' + slides.length + ' · ' + slides[index].dataset.label;
+            const position = (index + 1) + ' / ' + slides.length;
+            status.textContent = position;
+            status.setAttribute('aria-label', position + ' · ' + slides[index].dataset.label);
             topics.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.galleryTopic === slides[index].dataset.galleryGroup)));
         }
         function updateToggle() {

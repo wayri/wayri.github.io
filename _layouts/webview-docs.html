@@ -33,5 +33,6 @@
         <aside class="wv-docs-sidebar"><button class="wv-docs-menu" type="button" aria-expanded="false" aria-controls="wv-docs-navigation">Documentation menu <span aria-hidden="true">+</span></button>{% include webview-docs-nav.html %}</aside>
         <main id="doc-content" class="wv-docs-article"><h1>{{ page.heading | default: page.title }}</h1>{% include webview-release-status.html %}{{ content }}<footer class="wv-docs-footer"><a href="{{ '/kicad-webview/docs/' | relative_url }}">Documentation overview</a><a href="{{ '/kicad-webview/' | relative_url }}">Product &amp; live demonstrations</a><a href="{{ '/kicad-viewer/' | relative_url }}">KiCad viewer comparison</a></footer></main>
     </div>
+    {% include site-footer.html %}
 </body>
 </html>

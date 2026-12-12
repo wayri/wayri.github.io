@@ -8,7 +8,7 @@ permalink: /pong/
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SYS_RST: Rocket Pong | Yawar</title>
+    <title>Rocket Pong | Yawar</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -44,15 +44,15 @@ permalink: /pong/
             <a href="{{ '/' | relative_url }}" class="font-bold tracking-tight text-lg uppercase flex items-center gap-2">
                 <i class="fa-solid fa-arrow-left text-sm text-themeMuted"></i> YAWAR
             </a>
-            <span class="font-mono text-xs text-themeMuted animate-pulse">SYS_RST // ENCRYPTED MODULE</span>
+            <span class="font-mono text-xs text-themeMuted animate-pulse">Rocket Pong</span>
         </div>
     </nav>
 
     <main class="flex-grow pt-24 pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
         <div class="border-b-2 border-themeBorder pb-6 mb-8 flex flex-col md:flex-row justify-between md:items-end gap-4">
             <div>
-                <h1 class="text-4xl font-bold tracking-tight mb-2 uppercase text-themeText">SYS_RST: <span class="text-themeAccent">Rocket Pong</span></h1>
-                <p class="text-lg font-mono text-themeMuted">Encrypted payload. Enter decryption key to proceed.</p>
+                <h1 class="text-4xl font-bold tracking-tight mb-2 uppercase text-themeText"><span class="text-themeAccent">Rocket Pong</span></h1>
+                <p class="text-lg font-mono text-themeMuted">Hint: Five letters, with the third in uppercase.</p>
             </div>
             <div class="font-mono text-xs text-themeMuted text-right">
                 <i class="fa-solid fa-lock text-themeAccent"></i> Encrypted
@@ -61,8 +61,8 @@ permalink: /pong/
 
         <div id="gate-ui" class="doc-container p-10 max-w-lg mx-auto text-center flex flex-col items-center gap-6">
             <i class="fa-solid fa-user-secret text-6xl text-themeMuted mb-4"></i>
-            <h2 class="font-bold text-xl text-themeText font-mono">AUTH REQUIRED</h2>
-            <p class="text-sm text-themeMuted font-mono">Enter a key to unlock the engine.</p>
+            <h2 class="font-bold text-xl text-themeText font-mono">Game key</h2>
+            <p class="text-sm text-themeMuted font-mono">Enter the key to play.</p>
             <input type="password" id="decryption-key"
                 class="w-full border border-themeBorder px-4 py-2 text-center font-mono tracking-widest bg-[#0a0a0a] text-themeAccent focus:outline-none focus:border-themeAccent"
                 placeholder="ENTER KEY"
@@ -71,7 +71,7 @@ permalink: /pong/
             <button onclick="decryptEngine()" class="bg-themeBorder text-themeBg px-8 py-2 font-bold font-mono hover:bg-themeAccent transition-colors w-full uppercase tracking-widest">
                 Decrypt
             </button>
-            <p id="auth-error" class="text-xs text-[#ff3333] font-mono h-4 opacity-0 transition-opacity">INVALID KEY</p>
+            <p id="auth-error" class="text-xs text-[#ff3333] font-mono h-4 opacity-0 transition-opacity">Try another key</p>
         </div>
 
         <div id="game-ui" class="hidden flex-col items-center gap-4 w-full">

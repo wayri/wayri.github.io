@@ -1,7 +1,7 @@
 ---
 layout: null
 permalink: /assets/demos/lm358-live.html
-title: LM358 circuit calculators with KiCad WebView
+title: KiCad WebView circuit workbench · regulators, timers, sensing and amplifiers
 ---
 <!doctype html>
 <html lang="en">
@@ -12,15 +12,24 @@ title: LM358 circuit calculators with KiCad WebView
 <style>
 :root{color-scheme:dark;font:15px/1.45 system-ui,sans-serif;background:#131722;color:#f1f3f8;--accent:#ffd37a;--muted:#bac4d8;--panel:#1a2334;--line:#394760}
 *{box-sizing:border-box}body{margin:0;padding:clamp(12px,2.5vw,24px)}.workbench{display:grid;grid-template-columns:minmax(235px,.67fr) minmax(0,1.5fr);gap:14px;max-width:1150px;margin:auto}.controls,.drawing{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px}.controls{padding:14px}.drawing{display:flex;flex-direction:column;overflow:hidden}h1{font-size:1.22rem;margin:0 0 .65rem}label{display:grid;gap:4px;color:var(--muted);font-size:.86rem}select,input,button{font:inherit;min-width:0;min-height:36px;border-radius:6px;border:1px solid #697890;background:#131c2a;color:inherit;padding:5px 8px}select,input{width:100%}button{cursor:pointer}button:disabled{opacity:.6;cursor:default}a{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.fields,.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:10px}.metrics{margin-bottom:0}.metrics div{padding:6px 8px;border:1px solid var(--line);border-radius:6px}dt{font-size:.78rem;color:var(--muted)}dd{margin:0;color:var(--accent);font-variant-numeric:tabular-nums;font-weight:650}.formula,.scope,.status{font-size:.8rem;color:var(--muted);margin:8px 0}.limit{margin:8px 0 0;color:#ffda91;font-size:.84rem;min-height:2.5em}.drawing-header,.drawing-footer{padding:8px 10px}.drawing-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.drawing-header p{margin:0}.actions{display:flex;flex-wrap:wrap;gap:6px}.actions button{font-size:.79rem}.drawing-footer{border-top:1px solid var(--line)}#lm358-viewer{height:375px;min-width:0;background:#151923}.status{margin:0;min-height:1.3em}[hidden]{display:none!important}details{font-size:.8rem;color:var(--muted)}summary{cursor:pointer}@media(max-width:640px){.workbench{grid-template-columns:1fr;gap:10px}#lm358-viewer{height:290px}.limit{min-height:0}}@media(prefers-color-scheme:light){:root{color-scheme:light;background:#f3f5f9;color:#17243a;--accent:#734b00;--muted:#3f4e66;--panel:#fff;--line:#ccd5e3}select,input,button{background:#f2f5fb;border-color:#8797af}.limit{color:#754900}#lm358-viewer{background:#ecf0f5}}
+#lm358-extra{grid-template-columns:repeat(2,minmax(0,1fr))}
+#lm358-extra input:read-only{background:transparent;border-style:dashed;color:var(--accent)}
+#lm358-extra label{align-content:end;min-width:0}
+#lm358-form select{color:var(--accent)}
+#lm358-limit:empty{display:none}
+#lm358-viewer{flex:1;min-height:345px}
+.controls,.drawing{overflow-wrap:anywhere}
+@media(max-width:760px){.workbench{grid-template-columns:minmax(0,1fr)}#lm358-viewer{min-height:285px}}
 </style>
 </head>
 <body>
 <main class="workbench">
 <section class="controls" aria-labelledby="circuit-title">
-<h1 id="circuit-title">LM358 circuit workbench</h1>
+<h1 id="circuit-title">Circuit workbench</h1>
 <form id="lm358-form">
-<label>Circuit<select name="mode"><option value="noninverting">Non-inverting amplifier</option><option value="inverting">Biased inverting amplifier</option><option value="follower">Voltage follower</option><optgroup label="Extended circuits"><option value="summer">Biased weighted summer</option><option value="lowpass">Active low-pass filter</option><option value="difference">Difference amplifier</option><option value="cascade">Two-stage amplifier</option></optgroup></select></label>
-<div class="fields">
+<label>Circuit<select name="mode"><optgroup label="LM358 · Amplifiers"><option value="noninverting">Non-inverting amplifier</option><option value="inverting">Biased inverting amplifier</option><option value="follower">Voltage follower</option><option value="summer">Biased weighted summer</option><option value="lowpass">Active low-pass filter</option><option value="difference">Difference amplifier</option><option value="cascade">Two-stage amplifier</option></optgroup></select></label>
+<div class="fields" id="lm358-extra" hidden></div>
+<div class="fields" id="lm358-amp">
 <label>Supply (V)<input name="supply" type="number" min="3" max="30" step="any" value="5" required></label>
 <label><span id="lm358-input-label">Input (V)</span><input name="input" type="number" min="0" max="30" step="any" value="0.4" required></label>
 <label data-resistor><span>R<sub>F</sub> (kΩ)</span><input name="feedback" type="number" min="0.1" max="1000" step="any" value="20" required></label>
@@ -37,18 +46,20 @@ title: LM358 circuit calculators with KiCad WebView
 <dl class="metrics"><div><dt id="lm358-gain-title">Signal gain</dt><dd><output id="lm358-gain">—</output></dd></div><div><dt id="lm358-output-title">Ideal output</dt><dd><output id="lm358-output">—</output></dd></div></dl>
 <p class="formula" id="lm358-formula"></p><p class="formula" id="lm358-detail" hidden></p>
 <p class="limit" id="lm358-limit" role="status"></p>
-<details><summary>Calculation assumptions</summary><p>Single-supply ideal feedback equations. The filter uses small-signal AC about the stated reference. The difference amplifier assumes matched resistor ratios. Reference sources are ideal. The checks use 1.5 V input and 2 V output headroom from the positive rail for illustration. Actual swing depends on load, device variant and temperature. The ideal output is shown even when it is outside the screening range. The model omits offset, finite gain-bandwidth, slew rate, and loading. <a href="https://www.ti.com/product/LM358" target="_blank" rel="noopener">TI LM358 datasheet and specs</a></p></details>
+<details id="lm358-notes"><summary>Calculation assumptions</summary><p>Single-supply ideal feedback equations. The filter uses small-signal AC about the stated reference. The difference amplifier assumes matched resistor ratios. Reference sources are ideal. The checks use 1.5 V input and 2 V output headroom from the positive rail for illustration. Actual swing depends on load, device variant and temperature. The ideal output is shown even when it is outside the screening range. The model omits offset, finite gain-bandwidth, slew rate, and loading. <a href="https://www.ti.com/product/LM358" target="_blank" rel="noopener">TI LM358 datasheet and specs</a></p></details>
 </section>
 <section class="drawing" aria-labelledby="viewer-title">
 <header class="drawing-header"><p id="viewer-title"><strong>Live KiCad schematic</strong></p><div class="actions"><button type="button" id="lm358-source" disabled>Download schematic</button><button type="button" id="lm358-share" disabled>Download Slack HTML</button></div></header>
-<div id="lm358-viewer" aria-label="Interactive LM358 schematic"></div>
+<div id="lm358-viewer" aria-label="Interactive circuit schematic"></div>
 <footer class="drawing-footer"><p class="status" id="lm358-status" role="status">Loading KiCad WebView…</p><p class="scope">Upload the downloaded HTML to a Slack conversation. Open it in a browser if the client shows a static preview.</p></footer>
 </section>
 </main>
-<noscript>Enable JavaScript to calculate and preview the LM358 circuit.</noscript>
+<noscript>Enable JavaScript to calculate and preview the circuit.</noscript>
 <script id="lm358-state" type="application/json">{}</script>
 <script id="lm358-sdk" src="{{ '/assets/lib/kicad-webview/releases/' | append: site.data.webview_release.self_hosted | append: '/kicad-webview.min.js' | relative_url }}"></script>
 <script>
+{% include circuit-models.js %}
+{% include circuit-sheet.js %}
 {% include lm358-calculator.js %}
 </script>
 </body>

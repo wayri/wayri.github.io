@@ -47,6 +47,12 @@
     });
     const board = document.getElementById('marble');
     if (!board) return;
+    function revealTopic() {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target?.matches('.wc-more details')) target.open = true;
+    }
+    window.addEventListener('hashchange', revealTopic);
+    revealTopic();
     const sides = document.getElementById('wc-sides');
     const views = board.querySelectorAll('.wc-scene a');
     const reading = document.getElementById('wc-reading');

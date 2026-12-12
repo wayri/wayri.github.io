@@ -341,7 +341,7 @@ function filterTools(query) {
         category.hidden = !category.querySelector('[data-tool-card]:not([hidden])');
     });
     const summary = document.getElementById('tools-search-summary');
-    if (summary) summary.textContent = q ? `${matches.size} matching ${matches.size === 1 ? 'tool' : 'tools'}.` : `${matches.size} calculators and references. Browse below or search by name or topic.`;
+    if (summary) summary.textContent = q ? `${matches.size} matching ${matches.size === 1 ? 'tool' : 'tools'}.` : `${matches.size} calculators and references. Search by name or topic.`;
     const empty = document.getElementById('tools-empty-results');
     if (empty) empty.hidden = matches.size !== 0;
     const sidebarEmpty = document.getElementById('tools-sidebar-empty');
@@ -502,15 +502,15 @@ function renderWelcomeGrid() {
     const starters = ['tool-pv-yield-simulator', 'tool-battery-suite', 'tool-smps-loop-tuner', 'tool-smith-chart'];
     let gridHtml = `<div class="tools-directory">
         <header class="tools-directory-intro">
-            <h2><i class="fa-solid fa-toolbox text-themeAccent" aria-hidden="true"></i> Engineering Toolkit</h2>
+            <h2><i class="fa-solid fa-toolbox text-themeAccent" aria-hidden="true"></i> Engineering tools</h2>
             <p>Calculators for circuit, power and RF work, with practical interface references.</p>
-            <p class="tools-model-note">Each calculator explains its equations and limits, with representative numerical checks in the repository. Reference sheets link to device-vendor guidance. Use your actual component data, stackup and operating conditions; a calculation alone does not validate hardware.</p>
+            <p class="tools-model-note">Check the equations and limits with your own component data and operating conditions. Verify results on hardware.</p>
         </header>
         <nav class="tools-starting-points" aria-label="Start with a calculation"><span>Start with</span>${starters.map(id => {
             const tool = allTools.find(item => item.id === id);
             return tool ? `<button type="button" onclick="loadTool('${tool.id}', '${tool.file}')">${tool.name} <span aria-hidden="true">↗</span></button>` : '';
         }).join('')}</nav>
-        <p id="tools-search-summary" class="tools-search-summary" role="status" aria-live="polite">${allTools.length} calculators and references. Browse below or search by name or topic.</p>
+        <p id="tools-search-summary" class="tools-search-summary" role="status" aria-live="polite">${allTools.length} calculators and references. Search by name or topic.</p>
         <div id="tools-empty-results" class="tools-empty-results" hidden><h3>No matching tools</h3><p>Try a broader term, such as battery, resistor or impedance.</p><button type="button" onclick="clearToolSearch()">Clear search</button></div>`;
     TOOL_REGISTRY.forEach(category => {
         gridHtml += `<section class="tools-directory-category"><h3><i class="fa-solid ${category.icon}" aria-hidden="true"></i> ${category.category}</h3><div class="tools-directory-grid">`;
