@@ -47,6 +47,47 @@
     });
     const board = document.getElementById('marble');
     if (!board) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    for (const tip of document.querySelectorAll('.wc-tip')) {
+        const details = tip.closest('details');
+        const link = tip.querySelector('a[data-alt]');
+        const control = tip.querySelector('button');
+        const still = link.href;
+        let image;
+        function display(play) {
+            if (!details.open) return;
+            const animate = play && !!control;
+            if (!image) {
+                image = new Image();
+                image.alt = link.dataset.alt;
+                image.decoding = 'async';
+                link.prepend(image);
+            }
+            link.href = animate ? link.dataset.motion : still;
+            link.querySelector('span').textContent = animate ? 'Open full GIF ↗' : 'Open full image ↗';
+            image.src = link.href;
+            if (control) {
+                control.hidden = false;
+                control.textContent = animate ? 'Show still' : 'Play demo';
+            }
+        }
+        function toggle() {
+            if (details.open) display(!reducedMotion.matches);
+            else {
+                link.href = still;
+                image?.remove();
+                image = null;
+            }
+        }
+        details.addEventListener('toggle', toggle);
+        if (control) {
+            control.addEventListener('click', () => display(link.href === still));
+            reducedMotion.addEventListener('change', () => {
+                if (reducedMotion.matches) display(false);
+            });
+        }
+        if (details.open) toggle();
+    }
     function revealTopic() {
         const target = document.getElementById(location.hash.slice(1));
         if (target?.matches('.wc-more details')) target.open = true;

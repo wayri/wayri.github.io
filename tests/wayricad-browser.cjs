@@ -56,6 +56,40 @@ const expectedTools = require('../_data/wayricad.json').groups.flatMap(group=>gr
                 assert.equal(await page.locator('.wayricad-tool:visible').count(),category.tools.length);
             }
             await page.locator('[data-category=""]').click();
+            assert.equal(await page.locator('.wc-tip img').count(),0);
+            await page.locator('#plugin-search').fill('scroll');
+            const pi = page.locator('.wayricad-tool').filter({hasText:'Adjust a single sink'});
+            await pi.locator('summary').press('Enter');
+            await pi.locator('img[src$=".gif"]').waitFor();
+            await pi.locator('.wc-tip img').evaluate(img=>img.decode());
+            assert.ok((await pi.locator('a[data-motion]').getAttribute('href')).endsWith('.gif'));
+            await pi.screenshot({path:path.join(output,`current-${viewport.width}.png`)});
+            await pi.locator('.wc-tip button').click();
+            await pi.locator('img[src$=".webp"]').waitFor();
+            assert.ok((await pi.locator('a[data-motion]').getAttribute('href')).endsWith('.webp'));
+            await pi.locator('summary').click();
+            await pi.locator('.wc-tip img').waitFor({state:'detached'});
+            await page.emulateMedia({reducedMotion:'reduce'});
+            await pi.locator('summary').click();
+            await pi.locator('img[src$=".webp"]').waitFor();
+            await pi.locator('.wc-tip button').click();
+            await pi.locator('img[src$=".gif"]').waitFor();
+            await pi.locator('summary').click();
+            await page.locator('#plugin-search').fill('');
+            await page.emulateMedia({reducedMotion:'no-preference'});
+            if (viewport.width===1440) {
+                for (const row of await page.locator('.wayricad-tool').all()) {
+                    await row.locator('summary').click();
+                    const image=row.locator('.wc-tip img');
+                    await image.evaluate(img=>img.decode());
+                    assert.ok(await image.evaluate(img=>img.naturalWidth>0 && img.width<=img.closest('dd').clientWidth));
+                    if (await row.locator('[data-motion]').count()) {
+                        await row.locator('.wc-tip button').click();
+                        await row.locator('img[src$=".webp"]').evaluate(img=>img.decode());
+                    }
+                    await row.locator('summary').click();
+                }
+            }
             await page.locator('#plugin-search').fill('impedance');
             assert.ok(await page.locator('.wayricad-tool:visible').count()>0);
             await page.locator('#plugin-search').fill('no-tool-matches-this');
@@ -74,6 +108,9 @@ const expectedTools = require('../_data/wayricad.json').groups.flatMap(group=>gr
         const noJs = await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
         await noJs.goto(pathToFileURL(html).href,{waitUntil:'networkidle'});
         assert.equal(await noJs.locator('.wayricad-tool:visible').count(),expectedTools);
+        await noJs.locator('.wayricad-tool summary').first().click();
+        assert.ok(await noJs.locator('.wc-tip a[href$=".webp"]').first().isVisible());
+        assert.ok(await noJs.locator('.wc-tip a[href$=".gif"]').first().isVisible());
         checks.push({javascript:false,status:'complete_directory_visible'});
         await noJs.close();
     } finally { await browser.close(); }

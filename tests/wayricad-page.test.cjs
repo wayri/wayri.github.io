@@ -39,6 +39,13 @@ test('directory has unique descriptive tools, valid guide paths and no brittle c
     for (const tool of tools) {
         assert.match(tool.guide, /^[a-z0-9_]+_plugin\/(?:README|ReadMe)\.md$/);
         assert.ok(tool.description.length > 50);
+        const feature = tool.feature;
+        assert.ok(feature.title && feature.tip && feature.alt, tool.name);
+        const id = tool.guide.split('_plugin/')[0];
+        for (const ext of feature.animated ? ['webp', 'gif'] : ['webp']) {
+            const asset = path.join(root,'assets/images/projects/wayricad-tips',id+'.'+ext);
+            assert.ok(fs.statSync(asset).size > 0, asset);
+        }
     }
     assert.doesNotMatch(page, /#all-\d+-plugins/);
     assert.match(page, /{% for group in site.data.wayricad.groups %}/);

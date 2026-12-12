@@ -11,6 +11,24 @@ ambient. Keep the probe readouts paired with their source images. The release
 badge follows the current release independently of this media. Directory
 icons use each plugin's source folder name from its guide path.
 
+### Plugin examples
+
+Each directory entry owns a short searchable tip and image description in
+`_data/wayricad.json`. The guide folder without `_plugin` supplies the filename
+under `assets/images/projects/wayricad-tips/`. Include a WebP still for every
+tool. Set `feature.animated` only with a matching GIF. Opening a disclosure
+loads its example. Reduced motion defaults to the still.
+
+The 5.3.1 examples use the [plugin help illustrations](https://github.com/wayri/WayriCAD/blob/v5.3.1/docs/HELP_SCREENSHOTS_5.3.md)
+and [public board studies](https://github.com/wayri/WayriCAD/tree/v5.3.1/docs/examples/public-boards).
+Quick PI shows the Olimex ESP32-P4-DevKit SD1_VDD sink MICRO_SD1.4
+at 0.10–0.25 A in 0.05 A steps using the native Ctrl+wheel handler.
+Trace RLC pairs the Olimex USB_DP route with its AC sweep. QuickTherm
+rotates Berkeley Lab Marble at steady state. The two other sequences
+alternate the documented Quick EMerge two-element relative field views
+and Portable Web Export offline PCB and exploded assembly views.
+Frame timing is for reading. The examples include earlier UI captures.
+
 ## Sources and Checks
 
 - Edit `wayricad.html`, `_data/wayricad.json`, `assets/css/wayricad.css` and

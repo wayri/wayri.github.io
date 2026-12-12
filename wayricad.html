@@ -123,7 +123,20 @@ lang: en
         {% for group in site.data.wayricad.groups %}
             <section class="wayricad-tool-group" aria-labelledby="group-{{ group.id }}">
                 <h3 id="group-{{ group.id }}">{{ group.title | escape }}</h3>
-                <dl>{% for tool in group.tools %}<div class="wayricad-tool" data-search="{{ group.title | append: ' ' | append: tool.name | append: ' ' | append: tool.description | append: ' ' | append: tool.maintenance_review.native | append: ' ' | append: tool.maintenance_review.adds | escape }}"><dt><a href="https://github.com/wayri/WayriCAD/blob/develop/{{ tool.guide }}"><img width="30" height="30" alt="" loading="lazy" src="/assets/images/projects/wayricad-icons/{{ tool.guide | split: '/' | first }}.png">{{ tool.name | escape }}</a></dt><dd><details><summary>{% if tool.maintenance_review %}Under consideration{% else %}Details{% endif %}</summary>{{ tool.description | escape }}{% if tool.maintenance_review %}<br><strong>Native KiCad workflow.</strong> {{ tool.maintenance_review.native | escape }} <a href="{{ tool.maintenance_review.reference | escape }}">KiCad reference</a><br><strong>What this plugin adds.</strong> {{ tool.maintenance_review.adds | escape }}{% endif %}</details></dd></div>{% endfor %}</dl>
+                <dl>{% for tool in group.tools %}
+                  {% assign example_id = tool.guide | split: '_plugin/' | first %}
+                  {% assign example_path = '/assets/images/projects/wayricad-tips/' | append: example_id | relative_url %}
+                  <div class="wayricad-tool" data-search="{{ group.title | append: ' ' | append: tool.name | append: ' ' | append: tool.feature.title | append: ' ' | append: tool.feature.tip | append: ' ' | append: tool.description | append: ' ' | append: tool.maintenance_review.native | append: ' ' | append: tool.maintenance_review.adds | escape }}">
+                    <dt><a href="https://github.com/wayri/WayriCAD/blob/develop/{{ tool.guide }}"><img width="30" height="30" alt="" loading="lazy" src="/assets/images/projects/wayricad-icons/{{ tool.guide | split: '/' | first }}.png">{{ tool.name | escape }}</a></dt>
+                    <dd><details><summary>{% if tool.maintenance_review %}Under consideration{% elsif tool.feature.animated %}See demo{% else %}See example{% endif %}</summary>
+                        <figure class="wc-tip">
+                            <figcaption><strong>{{ tool.feature.title | escape }}</strong> {{ tool.feature.tip | escape }}</figcaption>
+                            <a href="{{ example_path }}.webp" data-alt="{{ tool.feature.alt | escape }}"{% if tool.feature.animated %} data-motion="{{ example_path }}.gif"{% endif %}><span>Open full image ↗</span></a>
+                            {% if tool.feature.animated %}<button hidden type="button">Play demo</button><noscript><a href="{{ example_path }}.gif">Open GIF</a></noscript>{% endif %}
+                        </figure>
+                        {{ tool.description | escape }}{% if tool.maintenance_review %}<br><strong>Native KiCad workflow.</strong> {{ tool.maintenance_review.native | escape }} <a href="{{ tool.maintenance_review.reference | escape }}">KiCad reference</a><br><strong>What this plugin adds.</strong> {{ tool.maintenance_review.adds | escape }}{% endif %}</details></dd>
+                  </div>
+                {% endfor %}</dl>
             </section>
         {% endfor %}
         </div>

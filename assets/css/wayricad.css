@@ -133,3 +133,11 @@
 .wayricad-feed input{flex:1 1 145px}
 .wayricad-project #copy-pcm{padding:11px}
 }
+
+.wayricad-project .wc-tip{margin:12px 0 18px;line-height:1.5}
+.wayricad-project .wc-tip figcaption{font-size:16px;color:var(--ink);margin:0 0 12px;text-align:left}
+.wayricad-project .wc-tip figcaption strong{display:block;font-size:19px;margin-bottom:4px}
+.wayricad-project .wc-tip a[data-alt]{display:block;font-size:14px}
+.wayricad-project .wc-tip img{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;margin-bottom:8px;background:#0b1425;border-radius:8px;cursor:zoom-in}
+.wayricad-project .wc-tip button:not([hidden]){display:block;margin:-27px 0 0 auto;padding:4px 10px;font:inherit;border:1px solid var(--rule);background:transparent;color:inherit;border-radius:6px;cursor:pointer}
+.wayricad-project .wc-tip button:hover{border-color:currentColor}
