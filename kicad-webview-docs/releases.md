@@ -41,7 +41,7 @@ More and Layers open over the drawing in narrow embeds. Layers has a direct ribb
 
 [API reference](/kicad-webview/docs/api/) and [upgrade guide](/kicad-webview/docs/api-stability/) cover the published package. The [worksheet and outline demo](/assets/demos/worksheets.html) shows saved drawing templates and PCB outlines.
 
-The [current-source benchmark](/kicad-webview/docs/performance/#layout-comparison) reports the adaptive wheel redraw and dense-board memory work separately from the 1.2.7 row. The compact toolbar and popup positioning on the IRCA showcase are website changes.
+The [PCB Layout benchmark](/kicad-webview/docs/performance/#layout-comparison) lists the deferred 3D source build and the published 1.2.7 build separately. The compact toolbar and popup positioning on the IRCA showcase are website changes.
 
 ## 1.2.4 — WebGL2 instanced SDF + stencil 2D engine, O(1) cross-selection and neutral-graphite chrome
 

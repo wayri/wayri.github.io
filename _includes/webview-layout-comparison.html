@@ -4,7 +4,7 @@
 <section id="layout-comparison" class="wv-section" aria-labelledby="layout-comparison-title">
   <div class="wv-section-heading">
     <div><h2 id="layout-comparison-title">KiCad PCB viewer benchmarks</h2></div>
-    <p>{{ comparison.trials }} trials on KERO, OLIMEX and Marble compare two WebView builds, KiCanvas, Huaqiu ECAD Viewer and KiCad Prism.</p>
+    <p>{{ comparison.trials }} trials on KERO, OLIMEX and Marble compare the WebView deferred 3D source build, WebView 1.2.7, KiCanvas, Huaqiu ECAD Viewer and KiCad Prism.</p>
   </div>
   <p>
     {% if show_detail %}
@@ -12,7 +12,7 @@
     {% else %}
       <a href="{{ '/kicad-webview/docs/performance/#layout-comparison' | relative_url }}">See all metrics and individual trials</a>
     {% endif %}
-    | <a href="{{ comparison.raw }}">Download the raw timing data</a> | <a href="{{ comparison.method }}">Read the methodology</a>
+    | <a href="{{ comparison.chart }}">View the full chart</a> | <a href="{{ comparison.raw }}">Download the raw timing data</a> | <a href="{{ comparison.method }}">Read the methodology</a>
   </p>
   {% for item in comparison.sections %}
     {% if forloop.first or show_detail %}
@@ -24,11 +24,12 @@
     {% endif %}
   {% endfor %}
   <p>{{ comparison.marble_summary | escape }}</p>
+  <p>{{ comparison.kero_olimex_summary | escape }}</p>
   <details>
     <summary>Test setup and metric definitions</summary>
-    <p>The tests used identical local PCB inputs, each viewer's default layers and fit, and rotated trial order in headless Chrome 158 on Intel Arc 140T. Ready covers local load and the first draw followed by two animation frames. Wheel response measures input to the next animation frame. Final draw measures elapsed time from the last input to the final observed drawing call. Final GPU draw uses an asynchronous WebGL query.</p>
-    <p>JavaScript heap was measured after garbage collection. Sampled peak RAM sums Chrome process working sets and can count shared pages more than once. The WebView candidate is a source build. The comparison uses the Huaqiu PCB SDK and Prism's raw-PCB browser engine. Prepared server bundles and physical phone performance have separate costs.</p>
-    <p><a href="{{ comparison.previous_report }}">Compare the earlier fixed-delay run</a> | <a href="{{ comparison.report }}">View the current trial report on GitHub</a></p>
+    <p>The tests used identical local PCB inputs, each viewer's default layers and fit, and rotated trial order in headless {{ comparison.environment.browser | escape }} on {{ comparison.environment.gpu | escape }} at 1280 × 760 and DPR 1. Ready covers local load and the first draw followed by two animation frames. Wheel response measures input to the next animation frame. Final draw measures elapsed time from the last input to the final observed drawing call. Final GPU draw uses an asynchronous WebGL query.</p>
+    <p>JavaScript heap was measured after garbage collection. Sampled peak RAM sums Chrome process working sets and can count shared pages more than once. The source build is identified by the module hash in the raw dataset. The comparison uses the Huaqiu PCB SDK and Prism's raw-PCB browser engine. Prepared server bundles and physical phone performance have separate costs.</p>
+    <p><a href="{{ comparison.previous_report }}">Compare the earlier adaptive run</a> | <a href="{{ comparison.report }}">View the current trial report on GitHub</a></p>
   </details>
   {% if show_detail %}
     <h3 id="layout-individual-trials">All {{ comparison.trials }} individual PCB Layout trials</h3>
