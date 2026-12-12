@@ -15,8 +15,60 @@
         difference: { name: 'Difference amplifier', formula: 'Vout = (RF / RIN) × (VB − VA), matched ratios' },
         cascade: { name: 'Two-stage amplifier', formula: 'Av = (1 + RF1 / RG1) × (1 + RF2 / RG2)' }
     };
-    const project = 'LM358';
-    const filename = project + '.kicad_sch';
+    const circuits = circuitModels();
+    const originalNotes = byId('notes').querySelector('p').cloneNode(true);
+    const saved = new Map();
+    let active;
+    const filename = mode => (circuits[mode]?.chip.toUpperCase() || (circuits[mode] ? 'RC' : 'LM358')) + '-' + mode;
+    const groups = new Map();
+    for (const [key, model] of Object.entries(circuits)) {
+        if (!groups.has(model.group)) {
+            const group = document.createElement('optgroup');
+            group.label = model.group;
+            fields.mode.append(group);
+            groups.set(model.group, group);
+        }
+        groups.get(model.group).append(new Option(model.name, key));
+        modes[key] = model;
+    }
+
+    function configure(mode) {
+        const spec = circuits[mode];
+        byId('amp').hidden = !!spec;
+        for (const input of byId('amp').querySelectorAll('input')) input.disabled = !!spec;
+        const box = byId('extra');
+        box.hidden = !spec;
+        box.replaceChildren();
+        active = mode;
+        const notes = byId('notes');
+        notes.querySelector('p').replaceWith(originalNotes.cloneNode(true));
+        if (!spec) return;
+        const info = notes.querySelector('p');
+        info.textContent = spec.assumptions + ' ';
+        if (spec.chip) {
+            const link = document.createElement('a');
+            link.href = 'https://www.ti.com/lit/ds/symlink/' + spec.chip + '.pdf';
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = 'TI ' + spec.chip.toUpperCase() + ' datasheet';
+            info.append(link);
+        }
+        const values = saved.get(mode) || {};
+        for (const [name, config] of Object.entries(spec.fields)) {
+            const label = document.createElement('label');
+            const input = document.createElement(config.options ? 'select' : 'input');
+            input.name = name;
+            if (config.options) {
+                for (const [key, title] of Object.entries(config.options)) input.append(new Option(title, key));
+            } else {
+                Object.assign(input, {type:'number', step:'any', min:config.min, max:config.max, required:true});
+                input.title = config.min + ' – ' + config.max;
+            }
+            input.value = values[name] ?? config.value;
+            label.append(config.label, input);
+            box.append(label);
+        }
+    }
     const fmt = n => Number(n.toPrecision(5)).toString();
     const quote = value => JSON.stringify(String(value));
     const font = '(effects (font (size 1.27 1.27)))';
@@ -104,12 +156,14 @@
             '(symbol (lib_id ' + quote('Lab:' + id) + ') (at ' + x + ' ' + y + ' 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid ' + uuid() + ')' +
             '(property "Reference" ' + quote(ref) + ' (at ' + x + ' ' + refY + ' 0) ' + font + ')' +
             '(property "Value" ' + quote(value) + ' (at ' + x + ' ' + valueY + ' 0) ' + font + ')' +
-            '(instances (project "LM358" (path ' + quote('/' + JSON.parse(root)) + ' (reference ' + quote(ref) + ') (unit 1)))))';
+            '(instances (project ' + quote(filename(state.mode)) + ' (path ' + quote('/' + JSON.parse(root)) + ' (reference ' + quote(ref) + ') (unit 1)))))';
         const wire = (x1, y1, x2, y2) => '(wire (pts (xy ' + [x1, y1].join(' ') + ') (xy ' + [x2, y2].join(' ') + ')) ' + stroke + '(uuid ' + uuid() + '))';
         const label = (value, x, y) => '(label ' + quote(value) + ' (at ' + x + ' ' + y + ' 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid ' + uuid() + '))';
         const junction = (x, y) => '(junction (at ' + x + ' ' + y + ') (diameter 0) (color 0 0 0 0) (uuid ' + uuid() + '))';
         const note = (value, x, y) => '(text ' + quote(value) + ' (at ' + x + ' ' + y + ' 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid ' + uuid() + '))';
 
+        if (circuits[state.mode]) return circuitSheet(circuits[state.mode], result,
+            {uuid,root,line,pin,library,symbol,wire,label,note,junction,quote,stroke});
         const {mode} = state;
         const biased = ['inverting', 'summer', 'lowpass'].includes(mode);
         const secondStage = mode === 'cascade';
@@ -176,6 +230,7 @@
     }
 
     const initial = JSON.parse(byId('state').textContent);
+    if (Object.hasOwn(circuits, initial.mode)) saved.set(initial.mode, initial);
     const requestedMode = new URLSearchParams(location.search).get('circuit');
     if (sdk.src && Object.hasOwn(modes, requestedMode)) initial.mode = requestedMode;
     for (const [key, value] of Object.entries(initial)) {
@@ -199,9 +254,10 @@
                 const current = pending;
                 pending = null;
                 const camera = current.state.mode === shownMode ? viewer.getCamera() : null;
-                if (!await viewer.loadFiles([{path: filename, source: current.source}], {view: 'schematic'})) {
+                if (!await viewer.loadFiles([{path: filename(current.state.mode) + '.kicad_sch', source: current.source}], {view: 'schematic'})) {
                     throw new Error('The schematic did not load.');
                 }
+                if (!latest) continue;
                 if (camera) viewer.setCamera(camera);
                 else viewer.fit();
                 shownMode = current.state.mode;
@@ -214,34 +270,63 @@
         }
     }
 
+    function invalidate(message) {
+        latest = pending = null;
+        byId('gain').textContent = byId('output').textContent = '—';
+        byId('formula').textContent = byId('detail').textContent = '';
+        byId('limit').textContent = message;
+        byId('source').disabled = byId('share').disabled = true;
+        status.textContent = 'Preview paused · last valid drawing';
+    }
+
     function refresh() {
         const mode = fields.mode.value;
-        for (const label of form.querySelectorAll('[data-resistor], [data-modes]')) {
-            const visible = label.dataset.modes ? label.dataset.modes.split(' ').includes(mode) : mode !== 'follower';
-            label.hidden = !visible;
-            label.querySelector('input').disabled = !visible;
+        if (active !== mode) configure(mode);
+        const spec = circuits[mode];
+        if (!spec) {
+            for (const label of form.querySelectorAll('[data-resistor], [data-modes]')) {
+                const visible = label.dataset.modes ? label.dataset.modes.split(' ').includes(mode) : mode !== 'follower';
+                label.hidden = !visible;
+                label.querySelector('input').disabled = !visible;
+            }
+            byId('resistor-label').textContent = mode === 'summer' ? 'A' : ['inverting', 'lowpass', 'difference'].includes(mode) ? 'IN' : 'G';
+            byId('input-label').textContent = mode === 'lowpass' ? 'Input peak (V)' : ['summer', 'difference'].includes(mode) ? 'Input A (V)' : 'Input (V)';
+            byId('output-title').textContent = mode === 'lowpass' ? 'Ideal output peak' : 'Ideal output';
+            byId('gain-title').textContent = mode === 'lowpass' ? 'Gain magnitude' : mode === 'summer' ? 'Input A gain' : 'Signal gain';
+        } else {
+            const auto = form.elements.tune?.value === 'auto';
+            for (const name of ['resistor','upper','inductance']) {
+                if (form.elements[name]) form.elements[name].readOnly = auto;
+            }
+            if (form.elements.target) form.elements.target.disabled = !auto;
+            if (form.elements.ripple) form.elements.ripple.disabled = !auto;
+            if (mode === 'current') form.elements.ma.disabled = !auto;
         }
-        byId('resistor-label').textContent = mode === 'summer' ? 'A' : ['inverting', 'lowpass', 'difference'].includes(mode) ? 'IN' : 'G';
-        byId('input-label').textContent = mode === 'lowpass' ? 'Input peak (V)' : ['summer', 'difference'].includes(mode) ? 'Input A (V)' : 'Input (V)';
-        byId('output-title').textContent = mode === 'lowpass' ? 'Ideal output peak' : 'Ideal output';
-        byId('gain-title').textContent = mode === 'lowpass' ? 'Gain magnitude' : mode === 'summer' ? 'Input A gain' : 'Signal gain';
-        byId('detail').hidden = true;
-        if (!form.checkValidity()) {
-            latest = pending = null;
-            byId('gain').textContent = byId('output').textContent = '—';
-            byId('limit').textContent = 'Enter values within the indicated input ranges.';
-            byId('source').disabled = true;
-            byId('share').disabled = true;
-            return;
+        if (!form.checkValidity()) return invalidate('Check the highlighted values and input ranges.');
+        const state = spec ? {mode} : readState();
+        if (spec) {
+            for (const name of Object.keys(spec.fields)) {
+                const input = byId('extra').querySelector('[name="' + name + '"]');
+                state[name] = input.type === 'number' ? input.valueAsNumber : input.value;
+            }
         }
-        const state = readState();
-        const result = calculate(state);
-        byId('gain').textContent = fmt(result.gain) + ' V/V';
-        byId('output').textContent = fmt(result.output) + ' V';
-        byId('formula').textContent = modes[mode].formula;
-        byId('detail').textContent = result.detail;
+        const result = spec ? spec.solve(state) : calculate(state);
+        if (result.error) return invalidate(result.error);
+        if (spec) {
+            for (const [key,value] of Object.entries(result.tuned || {})) {
+                form.elements[key].value = value;
+                state[key] = value;
+            }
+            saved.set(mode,state);
+            ['gain-title','gain','output-title','output'].forEach((id,i) => byId(id).textContent = result.metrics[i]);
+        } else {
+            byId('gain').textContent = fmt(result.gain) + ' V/V';
+            byId('output').textContent = fmt(result.output) + ' V';
+        }
+        byId('formula').textContent = result.formula || modes[mode].formula;
+        byId('detail').textContent = result.detail || '';
         byId('detail').hidden = !result.detail;
-        byId('limit').textContent = result.warning;
+        byId('limit').textContent = result.warning || '';
         latest = {state, source: makeSchematic(state, result)};
         byId('source').disabled = false;
         byId('share').disabled = !sdk.src;
@@ -303,7 +388,7 @@
             text.textContent = notices.join('\n\n');
             credits.append(heading, text);
             html.querySelector('footer').append(credits);
-            download('LM358-' + snapshot.state.mode + '.html', '<!doctype html>\n' + html.outerHTML, 'text/html;charset=utf-8');
+            download(filename(snapshot.state.mode) + '.html', '<!doctype html>\n' + html.outerHTML, 'text/html;charset=utf-8');
         } catch (error) {
             status.textContent = 'HTML export failed. ' + error.message;
         } finally {
@@ -312,7 +397,7 @@
     }
 
     byId('source').addEventListener('click', () => {
-        if (latest) download(filename, latest.source, 'text/plain;charset=utf-8');
+        if (latest) download(filename(latest.state.mode) + '.kicad_sch', latest.source, 'text/plain;charset=utf-8');
     });
     byId('share').addEventListener('click', share);
     form.addEventListener('submit', event => event.preventDefault());

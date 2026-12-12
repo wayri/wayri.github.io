@@ -111,7 +111,15 @@ The release records responsive browser checks. Those checks do not establish phy
 | Native HTML attachment in another app | Depends on whether that client executes interactive HTML and permits WebGL. A download link alone is not a supported integration. |
 | npm or a public package CDN | Not published as part of this release. Use the versioned static files or ZIP. |
 
-The [LM358 calculator](/assets/demos/lm358-live.html) can download a single HTML file that preserves the chosen circuit and input values. The calculator and schematic remain interactive when the client runs attachment scripts. Use the browser fallback for a static preview. For saved projects, [WayriCAD Portable Web Export](https://github.com/wayri/WayriCAD/blob/main/portable_web_export_plugin/README.md) packages selected schematic sheets, the PCB, BoM and supported 3D assets into an offline viewer.
+### Tune a circuit and share it
+
+Open the [LM2596 adjustable buck](/assets/demos/lm358-live.html?circuit=buck). Set 12 V input, 3.3 V target, 1 A load and 30% peak-to-peak inductor ripple. Auto chooses the closest E96 feedback resistor with a fixed 1 kΩ lower resistor and rounds inductance up to E24. The resulting 1.69 kΩ and 56 µH give 3.3087 V nominal. Switch to Manual to override R2 and L1. The [fixed 5 V version](/assets/demos/lm358-live.html?circuit=buck5) connects feedback directly to the output.
+
+Change C3 from Fitted to DNP (do not populate). With the default capacitors, the effective value drops from 430 to 330 µF. The exported sheet retains the wiring, sets the KiCad DNP flag and excludes the part from the BoM. The ripple estimate assumes equal capacitor ESR and ideal continuous conduction. Refer to the [TI LM2596 design procedure](https://www.ti.com/lit/ds/symlink/lm2596.pdf) for component selection and stability checks.
+
+Try the [LM317 current source](/assets/demos/lm358-live.html?circuit=current), [NE555 one-shot](/assets/demos/lm358-live.html?circuit=pulse), [INA180 shunt monitor](/assets/demos/lm358-live.html?circuit=sense), [RC filter](/assets/demos/lm358-live.html?circuit=rc-low) or [LM358 summer](/assets/demos/lm358-live.html?circuit=summer). Each example lists its own assumptions. These are nominal calculations and study schematics. External loads and sources, part tolerances, complete protection, footprints and board layout require separate design work.
+
+The [circuit workbench](/assets/demos/lm358-live.html) can download a single HTML file that preserves the chosen circuit and input values. The calculator and schematic remain interactive when the client runs attachment scripts. Use the browser fallback for a static preview. For saved projects, [WayriCAD Portable Web Export](https://github.com/wayri/WayriCAD/blob/main/portable_web_export_plugin/README.md) packages selected schematic sheets, the PCB, BoM and supported 3D assets into an offline viewer.
 
 The retired hosted preview service is not a dependency of the bundled HTML. No Forge login, app installation or platform account connection is needed to use the static release on this site.
 
