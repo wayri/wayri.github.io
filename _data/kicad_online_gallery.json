@@ -13,6 +13,42 @@
       "capture_context": "0.20.9 live extension capture · 30 Nov 2026"
     },
     {
+      "image": "/assets/images/projects/release-showcase-2026-12-04/online-stackup.webp",
+      "title": "Explore the board stackup in 3D",
+      "description": "Rotate the saved stackup and follow each layer across to its material and thickness. The vertical scale is exaggerated for inspection.",
+      "alt": "KiCad Online 0.35.0 Analytics on OLIMEX ESP32-P4 showing an exploded stackup diagram alongside the layer table.",
+      "width": 1520,
+      "height": 950,
+      "source": "https://github.com/OLIMEX/ESP32-P4-DevKit/tree/26705d36407a07324348927dfd30fbf4ffc1d94c/HARDWARE/ESP32-P4-DevKit-Rev.D1",
+      "capture_context": "0.35.0 local capture · OLIMEX ESP32-P4 DevKit",
+      "capture_version": "0.35.0",
+      "group": "latest"
+    },
+    {
+      "image": "/assets/images/projects/release-showcase-2026-12-04/online-schematic.webp",
+      "title": "Navigate a schematic by blocks",
+      "description": "Use the floating minimap to see the main sheet and follow its power, timing and decoder blocks.",
+      "alt": "KiCad Online 0.35.0 schematic of the KERO encoder with the floating hierarchy minimap open.",
+      "width": 1520,
+      "height": 950,
+      "source": "https://github.com/wayri/KERO/tree/7be8fef589bc28eee149323e3790ef95b0873032/encoder",
+      "capture_context": "0.35.0 local capture · KERO encoder",
+      "capture_version": "0.35.0",
+      "group": "design"
+    },
+    {
+      "image": "/assets/images/projects/release-showcase-2026-12-04/online-layout.webp",
+      "title": "Inspect the saved board layout",
+      "description": "Open a local design and inspect the saved copper alongside layout, 3D, BoM and Analytics tabs.",
+      "alt": "KiCad Online 0.35.0 dark layout workspace showing the OLIMEX ESP32-P4 DevKit PCB.",
+      "width": 1520,
+      "height": 950,
+      "source": "https://github.com/OLIMEX/ESP32-P4-DevKit/tree/26705d36407a07324348927dfd30fbf4ffc1d94c/HARDWARE/ESP32-P4-DevKit-Rev.D1",
+      "capture_context": "0.35.0 local capture · OLIMEX ESP32-P4 DevKit",
+      "capture_version": "0.35.0",
+      "group": "latest"
+    },
+    {
       "image": "/assets/images/projects/kicad-online/release-2026-11-30/comments-delta-dark.jpg",
       "title": "Scoped Highlight change comment deltas",
       "description": "Inspect before/after footprint and copper diffs, movement/rotation HUD callout pills, and GitHub issue threads directly beside the board.",

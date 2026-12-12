@@ -5,7 +5,7 @@
         <button type="button" id="site-menu-toggle" aria-label="Open navigation" title="Open navigation" aria-expanded="false" aria-controls="site-navigation"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
         <nav id="site-navigation" aria-label="Main navigation">
             <a href="{{ '/index.html' | relative_url }}"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>Home</a>
-            <a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects' or page.url contains '/kicad-webview' %} aria-current="page"{% endif %}>Projects</a>
+            <a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects' or page.url contains '/kicad-webview' or page.url contains '/wayricad' or page.url contains '/spike' or page.url contains '/kicad-online' or page.url contains '/step3-cad' or page.url contains '/kicad-viewer' %} aria-current="page"{% endif %}>Projects</a>
             <a href="{{ '/tools/' | relative_url }}"{% if page.url contains '/tools' %} aria-current="page"{% endif %}>Tools</a>
             <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog' %} aria-current="page"{% endif %}>Blog</a>
             <a href="{{ '/play/' | relative_url }}"{% if page.url contains '/play' or page.url contains '/pong' %} aria-current="page"{% endif %}>Play</a>

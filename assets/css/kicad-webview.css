@@ -52,7 +52,10 @@
 .wv-file input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
 .wv-caption { color: var(--muted); font-size: 12px; line-height: 1.65; }
 .wv-disclosure { font-size: 13px; color: var(--muted); border-left: 2px solid var(--link); padding: .3rem 0 .3rem 1rem; }
-.wv-section { padding: 4rem 0; margin-top: 2rem; border-top: 1px solid var(--rule); }
+.wv-section { padding: 3rem 0; margin-top: 1.5rem; border-top: 1px solid var(--rule); }
+.wv-details { margin-top: .8rem; }
+.wv-details summary { cursor: pointer; font-size: 13px; color: var(--link); }
+.wv-details p { margin: .5rem 0 0; }
 .wv-simple-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
 .wv-simple-grid > * { min-width: 0; }
 .wv-note { border: 1px solid var(--rule); border-radius: 8px; padding: 1.5rem; }
@@ -187,3 +190,8 @@
     .wv-pi-result > div:first-child { flex-basis:100%; min-width:0; }
     .wv-pi-result .wv-control-row > button { flex:1 1 160px; }
 }
+
+.webview-product .wv-eyebrow { font:500 14px/1.5 system-ui,sans-serif; text-transform:none; letter-spacing:0; }
+.webview-product .wv-hero h1 { letter-spacing:-.05em; font-weight:650; }
+.webview-product .wv-feature-grid > a { border-radius:10px; padding:16px; }
+.webview-product .wv-section-heading h2 { letter-spacing:-.035em; text-wrap:balance; }

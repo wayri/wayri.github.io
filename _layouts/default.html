@@ -90,34 +90,7 @@
     </main>
 
     <!-- Global Footer -->
-    <footer class="mt-auto border-t-2 border-themeBorder bg-themeContainer py-8 transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col space-y-6">
-            
-            <div class="border-b border-themeBorder/10 pb-6 relative overflow-hidden flex items-center">
-                <p class="text-sm font-mono text-themeMuted z-10 w-full text-center">
-                    A small break from engineering: <a href="{{ '/pong/' | relative_url }}" class="font-bold text-themeAccent font-sans tracking-widest uppercase ml-1 animate-pulse hover:underline">Rocket Pong</a>.
-                    <span class="block mt-2 text-[9px] opacity-20 hover:opacity-100 transition-opacity">SYS_RST [CLUE: Five letters; the third is uppercase]</span>
-                </p>
-            </div>
-
-            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-                <div class="font-mono text-sm text-themeMuted">
-                    &copy; <span id="year"></span> Yawar. Research, Engineering, Electronics, and Design.
-                </div>
-                <div class="flex space-x-6">
-                    <a href="{{ '/' | relative_url }}#contact" title="Contact details" aria-label="Contact details" class="text-themeMuted hover:text-themeAccent transition-colors">
-                        <i class="fa-brands fa-discord text-xl"></i>
-                    </a>
-                    <a href="https://github.com/wayri" target="_blank" class="text-themeMuted hover:text-themeAccent transition-colors">
-                        <i class="fa-brands fa-github text-xl"></i>
-                    </a>
-                    <a href="https://linkedin.com/in/yawar-badri" target="_blank" class="text-themeMuted hover:text-themeAccent transition-colors">
-                        <i class="fa-brands fa-linkedin text-xl"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </footer>
+    {% include site-footer.html %}
 
 </body>
 </html>

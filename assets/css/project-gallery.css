@@ -109,3 +109,22 @@
 .project-gallery-presentation .project-gallery-stage .project-gallery-info { height:100%; min-height:0; max-height:none; overflow:auto; }
 
 .kicad-online-page > header > .project-gallery-presentation { max-width:100%; }
+
+.project-gallery-presentation .project-gallery-controls {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto auto;
+    align-items:center;
+    gap:6px;
+    padding:8px 12px;
+}
+.project-gallery-presentation .project-gallery-controls [role="status"] {
+    order:0; min-height:0; font:500 13px/1.5 system-ui,sans-serif; font-variant-numeric:tabular-nums;
+}
+.project-gallery-presentation .project-gallery-controls [data-gallery-toggle] { order:1; }
+.project-gallery-presentation .project-gallery-controls [data-gallery-next] { order:2; }
+.project-gallery-presentation .project-gallery-controls button { border-radius:7px; }
+@container (max-width:410px) {
+    .project-gallery-presentation .project-gallery-controls { grid-template-columns:1fr 1fr 1fr; padding:6px; }
+    .project-gallery-presentation .project-gallery-controls button { padding-inline:4px; }
+    .project-gallery-presentation .project-gallery-controls [role="status"] { grid-column:1/-1; grid-row:1; }
+}

@@ -47,3 +47,42 @@
 .software-project .software-question p { margin:.7rem 0 0; font-size:.95rem; }
 .software-project table { width:100%; border-collapse:collapse; font-size:.92rem; }
 .software-project th, .software-project td { padding:.65rem .75rem; border-bottom:1px solid var(--rule); text-align:left; vertical-align:top; }
+
+.software-project .software-kicker, .software-project .software-related { font:500 .88rem/1.55 system-ui,sans-serif; text-transform:none; letter-spacing:0; }
+.software-project .software-related a { padding:10px 0; margin-right:12px; text-underline-offset:4px; }
+.software-project .software-hero-copy { min-width:0; }
+.software-project .software-hero h1 { font-size:clamp(2.25rem,5vw,4.25rem); letter-spacing:-.05em; text-wrap:balance; }
+.software-project .software-hero .software-lead { max-width:44ch; line-height:1.55; text-wrap:pretty; }
+.software-project .software-actions a { min-height:44px; border-radius:8px; font-weight:550; }
+.software-project .software-grid > article { border-radius:12px; padding:clamp(16px,2vw,24px); }
+
+.software-project > .software-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.75rem);
+    padding: 1rem 0 2rem;
+}
+.software-hero-copy { min-width: 0; }
+.software-hero-copy .software-lead { max-width: 36ch; margin: .9rem 0; line-height: 1.5; }
+.software-hero-copy .software-actions { gap: .55rem; margin: 1.25rem 0; }
+.software-project .software-hero > .project-gallery {
+    grid-column: auto;
+    grid-row: auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: var(--code);
+    box-shadow: 0 16px 40px color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.software-hero .project-gallery-stage { height: clamp(22rem, 40vw, 32rem); }
+.software-project .software-hero .project-gallery-stage figure { margin: 0; }
+.software-project .software-hero .project-gallery-stage img { border: 0; border-radius: 0; }
+.software-store-links a:first-child { background: var(--paper); border-color: var(--rule); color: var(--link); }
+@media (max-width: 800px) {
+    .software-project > .software-hero { grid-template-columns: minmax(0, 1fr); }
+    .software-hero .project-gallery-stage { height: clamp(20rem, 75vw, 30rem); }
+}

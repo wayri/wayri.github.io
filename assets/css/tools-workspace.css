@@ -521,3 +521,8 @@ html:not([data-theme="dark"]) #tools-workspace #tools-content .diagram-img {
 
 #tools-workspace .tools-sidebar-empty { padding:16px; color:var(--muted-text); font:13px/1.6 system-ui,sans-serif; }
 #tools-workspace .tools-sidebar-empty button { margin-top:8px; min-height:44px; color:var(--accent-color); text-decoration:underline; text-underline-offset:3px; }
+
+.tools-directory .tools-directory-intro h2 { font:600 clamp(1.6rem,3vw,2.4rem)/1.2 system-ui,sans-serif; letter-spacing:-.035em; }
+.tools-directory .tool-card { border:1px solid var(--frame-line); border-radius:10px; box-shadow:none; padding:16px; }
+.tools-directory .tool-card:is(:hover,:focus-visible) { border-color:var(--frame-link); }
+.tools-directory .tool-card-name { font:600 1rem/1.4 system-ui,sans-serif; }

@@ -101,3 +101,9 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
     body { max-width: none; padding: 0; background: white; color: black; font-size: 11pt; }
     a { color: inherit; }
 }
+
+.reading-layout article { scroll-margin-top:5rem; }
+.reading-layout .article-index li { margin:0; padding:12px 0; border-top:1px solid var(--rule); }
+.reading-layout .article-index a { text-decoration:none; }
+.reading-layout .article-index a:hover { text-decoration:underline; text-underline-offset:3px; }
+.reading-layout .article-content :is(h2,h3) { text-wrap:balance; scroll-margin-top:5rem; }

@@ -28,3 +28,8 @@
     .project-phone-pictures img { height:auto; max-height:280px; }
 }
 #current-work [id^="current-"] { scroll-margin-top:90px; }
+
+#current-work .group, .doc-container[id^="project-"] { border:1px solid var(--frame-line); border-radius:12px; box-shadow:none; min-width:0; }
+#current-work .group:hover, .doc-container[id^="project-"]:focus-within { border-color:var(--frame-link); }
+.doc-container[id^="project-"] h4 { font:600 1.3rem/1.3 system-ui,sans-serif; letter-spacing:-.025em; }
+.doc-container[id^="project-"] .project-links { font:500 14px/1.6 system-ui,sans-serif; }

@@ -14,6 +14,26 @@
         "source": "https://github.com/wayri/WayriCAD/blob/v4.8.6/quick_pi_plugin/README.md"
       },
       {
+        "image": "/assets/images/projects/release-showcase-2026-12-04/wayricad-portable-3d.png",
+        "title": "Inspect a board in an offline 3D review",
+        "description": "An exported HTML viewer groups saved parts, the 3D scene and selection properties in one window.",
+        "alt": "WayriCAD Portable Web Export viewing a 3D PCB with GND selected and its properties visible.",
+        "width": 1280,
+        "height": 800,
+        "context": "Portable Web Export documentation shipped with 5.1.0",
+        "source": "https://github.com/wayri/WayriCAD/blob/v5.1.0/portable_web_export_plugin/README.md"
+      },
+      {
+        "image": "/assets/images/projects/release-showcase-2026-12-04/wayricad-portable-pcb.png",
+        "title": "Follow a net through saved copper",
+        "description": "Switch the same portable review to PCB layout and inspect the saved connections and properties.",
+        "alt": "WayriCAD Portable Web Export PCB layout with a selected ground net and its properties dock.",
+        "width": 1280,
+        "height": 800,
+        "context": "Portable Web Export documentation shipped with 5.1.0",
+        "source": "https://github.com/wayri/WayriCAD/blob/v5.1.0/portable_web_export_plugin/README.md"
+      },
+      {
         "image": "/assets/images/projects/capabilities-2026-11-19/wayricad-power-path.png",
         "title": "Look inside a power rail",
         "description": "Inspect the Marble board’s saved inner-layer copper, mesh and voltage-drop gradient under a declared 1 V / 1 A example.",
@@ -48,6 +68,26 @@
         "height": 960,
         "context": "Development UI · 23 Oct 2026 · shipped in 0.4.3 docs; no solve",
         "source": "https://github.com/wayri/SPIKE/blob/v0.4.3/app/public/help/guides-current/manifest.json"
+      },
+      {
+        "image": "/assets/images/projects/release-showcase-2026-12-04/spike-marble-assembly.png",
+        "title": "Inspect Marble in the assembly workspace",
+        "description": "Review the imported board in 3D alongside the project tree and study controls.",
+        "alt": "SPIKE workspace with a 3D view of the public Marble board and an analysis setup panel.",
+        "width": 1440,
+        "height": 920,
+        "context": "Source preview 0.4.3 documentation · geometry and setup",
+        "source": "https://github.com/wayri/SPIKE/tree/v0.4.3/app/public/help"
+      },
+      {
+        "image": "/assets/images/projects/release-showcase-2026-12-04/spike-marble-layers.png",
+        "title": "Review the PCB layer by layer",
+        "description": "Switch to the layout and adjust layer visibility before setting up a study.",
+        "alt": "SPIKE Marble board layout with individual layers and visibility controls at right.",
+        "width": 1440,
+        "height": 920,
+        "context": "Source preview 0.4.3 documentation · saved geometry",
+        "source": "https://github.com/wayri/SPIKE/tree/v0.4.3/app/public/help"
       },
       {
         "image": "/assets/images/projects/capabilities-2026-11-19/spike-pi-terminals.jpg",
@@ -94,6 +134,17 @@
         "height": 650,
         "context": "WebView 2.0.5 · measured renderer 2.0.4 · Chrome 159 · Intel Arc 140T",
         "source": "https://wayri.github.io/kicad-webview/docs/performance/#layout-comparison"
+      },
+      {
+        "image": "/assets/images/projects/release-showcase-2026-12-04/webview-live-oscillator.jpg",
+        "title": "Watch a PCB take shape in the browser",
+        "description": "The recording follows a small relaxation oscillator as edits stream into the PCB, schematic and 3D views.",
+        "alt": "KiCad WebView live preview showing a 10 mm relaxation oscillator board in 3D.",
+        "width": 960,
+        "height": 570,
+        "context": "Live-preview recording included in SDK 1.2.5 documentation",
+        "source": "https://github.com/wayri/kicad-webview/blob/v1.2.5/docs/images/agentic-relax-osc-demo.gif",
+        "recording": "/assets/images/projects/release-showcase-2026-12-04/webview-live-oscillator.gif"
       },
       {
         "image": "/assets/images/projects/capabilities-2026-11-19/webview-photoreal.jpg",

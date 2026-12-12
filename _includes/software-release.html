@@ -5,6 +5,7 @@
 {% else %}
 <section class="software-release-update" data-software-release="{{ include.product }}" aria-label="{{ release.name }} release update">
     <header><div><p class="software-release-channel">{{ release.channel }}{% unless include.product == 'webview' %} · {{ release.released_on | date: '%d %b %Y' }}{% endunless %}</p><h2>{{ release.name }} {{ release_version }}{% if release.android %}<small>Android {{ release.android }}</small>{% endif %}</h2></div><a href="{{ release_url }}">Release notes &amp; downloads ↗</a></header>
-    <p>{{ release.summary }}</p><ul>{% for change in release.changes %}<li>{{ change }}</li>{% endfor %}</ul><p class="software-release-limit">{{ release.note }} <a href="{{ release.guide }}">Details &amp; scope ↗</a></p>
+    <p class="software-release-lead">{{ release.summary }}</p>
+    <details class="software-release-details"><summary>Release highlights</summary><ul>{% for change in release.changes %}<li>{{ change }}</li>{% endfor %}</ul><p class="software-release-limit">{{ release.note }} <a href="{{ release.guide }}">Details &amp; scope ↗</a></p></details>
 </section>
 {% endif %}
