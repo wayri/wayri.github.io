@@ -9,6 +9,11 @@
   --project-bar:#22221e;--project-bg:#171715;--project-line:#45453c;--project-muted:#b5b2a5;--project-accent:#e7c35b;--project-active:#423b25;--project-ink:#f0eee5}
   :host:has(.shell){--ink:#f0eee5;--surface:#171715;--bar:#22221e;--border:#45453c;--accent:#e7c35b;--muted:#b5b2a5;--button:#2c2c26;--button-border:#4d4b40;--button-ink:#f0eee5;--panel:#22221e;--menu:#22221e}
   :host([data-theme=light]):has(.shell){--ink:#292821;--surface:#f7f5ee;--bar:#fffef9;--border:#d3cfc1;--accent:#805b08;--muted:#615e53;--button:#fffef9;--button-border:#d3cfc1;--button-ink:#292821;--panel:#fffef9;--menu:#fffef9}
+  /* Released 2.0.x recreates its effect targets at 1x1 when entering or
+     leaving Translucent. Notify its existing content-box ResizeObserver
+     without changing the integer canvas dimensions or the camera. Remove
+     once all hosted demos use the renderer with appearance-time sizing. */
+  :host([data-appearance="translucent"]) .stage > .canvas{padding-right:.125px}
   .viewer-toolbar{gap:8px;padding:8px 10px;min-height:46px}
   .viewer-toolbar button,.viewer-toolbar select{min-height:34px;border-radius:7px}
   .viewer-inspector{border-radius:12px;box-shadow:0 10px 35px #0003}
