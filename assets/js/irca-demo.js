@@ -84,7 +84,6 @@
         host.classList.toggle('is-advanced', expanded);
         more.hidden = !productPreview;
         more.setAttribute('aria-expanded', String(expanded));
-        more.textContent = expanded ? 'Less · product view ↑' : 'More · design & analysis ↓';
         if (!viewer) return;
         viewer.setInspectOnSelect(expanded);
         if (!expanded) viewer.setInspectorOpen(false);
