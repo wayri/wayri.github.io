@@ -29,7 +29,7 @@ For a first classic-script embed, ZIP self-host or iframe, use [Quick start](/ki
 
 Open the [released PCB viewer](/assets/demos/embed.html?example=olimex&view=pcb&theme=dark), then use **Highlight settings** and **Layers**. Select a trace or part to compare highlighting modes; search for a copper layer and try Focus, Fit and Restore. In the [released 3D viewer](/assets/demos/embed.html?example=olimex&view=3d&theme=dark), open Layers and choose Reveal internal copper to enter Translucent appearance. The [project workspace](/assets/demos/embed.html?example=olimex&workspace=true&view=pcb&theme=dark) adds a Layers navigator tab for the active pane.
 
-The [0.3.0 release guide](/kicad-webview/docs/releases/) explains the new options, mobile lifecycle behavior and bounded performance measurements. These links use the released SDK; the approved IRCA demonstrations keep their separately maintained site runtime.
+The [release guide](/kicad-webview/docs/releases/) explains the new options, mobile lifecycle behavior and bounded performance measurements. These links use the released SDK; the approved IRCA demonstrations keep their separately maintained site runtime.
 
 ## Drawing sheets and PCB outlines
 
@@ -183,7 +183,7 @@ In the [hierarchy demo](/assets/demos/hierarchy.html), choose **Link PCB and 3D*
 - Use the shared component search and **Try a front-mounted part** / **Try a back-mounted part** to compare the two sides. **Fit PCB and 3D** restores an overview.
 - Pause **Cross-selection** to explore each pane independently, clear the linked selection, or unload both board views. Properties stay closed on selection unless you enable them in an inspector. On narrow screens the panes stack vertically.
 
-This website integration uses the library’s 0.3.0 <code>Viewer</code>, <code>linkViewers</code>, <code>selectPart(part, { locate:true })</code> and view-state APIs, plus a host-side [sheet/selection coordinator](/assets/js/webview-hierarchy-links.mjs) and [saved identity matcher](/assets/js/webview-project-selection.mjs). The schematic host resolves the selected sheet before forwarding selection; the library does not infer cross-file relationships from a component label alone. These small modules are available under MPL-2.0.
+This website integration uses the library’s <code>Viewer</code>, <code>linkViewers</code>, <code>selectPart(part, { locate:true })</code> and view-state APIs, plus a host-side [sheet/selection coordinator](/assets/js/webview-hierarchy-links.mjs) and [saved identity matcher](/assets/js/webview-project-selection.mjs). The schematic host resolves the selected sheet before forwarding selection; the library does not infer cross-file relationships from a component label alone. These small modules are available under MPL-2.0.
 
 Links require saved PCB footprint paths, symbol UUIDs and an exact sheet-instance context. Separate units of a physical component can link through verified native project annotations. Repeated sheet instances remain distinct. Objects with missing or ambiguous identities, power symbols and non-board items stay unlinked. The public Marble index is [bound to source revisions and SHA-256 hashes](/assets/demos/public-hardware/marble-part-links.json); its display PCB is checked before enabling links. Missing custom 3D models remain disclosed stand-ins, so selection does not imply complete model coverage.
 
@@ -294,14 +294,14 @@ The [drawing provenance](/assets/demos/public-hardware/PROVENANCE.json) and [mod
 Older hosted demonstration URLs forward to these current pages. The original versioned SDK files and downloadable ZIP archives retain their release contents and notices; they are not the current website showcases.
 
 
-## Full-net inspection in 1.0.0
+## Full-net inspection
 
 Saved copper clicks highlight the complete net by default in layer colors; plated vias remain gold. Properties retain the clicked object and show “Full net highlighted” with its scope. Turn off **Highlight entire net** for individual objects. Accent colors remain optional through `setHighlightStyle("dim", {color:"accent"})`.
 
 Use `viewer.setRenderQuality("photoreal-fast")` for fast studio rendering and `viewer.setExpand(100)` / `viewer.setExpand(0)` for smooth assembly expansion. Source-linked selection survives PCB/3D switches and project changes keep their source-bound net index. [Photoreal demo](/assets/demos/photoreal-fast.html) · [Expansion and limits](/kicad-webview/docs/expand-mode/).
 
 
-## Camera-preserving net focus in 1.0.0
+## Camera-preserving net focus
 
 Selecting a net, trace or pad with **Highlight entire net** enabled keeps the current 3D camera position, target and orientation, including selections coming from linked PCB views. It does not switch to Top. Explicit part selection still centers the part and shows its mounting side.
 

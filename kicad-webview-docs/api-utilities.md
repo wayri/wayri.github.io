@@ -7,7 +7,7 @@ permalink: /kicad-webview/docs/api-utilities/
 doc_section: api
 ---
 
-These APIs are available from release **0.3.0** onward. They describe caller-scripted presentation, saved hierarchy and validated input processing, not circuit simulation.
+They describe caller-scripted presentation, saved hierarchy and validated input processing, not circuit simulation.
 
 ## DemoController
 

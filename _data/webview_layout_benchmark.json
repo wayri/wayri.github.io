@@ -1502,7 +1502,7 @@
   "report": "https://github.com/wayri/kicad-webview/blob/6bbce9a2a9437fba74ed8aaefc559cb802ecb09d/docs/benchmarks/webview-2.0.4-layout-trials.md",
   "method": "https://github.com/wayri/kicad-webview/blob/6bbce9a2a9437fba74ed8aaefc559cb802ecb09d/docs/RENDERER-COMPARISON.md#published-webview-204",
   "raw": "https://raw.githubusercontent.com/wayri/kicad-webview/6bbce9a2a9437fba74ed8aaefc559cb802ecb09d/docs/benchmarks/webview-2.0.4-layout-matrix.json",
-  "chart": "https://github.com/wayri/kicad-webview/blob/6bbce9a2a9437fba74ed8aaefc559cb802ecb09d/docs/images/benchmark-webview-2.0.4.svg",
+  "chart": "/assets/images/benchmark-webview-layout.svg",
   "previous_report": "https://github.com/wayri/kicad-webview/blob/90f40938e40e4143a094aa8b9f9e55e690c8b47b/docs/benchmarks/webview-deferred-3d-trials.md",
   "marble_summary": "Berkeley Lab Marble: WebView 2.0.4 final redraw was 30 ms (Huaqiu ECAD Viewer SDK reached 21 ms) and post-GC JavaScript heap was 82.5 MiB (lowest measured).",
   "kero_olimex_summary": "KERO Encoder: WebView 2.0.4 final redraw was 24 ms (KiCanvas reached 22 ms) and post-GC JavaScript heap was 9 MiB (KiCanvas reached 5 MiB). OLIMEX ESP32-P4-DevKit Rev D1: WebView 2.0.4 final redraw was 24 ms (Huaqiu ECAD Viewer SDK reached 22 ms) and post-GC JavaScript heap was 21.2 MiB (KiCanvas reached 10.4 MiB)."

@@ -19,15 +19,15 @@ No package manager is required. Types in this reference use TypeScript notation 
 
 ## Public exports
 
-The table lists the full 2.0.0 browser entry point. npm/CDN currently serve {{ site.data.webview_release.npm }}. The npm package also provides focused `/lite`, `/hierarchy`, `/bom`, `/results` and `/html` imports and experimental `/integrations` and `/slack` adapters.
+The table lists the full {{ site.data.webview_release.npm }} browser entry point. npm/CDN currently serve {{ site.data.webview_release.npm }}. The npm package also provides focused `/lite`, `/hierarchy`, `/bom`, `/results` and `/html` imports and experimental `/integrations` and `/slack` adapters.
 
 | Export | Purpose and detailed contract |
 | --- | --- |
-| `BOMViewer`, `buildBOM`, `analyzeBoard`, `bomToCSV` | 0.5.0 saved BoM, board statistics and linked selection. [BoM and board data guide](/kicad-webview/docs/bom-analytics/). |
+| `BOMViewer`, `buildBOM`, `analyzeBoard`, `bomToCSV` | Saved BoM, board statistics and linked selection. [BoM and board data guide](/kicad-webview/docs/bom-analytics/). |
 | `Viewer`, `KiCadViewer` | The same compact viewer class. [Construction, loading, inspection, cameras, layers, analysis and events](/kicad-webview/docs/api-viewer/#viewer). |
 | `registerKiCadViewer` | Register the optional HTML custom element. [Signature and attributes](/kicad-webview/docs/api-viewer/#registerkicadviewer). |
 | `ProjectViewer`, `AdvancedKiCadViewer` | The same two-pane project wrapper. [Methods, options and events](/kicad-webview/docs/api-project/#projectviewer). |
-| `WorkspaceViewer`, `parseSimulationWorkbook`, `parseSimulationCSV` | [Unified viewer, workbook and plot tools in 2.0.0](/kicad-webview/docs/workspace/). |
+| `WorkspaceViewer`, `parseSimulationWorkbook`, `parseSimulationCSV` | [Unified viewer, workbook and plot tools](/kicad-webview/docs/workspace/). |
 | `ViewerInset` | [Mount a contextual drawing inside a host-controlled panel](/kicad-webview/docs/panels-and-insets/). |
 | `attachReviewPanel`, `parseReview` | [Mount and validate saved review comments](/kicad-webview/docs/api-utilities/#review-comments). |
 | `EMBED_API_VERSION` | [Contract identifier](#embed-api-version). |

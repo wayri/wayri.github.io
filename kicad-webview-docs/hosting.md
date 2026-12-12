@@ -17,9 +17,7 @@ Use the immutable self-hosted {{ site.data.webview_release.self_hosted }} browse
 https://wayri.github.io/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/
 ```
 
-[{{ site.data.webview_release.self_hosted }} file checksums](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/RELEASE.json) · [Matching source and download](https://github.com/wayri/kicad-webview/releases/tag/v{{ site.data.webview_release.self_hosted }}). The current npm/CDN version is {{ site.data.webview_release.npm }}; the [hosted 0.3.0 compatibility files](/assets/lib/kicad-webview/releases/0.3.0/RELEASE.json) stay available.
-
-The [beta.2 ZIP](/assets/lib/kicad-webview/downloads/kicad-webview-0.1.0-beta.2.zip) and its [hosted files](/assets/lib/kicad-webview/releases/0.1.0-beta.2/RELEASE.json) remain available as a historical archive.
+[{{ site.data.webview_release.self_hosted }} file checksums](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/RELEASE.json) · [Matching source and download](https://github.com/wayri/kicad-webview/releases/tag/v{{ site.data.webview_release.self_hosted }}). The current npm/CDN version is {{ site.data.webview_release.npm }}.
 
 Serve JavaScript with a JavaScript MIME type and JSON manifests as JSON. Modules require an HTTP(S) context with permitted origins. A relative design URL is resolved against the supplied loading base; the iframe uses its own page as that base. For readable examples see [quick start](/kicad-webview/docs/quick-start/).
 

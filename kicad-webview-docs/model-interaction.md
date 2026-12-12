@@ -12,12 +12,12 @@ press a button or turn a knob. **These are virtual presentation controls.** They
 do not run firmware, emulate a peripheral bus, predict electrical behavior,
 connect to hardware or edit the KiCad design. Your page supplies the behavior.
 
-This guide uses **0.3.0** and its public `DemoController` API. It does not
+This guide uses the public `DemoController` API. It does not
 depend on the later site-specific interaction-locking API. For exact signatures,
 see [DemoController](/kicad-webview/docs/api-utilities/#democontroller) and
 [face selection](/kicad-webview/docs/api-viewer/#cameras).
 
-[Open the approved IRCA interaction demo](/assets/demos/model-interaction.html) to try the website’s existing review integration. It uses the site-demo bundle and approved IRCA display models; the portable 0.3.0 API example below uses the credited public OLIMEX files.
+[Open the approved IRCA interaction demo](/assets/demos/model-interaction.html) to try the website’s existing review integration. It uses the site-demo bundle and approved IRCA display models; the portable API example below uses the credited public OLIMEX files.
 
 ## Choose actual geometry
 
@@ -311,10 +311,8 @@ invalidate the controller.
 Call `demo.dispose()` when unmounting; it is idempotent and does not dispose the
 viewer you supplied. Dispose that viewer separately. Cancel pending face picks
 with an `AbortSignal`. Listen for `error` and `suspend`, and handle asynchronous
-host work so a late completion cannot repaint a replaced scene. This release has
-no public `modelsready` event or focused interaction-locking method; do not copy
-newer site-only calls into a 0.3.0 integration.
+host work so a late completion cannot repaint a replaced scene. Use the public API below. Keep site-specific interaction helpers separate from portable integrations.
 
 See [other runnable examples](/kicad-webview/docs/examples/), the
 [full controller API](/kicad-webview/docs/api-utilities/#democontroller) and
-[versioned source](https://github.com/wayri/kicad-webview/blob/v0.3.0/docs/INTERACTIVE-DEMO.md).
+[versioned source](https://github.com/wayri/kicad-webview/blob/main/docs/INTERACTIVE-DEMO.md).

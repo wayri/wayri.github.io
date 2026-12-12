@@ -86,14 +86,14 @@
     "url": "/kicad-webview/",
     "slides": [
       {
-        "image": "/assets/images/projects/kicad-webview/release-2026-11-30/benchmark-1.2.4-kicanvas.svg",
-        "title": "v1.2.4 WebGL2 vs. KiCanvas benchmarks",
-        "description": "Measured live in Edge CDP (1600×960): 0.5–3.0 ms WebGL2 GPU draw, 0.00% jank on KERO, 44% lower JS heap than kicanvas.org on ESP32-P4, 0.27–5.10 ms O(1) cross-selection, and 2.08 s local (8.23 s remote vs 12.42 s KiCanvas) load on 42 MB Marble.",
-        "alt": "KiCad WebView 1.2.4 WebGL2 vs KiCanvas benchmark chart comparing p95 frame time, GPU draw, jank percentage, cross-selection latency and JS heap across KERO, ESP32-P4 and 42 MB Marble.",
-        "width": 960,
-        "height": 540,
-        "context": "1.2.4 Edge CDP WebGL2 benchmark · 30 Nov 2026 · src/webgl2-2d.mjs",
-        "source": "https://github.com/wayri/kicad-webview/releases/tag/v1.2.4"
+        "image": "/assets/images/benchmark-webview-summary.svg",
+        "title": "PCB Layout performance across four viewers",
+        "description": "36 trials on KERO, OLIMEX and Marble. On Marble, WebView reached Layout in 3.02 s and retained 82.5 MiB of JS heap. Its final redraw took 30 ms against the fastest 21 ms.",
+        "alt": "Median load, heap, peak browser RAM, wheel response, redraw and selection for WebView, KiCanvas, Huaqiu and Prism.",
+        "width": 1120,
+        "height": 650,
+        "context": "WebView 2.0.5 · measured renderer 2.0.4 · Chrome 159 · Intel Arc 140T",
+        "source": "https://wayri.github.io/kicad-webview/docs/performance/#layout-comparison"
       },
       {
         "image": "/assets/images/projects/capabilities-2026-11-19/webview-photoreal.jpg",

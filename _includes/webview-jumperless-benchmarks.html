@@ -1,4 +1,5 @@
 <section id="benchmarks" class="wv-section" aria-labelledby="jumperless-benchmark-title">
+  <details><summary>Historical 3D measurements · Jumperless V5 zoom and pinch</summary>
   <div class="wv-section-heading">
     <div><p class="wv-eyebrow">3D performance · WebView 1.2.7</p><h2 id="jumperless-benchmark-title">Jumperless V5 zoom and pinch with GND highlighted</h2></div>
     <p>Mobile pinch had shorter frame gaps. The slowest desktop zoom trial improved, while the median desktop trial was slightly slower.</p>
@@ -19,4 +20,5 @@
   </div>
   <p>The slowest desktop zoom trial’s p95 fell from <strong>86.6 to 52.4 ms</strong>. Post-GC JavaScript heap stayed near <strong>232 MiB</strong>. The touch run used Chrome at 390 × 844 on the same Intel Arc desktop GPU. Physical phone performance remains unmeasured.</p>
   <p>{% unless page.url == '/assets/demos/jumperless.html' %}<a href="{{ '/assets/demos/jumperless.html' | relative_url }}">Open the interactive Jumperless 3D demo</a> · {% endunless %}{% unless page.doc_section == 'performance' %}<a href="{{ '/kicad-webview/docs/performance/' | relative_url }}">Benchmark methodology</a> · {% endunless %}<a href="https://github.com/wayri/kicad-webview/blob/v1.2.7/docs/RENDERER-COMPARISON.md">Release measurement record</a></p>
+  </details>
 </section>

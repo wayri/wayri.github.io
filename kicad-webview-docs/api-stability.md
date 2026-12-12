@@ -7,7 +7,7 @@ permalink: /kicad-webview/docs/api-stability/
 doc_section: api-stability
 ---
 
-KiCad WebView **{{ site.data.webview_release.self_hosted }}** is the self-hosted SDK release covered by this guide. Its stable core embed contract is **1.0**, reported by `EMBED_API_VERSION`. For integrations, pin the SDK version and use the [public package entry points and declarations](/kicad-webview/docs/api/). The [website API reference](https://wayri.github.io/kicad-webview/docs/api/) includes browser examples. Renderer internals and generated chunk names can change between releases.
+This guide covers npm **{{ site.data.webview_release.npm }}** and the standalone kit **{{ site.data.webview_release.self_hosted }}**. The stable core embed contract is **1.0**, reported by `EMBED_API_VERSION`. For integrations, pin the SDK version and use the [public package entry points and declarations](/kicad-webview/docs/api/). The [website API reference](https://wayri.github.io/kicad-webview/docs/api/) includes browser examples. Renderer internals and generated chunk names can change between releases.
 
 For the stable core API, removing or incompatibly changing a documented stable method, option, event or typed core export requires a new major version. Minor releases can add backward-compatible capabilities; patch releases can correct bugs. Rendering fidelity, diagnostics and bounded input validation can improve without preserving an earlier incorrect picture or accepting malformed files.
 
@@ -17,7 +17,7 @@ Existing `Viewer` and `ProjectViewer` embeds retain their API. The core contract
 
 ## Upgrading from 1.0 or 1.1
 
-The core contract remains `1.0`. Version 1.2.7 includes project review panels, compact hierarchy navigation, and support for saved worksheet templates and PCB outlines. The full entry exposes `attachReviewPanel` and `parseReview`. Standalone HTML supports read-only review data. A writable host provides its own send adapter. See the [review API](/kicad-webview/docs/api-utilities/#review-comments) and [worksheet and outline API](/kicad-webview/docs/api-viewer/#worksheets-and-pcb-outlines).
+The core contract remains `1.0`. The viewer includes project review panels, compact hierarchy navigation, and support for saved worksheet templates and PCB outlines. The full entry exposes `attachReviewPanel` and `parseReview`. Standalone HTML supports read-only review data. A writable host provides its own send adapter. See the [review API](/kicad-webview/docs/api-utilities/#review-comments) and [worksheet and outline API](/kicad-webview/docs/api-viewer/#worksheets-and-pcb-outlines).
 
 ## Upgrading from 0.8.0
 

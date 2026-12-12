@@ -17,19 +17,6 @@ doc_section: license
 
 KiCad WebView `{{ site.data.webview_release.npm }}` is public on [npm](https://www.npmjs.com/package/@wayrisignals/kicad-webview) and [jsDelivr](https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/), under MPL-2.0. Matching source: [v{{ site.data.webview_release.npm }}](https://github.com/wayri/kicad-webview/tree/v{{ site.data.webview_release.npm }}). The npm package excludes legacy board fixtures and fixture-backed examples. [Installation and no-Node examples](/kicad-webview/docs/quick-start/).
 
-## Historical immutable hosted SDK (beta.2)
-
-| Item | Value |
-| --- | --- |
-| Release | `0.1.0-beta.2` |
-| Source revision | `86b375e5f5c3f2f04df6d6c44119c25b0b2b14ee` |
-| API contract | `1.0-beta` |
-| Owner-authored software license | `MPL-2.0` |
-| Download size | 2,817,475 bytes (2.82 MB) |
-| ZIP SHA-256 | `de31ccbe99814c541d4758bd0c36f171c8ad19b0df143be37e9165360e139629` |
-
-[Download the ZIP](/assets/lib/kicad-webview/downloads/kicad-webview-0.1.0-beta.2.zip) · [GitHub release](https://github.com/wayri/kicad-webview/releases/tag/v0.1.0-beta.2) · [File checksums](/assets/lib/kicad-webview/releases/0.1.0-beta.2/RELEASE.json) · [Distribution README](/assets/lib/kicad-webview/releases/0.1.0-beta.2/README.md)
-
 ## Software license and matching source
 
 KiCad WebView’s owner-authored software is released under the [Mozilla Public License 2.0](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/LICENSE). Commercial use, self-hosting and integration into a proprietary application do not require individual approval. The complete license is authoritative; this summary does not replace it.
@@ -46,21 +33,35 @@ The software license does not license your PCB designs, third-party models, docu
 
 ## Notices supplied with this release
 
-- [MPL-2.0 text](/assets/lib/kicad-webview/releases/0.1.0-beta.2/LICENSE)
-- [Licensing guide and matching-source offer](/assets/lib/kicad-webview/releases/0.1.0-beta.2/LICENSING.md)
-- [Third-party notices](/assets/lib/kicad-webview/releases/0.1.0-beta.2/THIRD-PARTY-NOTICES.md)
-- [Source provenance](/assets/lib/kicad-webview/releases/0.1.0-beta.2/SOURCE-PROVENANCE.json)
-- [SPIKE engine subset notice](/assets/lib/kicad-webview/releases/0.1.0-beta.2/SPIKE-ENGINE-NOTICE.md)
-- [Three.js license](/assets/lib/kicad-webview/releases/0.1.0-beta.2/THREE-LICENSE)
-- [fzstd license](/assets/lib/kicad-webview/releases/0.1.0-beta.2/FZSTD-LICENSE)
-- [Historical Pocket KiView license record](/assets/lib/kicad-webview/releases/0.1.0-beta.2/licenses/Pocket-KiView-Source-Available-1.0.txt)
-- [Legacy beta.2 inverter fixture provenance](/assets/lib/kicad-webview/releases/0.1.0-beta.2/demo/PROVENANCE.json)
+- [MPL-2.0 text](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/LICENSE)
+- [Licensing guide and matching-source offer](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/LICENSING.md)
+- [Third-party notices](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/THIRD-PARTY-NOTICES.md)
+- [Source provenance](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/SOURCE-PROVENANCE.json)
+- [SPIKE engine subset notice](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/SPIKE-ENGINE-NOTICE.md)
+- [Three.js license](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/THREE-LICENSE)
+- [fzstd license](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/FZSTD-LICENSE)
+- [Historical Pocket KiView license record](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/licenses/Pocket-KiView-Source-Available-1.0.txt)
 
 ## Immutable versioned files
 
-URLs under `/assets/lib/kicad-webview/releases/0.1.0-beta.2/` identify this release. Preserve their bytes when mirroring and verify them against `RELEASE.json`. Publish changed files under a new version path. The product page’s independently maintained site demonstrations can contain later APIs; use documentation matching your copy.
+URLs under `/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/` identify this release. Preserve their bytes when mirroring and verify them against `RELEASE.json`. Publish changed files under a new version path. The product page’s independently maintained site demonstrations can contain later APIs; use documentation matching your copy.
 
 ## Archived beta.1
 
 The immutable [0.1.0-beta.1 download](/assets/lib/kicad-webview/downloads/kicad-webview-0.1.0-beta.1.zip) retains the [source-available license 1.0 supplied with that copy](/assets/lib/kicad-webview/releases/0.1.0-beta.1/LICENSE), including its commercial-permission requirement. Its source revision is `f2dd521388a29b0aea0be920e19f71edcce0f164`; [its original manifest](/assets/lib/kicad-webview/releases/0.1.0-beta.1/RELEASE.json) identifies its bytes. No archived asset or notice was rewritten. Choose the current MPL-2.0 release for new integrations.
 
+
+## Historical immutable hosted SDK (beta.2)
+
+| Item | Value |
+| --- | --- |
+| Release | `0.1.0-beta.2` |
+| Source revision | `86b375e5f5c3f2f04df6d6c44119c25b0b2b14ee` |
+| API contract | `1.0-beta` |
+| Owner-authored software license | `MPL-2.0` |
+| Download size | 2,817,475 bytes (2.82 MB) |
+| ZIP SHA-256 | `de31ccbe99814c541d4758bd0c36f171c8ad19b0df143be37e9165360e139629` |
+
+[Download the ZIP](/assets/lib/kicad-webview/downloads/kicad-webview-0.1.0-beta.2.zip) · [GitHub release](https://github.com/wayri/kicad-webview/releases/tag/v0.1.0-beta.2) · [File checksums](/assets/lib/kicad-webview/releases/0.1.0-beta.2/RELEASE.json) · [Distribution README](/assets/lib/kicad-webview/releases/0.1.0-beta.2/README.md)
+
+- [Legacy beta.2 inverter fixture provenance](/assets/lib/kicad-webview/releases/0.1.0-beta.2/demo/PROVENANCE.json)

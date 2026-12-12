@@ -24,7 +24,7 @@ Use a script tag to embed an interactive KiCad schematic, PCB layout or 3D board
 
 ## Unified workspace
 
-[Open the KERO demo](/assets/lib/kicad-webview/releases/2.0.2/workspace.html) or [copy the workspace embed and live preview command](/kicad-webview/docs/workspace/). `WorkspaceViewer` is included in the full self-hosted SDK.
+[Open the KERO demo](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/workspace.html) or [copy the workspace embed and live preview command](/kicad-webview/docs/workspace/). `WorkspaceViewer` is included in the full self-hosted SDK.
 
 ## Self-hosted {{ site.data.webview_release.self_hosted }} SDK
 
@@ -53,7 +53,7 @@ These paths assume that you host the SDK and sample manifest at the shown locati
 
 <span id="self-hosted-050-sdk"></span>
 
-For 1.2.0 drawing sheets and board outlines, [try the KERO demo](/assets/demos/worksheets.html) or [see the worksheet API](/kicad-webview/docs/api-viewer/#worksheets-and-pcb-outlines).
+For drawing sheets and board outlines, [try the KERO demo](/assets/demos/worksheets.html) or [see the worksheet API](/kicad-webview/docs/api-viewer/#worksheets-and-pcb-outlines).
 
 ## Versioned browser files
 
@@ -90,7 +90,7 @@ await viewer.load('/designs/project.zip', { view: '3d' });
 
 Replace `/designs/project.zip` with your own supported design URL. Cross-origin sources must permit CORS. Dispose the viewer when its host is permanently unmounted. The package also exports `/lite`, `/hierarchy` and `/slack` entry points; see the [GitHub README](https://github.com/wayri/kicad-webview#readme) for their scope.
 
-`@latest` follows the current stable release; pin the exact version above for reproducible installs. The package includes the viewer, matching source, types and notices, but excludes legacy board fixtures and fixture-backed demo pages. Existing IRCA and public-board demonstrations remain on this website. Both this npm release and the hosted beta.2 SDK use MPL-2.0; preserve the notices supplied with the copy you use.
+`@latest` follows the current stable release; pin the exact version above for reproducible installs. The package includes the viewer, matching source, types and notices, but excludes legacy board fixtures and fixture-backed demo pages. Existing IRCA and public-board demonstrations remain on this website. Both this npm release and the standalone SDK use MPL-2.0; preserve the notices supplied with the copy you use.
 
 ## Classic script
 
@@ -187,13 +187,13 @@ The example encodes an absolute source URL. A relative `src` resolves against `e
 
 ## Self-host the ZIP
 
-1. [Download the archived beta.2 release ZIP](/assets/lib/kicad-webview/downloads/kicad-webview-0.1.0-beta.2.zip).
+1. [Download the standalone SDK ZIP](https://github.com/wayri/kicad-webview/releases/tag/v{{ site.data.webview_release.self_hosted }}).
 2. Unpack it and keep the release files, `LICENSE`, notices and `licenses/` together. Preserve relative paths.
 3. Serve the directory through your approved static HTTP(S) host. No runtime Node service is required.
 4. Open `embed.html` with an approved source parameter, or `export.html`.
 5. Point your application’s script/import URLs at your versioned copy. Do not change bytes under an already published release version.
 
-The [release manifest](/assets/lib/kicad-webview/releases/0.1.0-beta.2/RELEASE.json) supplies SHA-256 file checksums and a classic-script SRI value. Keep the entire release when you need all entry points. A smaller integration still needs the dependencies and notices required by the files it uses.
+The [release manifest](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/RELEASE.json) supplies SHA-256 file checksums and a classic-script SRI value. Keep the entire release when you need all entry points. A smaller integration still needs the dependencies and notices required by the files it uses.
 
 ## Export a self-contained HTML viewer
 

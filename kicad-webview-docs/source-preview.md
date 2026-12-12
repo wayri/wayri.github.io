@@ -7,7 +7,7 @@ permalink: /kicad-webview/docs/source-preview/
 doc_section: examples
 ---
 
-The [KERO linked workspace](/assets/demos/kero-linked.html) now uses stable **KiCad WebView 1.0.0**, available from npm, jsDelivr, UNPKG and self-hosted files. The former source-preview URL is retained for existing links. [Release and migration notes](/kicad-webview/docs/api-stability/).
+The [KERO linked workspace](/assets/demos/kero-linked.html) now uses stable **KiCad WebView {{ site.data.webview_release.self_hosted }}**, available from npm, jsDelivr, UNPKG and self-hosted files. The former source-preview URL is retained for existing links. [Release and migration notes](/kicad-webview/docs/api-stability/).
 
 Select a sheet, part, pad or saved net to cross-highlight the other panes. Each camera remains independent. Net selection retains the 3D camera; explicit part selection frames its mounting side. Compact controls and the website's warm palette remain unchanged. On phones, panes stack; use the page gutter to scroll.
 
@@ -31,7 +31,7 @@ Self-host the [versioned distribution](/assets/lib/kicad-webview/releases/{{ sit
 KERO Encoder drawings are pinned to [wayri/KERO revision 7be8fef](https://github.com/wayri/KERO/tree/7be8fef589bc28eee149323e3790ef95b0873032/encoder), supplied by Yawar Badri (wayri). The [provenance manifest](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/demo/PROVENANCE.json) records exact paths, sizes and hashes. External component models are not bundled; labelled stand-ins are not original mechanical models. Consult upstream for hardware terms. Viewer software is MPL-2.0. [Development acknowledgements, including AI assistance](/kicad-webview/docs/acknowledgements/).
 
 
-## Camera-preserving net focus in 1.0.0
+## Camera-preserving net focus
 
 Selecting a net, trace or pad with **Highlight entire net** enabled keeps the current 3D camera position, target and orientation, including selections coming from linked PCB views. It does not switch to Top. Explicit part selection still centers the part and shows its mounting side.
 

@@ -1,6 +1,7 @@
 {% assign comparison = site.data.webview_layout_benchmark %}
 {% assign show_detail = false %}
 {% if page.doc_section == 'performance' %}{% assign show_detail = true %}{% endif %}
+<span id="benchmarks-124"></span>
 <section id="layout-comparison" class="wv-section" aria-labelledby="layout-comparison-title">
   <div class="wv-section-heading">
     <div><h2 id="layout-comparison-title">KiCad PCB viewer benchmarks</h2></div>
@@ -14,6 +15,10 @@
     {% endif %}
     | <a href="{{ comparison.chart }}">View the full chart</a> | <a href="{{ comparison.raw }}">Download the raw timing data</a> | <a href="{{ comparison.method }}">Read the methodology</a>
   </p>
+  <p>npm {{ site.data.webview_release.npm }} uses the same renderer as the tested build. Only four version strings changed in the ES module. <a href="https://github.com/wayri/kicad-webview/blob/main/docs/RENDERER-COMPARISON.md#published-webview-204">Check module hashes</a>.</p>
+  <figure class="wv-study-figure">
+    <a href="{{ comparison.chart }}"><img src="{{ comparison.chart }}" width="1120" height="1848" loading="lazy" style="display:block;width:100%;height:auto" alt="36 PCB trials comparing ready time, RAM, input latency, frame pacing and GPU time across four viewers. Open full-size chart."></a>
+  </figure>
   {% for item in comparison.sections %}
     {% if forloop.first or show_detail %}
       <h3>{{ item.title | escape }}</h3>

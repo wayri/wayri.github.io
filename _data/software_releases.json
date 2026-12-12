@@ -58,17 +58,17 @@
   },
   "webview": {
     "name": "KiCad WebView",
-    "channel": "Stable self-hosted SDK",
+    "channel": "npm and CDN",
     "released_on": "2026-12-10",
     "repo": "wayri/kicad-webview",
-    "version": "2.0.0",
+    "version": "2.0.5",
     "summary": "Single-ribbon Schematic, Layout, 3D and BoM workspace with saved-edit previews and simulation plots.",
     "changes": [
       "Open a saved design in one workspace with compact inspection in dark and light modes.",
       "Follow local saves and drive the active tab, camera, zoom and orbit through trusted view commands.",
       "Inspect KiCad JSON simulator workbooks and plot saved CSV traces. Marble BoM import used 13.5% less peak process memory in matched tests."
     ],
-    "note": "2.0.0 is available on GitHub and the website. npm and the package CDNs currently serve 1.2.7.",
-    "guide": "https://github.com/wayri/kicad-webview/releases/tag/v2.0.0"
+    "note": "The 36 desktop trials cover the published 2.0.4 renderer. The documentation patch changes only version strings in the browser module.",
+    "guide": "https://wayri.github.io/kicad-webview/docs/performance/#layout-comparison"
   }
 }

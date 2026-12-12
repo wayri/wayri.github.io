@@ -7,7 +7,7 @@ permalink: /kicad-webview/docs/workspace/
 doc_section: workspace
 ---
 
-KiCad WebView 2.0.0 adds a single-ribbon workspace with Schematic, Layout, 3D and BoM. The drawing chooser opens listed sheets, boards, worksheets and manufacturing files. The properties panel stays compact and docks at the bottom on narrow screens. [Try the KERO workspace](/assets/lib/kicad-webview/releases/2.0.2/workspace.html).
+KiCad WebView includes a single-ribbon workspace with Schematic, Layout, 3D and BoM. The drawing chooser opens listed sheets, boards, worksheets and manufacturing files. The properties panel stays compact and docks at the bottom on narrow screens. [Try the KERO workspace](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/workspace.html).
 
 ## Start a local preview
 
@@ -25,7 +25,7 @@ The server follows saves to the selected directory. The active drawing retains i
 <div id="design" style="height:70dvh;min-height:360px"></div>
 <script type="module">
   import {WorkspaceViewer} from
-    'https://wayri.github.io/assets/lib/kicad-webview/releases/2.0.2/kivi-viewer.js';
+    'https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kivi-viewer.js';
 
   const viewer = new WorkspaceViewer('#design');
   if (await viewer.loadProject('./project.json')) {
@@ -41,4 +41,4 @@ A trusted host can call `refreshProject(manifest)` after a save notification and
 
 Open a modern JSON-format KiCad workbook or a plot CSV through **More**. A workbook provides saved commands, signals and measurements. CSV provides exported numeric samples. The plot shows a selectable real-valued trace on linear axes. A legacy workbook can be resaved from a recent KiCad release. The preview displays saved data without running a solver.
 
-[Full workspace API, file coverage and command examples](https://github.com/wayri/kicad-webview/blob/v2.0.0/docs/WORKSPACE.md) · [Measured BoM load and memory](/kicad-webview/docs/performance/#bom-import-in-200)
+[Full workspace API, file coverage and command examples](https://github.com/wayri/kicad-webview/blob/main/docs/WORKSPACE.md) · [Measured BoM load and memory](/kicad-webview/docs/performance/#bom-import-in-200)

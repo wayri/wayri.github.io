@@ -7,7 +7,7 @@ permalink: /kicad-webview/docs/expand-mode/
 doc_section: examples
 ---
 
-[Try OLIMEX and IRCA](/assets/demos/photoreal-fast.html). These additions are included in stable **1.0.0** from npm, CDN and the self-hosted SDK.
+[Try OLIMEX and IRCA](/assets/demos/photoreal-fast.html). These additions are included in stable **{{ site.data.webview_release.self_hosted }}** from npm, CDN and the self-hosted SDK.
 
 ## A two-stage assembly view
 
@@ -40,7 +40,7 @@ The overlay has bounded instance, source-mesh and edge budgets; a visible notice
 Copper clicks highlight the full saved net by default in its layer colors. Only selected-net plated vias stay gold during Dim net focus; the optional accent style remains available.
 
 
-## Camera-preserving net focus in 1.0.0
+## Camera-preserving net focus
 
 Selecting a net, trace or pad with **Highlight entire net** enabled keeps the current 3D camera position, target and orientation, including selections coming from linked PCB views. It does not switch to Top. Explicit part selection still centers the part and shows its mounting side.
 

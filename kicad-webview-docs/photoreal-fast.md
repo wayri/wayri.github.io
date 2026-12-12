@@ -9,7 +9,7 @@ doc_section: examples
 
 [Inspect OLIMEX](/assets/demos/photoreal-fast.html?board=olimex) · [Inspect IRCA](/assets/demos/photoreal-fast.html?board=irca)
 
-Photoreal Fast is available in stable **1.0.0** from npm, CDN and the self-hosted SDK. The demo keeps its controls compact and lets you compare Standard, Photoreal Fast and enhanced Presentation in one viewer.
+Photoreal Fast is available in stable **{{ site.data.webview_release.self_hosted }}** from npm, CDN and the self-hosted SDK. The demo keeps its controls compact and lets you compare Standard, Photoreal Fast and enhanced Presentation in one viewer.
 
 ## Embed without Node.js
 

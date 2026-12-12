@@ -1,4 +1,4 @@
-import {Viewer,WayriCADResultsViewer} from '/assets/lib/kicad-webview/releases/1.2.7/kivi-viewer.js';
+import {Viewer,WayriCADResultsViewer} from '/assets/lib/kicad-webview/releases/2.0.2/kivi-viewer.js';
 import {fetchGallery,requestedCase} from './webview-wayricad-gallery.mjs';
 
 const $=selector=>document.querySelector(selector);

@@ -7,9 +7,9 @@ doc_section: bom-analytics
 description: "Link an interactive Bill of Materials, CSV export and saved PCB statistics panel to a KiCad WebView schematic, layout and 3D board."
 ---
 
-The **0.5.0** BoM viewer groups saved parts by value, footprint and population, searches references and fields, and exports the eligible full BoM as CSV. A linked viewer locates a uniquely identified saved part in the current PCB, schematic or 3D view. The Board data tab summarizes a saved PCB's counts, track centreline lengths and saved zone polygons. [Open the credited OLIMEX demo](/assets/demos/bom.html).
+The BoM viewer groups saved parts by value, footprint and population, searches references and fields, and exports the eligible full BoM as CSV. A linked viewer locates a uniquely identified saved part in the current PCB, schematic or 3D view. The Board data tab summarizes a saved PCB's counts, track centreline lengths and saved zone polygons. [Open the credited OLIMEX demo](/assets/demos/bom.html).
 
-The [0.6 viewer refresh](/kicad-webview/docs/extension-refresh/) retains these BoM APIs and adds exploded 3D inspection and sheet navigation. BoM selection still requires exact saved identity; display-only explode spacing does not change analytics. The example below uses the versioned 1.0.0 SDK; the panel was introduced in 0.5.0. Current self-hosted and npm/CDN availability is shown above.
+[Assembly and sheet navigation](/kicad-webview/docs/extension-refresh/) work alongside the BoM. Selection requires exact saved identity. Expanding the 3D board does not change analytics.
 
 ## Link the drawing and panel
 

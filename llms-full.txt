@@ -66,7 +66,7 @@ await viewer.load('/designs/project.zip', { view: '3d' });
 #### B. Versioned self-hosted script for plain HTML
 ```html
 <div id="board" style="height: 70dvh; min-height: 360px"></div>
-<script src="https://wayri.github.io/assets/lib/kicad-webview/releases/2.0.0/kicad-webview.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@2.0.5/dist/kicad-webview.min.js"></script>
 <script>
   const viewer = new KiCadWebView.Viewer('#board', { theme: 'dark' });
   viewer.load('/designs/project.zip', { view: '3d' }).catch(console.error);

@@ -7,7 +7,7 @@ permalink: /kicad-webview/docs/api-project/
 doc_section: api
 ---
 
-These APIs use the same saved drawing identity and renderer contract as the [compact viewer](/kicad-webview/docs/api-viewer/). The base methods apply from **0.3.0**; the sheet-browser and tree-camera additions below require a matching **0.6.0** build. Current self-hosted and npm/CDN availability is shown above.
+Project APIs share the saved drawing identity and renderer contract of the [compact viewer](/kicad-webview/docs/api-viewer/).
 
 ## ProjectViewer
 

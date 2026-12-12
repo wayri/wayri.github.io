@@ -51,6 +51,6 @@ try {
 
 ## Match the documentation to your copy
 
-The archived hosted SDK is pinned to `0.1.0-beta.2` / `86b375e`. The product page’s IRCA demonstrations use a newer site-specific bundle. Later `modelsready`, focused interaction locking and continuous FEM triangle overlay behavior are not APIs of this release. Use the [export inventory](/kicad-webview/docs/api/) and [release hashes](/assets/lib/kicad-webview/releases/0.1.0-beta.2/RELEASE.json) to identify the copy in use.
+Use the [current installation examples](/kicad-webview/docs/quick-start/) and load scripts and assets from a matching distribution.
 
 The library is free to use, including commercially, under MPL-2.0. No payment or individual commercial-use approval is required. Need help embedding or customizing KiCad WebView? Optional paid implementation, maintenance, and support are available at [support.kivi@sigharmonic.com](mailto:support.kivi@sigharmonic.com). You do not need to buy these services to use or integrate the library. Check the [release license and separate design terms](/kicad-webview/docs/license/).

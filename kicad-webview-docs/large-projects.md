@@ -7,7 +7,7 @@ permalink: /kicad-webview/docs/large-projects/
 doc_section: api
 ---
 
-In WebView 1.2.0, Marble’s peak working set fell from about 562 to 513 MiB (8.6%) in the parser, drawing and connectivity benchmark. See the [benchmark scope and release notes](/kicad-webview/docs/releases/#webview-120).
+[Compare the published renderer on KERO, OLIMEX and Marble](/kicad-webview/docs/performance/#layout-comparison). Marble reached Layout in 3.02 s with 82.5 MiB of post-GC JavaScript heap and 1,731.1 MiB of sampled peak browser working set. These medians measure different resources.
 
 ## Input and memory bounds
 
@@ -22,17 +22,9 @@ PCB and schematic geometry extraction and connectivity each admit up to 1.5 mill
 A focused synthetic check covers the last of 20,001 saved parts and geometry after 1.2 million frame entries on a 32-layer board. That proves late lookup in the bounded index, not full drawing speed for 1.2 million distinct primitives. Large files can use substantially more browser memory than their source size during parsing and rendering. The final 1.1.0 Marble and IRCA checks below qualify those retained fixtures; they do not establish complete fidelity at every acceptance ceiling.
 
 
-## 1.2.7 Jumperless V5 3D benchmark
-
-GND-highlighted mobile pinch improved from 48.3 to 33.3 ms p95 in emulated touch tests. The worst desktop zoom trial improved from 86.6 to 52.4 ms p95 while the median desktop run was slightly slower. [See the measurement conditions and memory limits](/kicad-webview/docs/performance/) or [open the 34.5 MB board on demand](/assets/demos/jumperless.html).
-
-## 1.2.4 WebGL2 large-board rendering
-
-Instanced Analytic-SDF + Stencil WebGL2 2D rendering (`KiCadWebGL2`) draws copper tracks, pads, vias, drills and non-zero winding zone fills directly on the GPU (`0.5–3.0 ms` draw) with `O(1)` `R8` GPU selection masks (`5.10 ms` cross-selection and `2.08 s` local load on 205,702-primitive Marble). See the [1.2.4 release measurements](/kicad-webview/docs/releases/#webview-124).
-
 [Large-board lab](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/large-projects.html) · [Narrow embed lab](/assets/lib/kicad-webview/releases/{{ site.data.webview_release.self_hosted }}/large-projects-embed.html)
 
-## 1.1.0 measured large-board checks
+## Historical 1.1.0 measured large-board checks
 
 The pinned BerkeleyLab Marble board is about 44 MB: 1,006 parts, 5,272 pads, 37,380 parsed track pieces and 12 copper layers. The renderer admits all **139 saved copper contours**, using 19,329,951 retained geometry bytes, with zero rejected copper pads/zones. Nineteen NPTH drill-only pads correctly keep holes without fabricated copper. IRCA's mirrored and rotated JP5/JP6 custom copper also passed geometry and visual checks.
 

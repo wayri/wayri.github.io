@@ -6,12 +6,16 @@ doc_section: releases
 description: KiCad WebView release notes, WayriCAD saved results, layer inspection and mobile integrations.
 ---
 
-{% if site.data.webview_release.npm == "2.0.3" %}
-## 2.0.3 package documentation
+## 2.0.5 · npm and CDN
 
-This npm patch refreshes the package README, installation examples, and links to the live workspace. The viewer behavior follows 2.0.2. [npm package](https://www.npmjs.com/package/@wayrisignals/kicad-webview/v/2.0.3) | [GitHub README](https://github.com/wayri/kicad-webview#readme)
+[Install the current package](/kicad-webview/docs/quick-start/) or use [jsDelivr](https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@2.0.5/dist/kivi-viewer.js) or [UNPKG](https://unpkg.com/@wayrisignals/kicad-webview@2.0.5/dist/kivi-viewer.js). [Tagged source](https://github.com/wayri/kicad-webview/tree/v2.0.5)
 
-{% endif %}
+The package README now includes [36 Layout trials](/kicad-webview/docs/performance/#layout-comparison) comparing the published 2.0.4 viewer with KiCanvas, Huaqiu and Prism. The 2.0.5 ES module differs only in its version strings. The complete standalone demo ZIP remains at 2.0.2.
+
+## Earlier releases
+
+The 2.0.3 and 2.0.4 patches updated package documentation and benchmark coverage.
+
 ## 2.0.2 embed controls
 
 More and Layers open over the drawing in narrow embeds. Layers has a direct ribbon control in the workspace, and the drawing selector stays visible for projects with schematic subsheets.

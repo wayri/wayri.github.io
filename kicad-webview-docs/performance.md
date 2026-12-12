@@ -25,20 +25,22 @@ doc_section: performance
 }
 </script>
 
-## BoM import in 2.0.0
+{% include webview-layout-comparison.html %}
+
+## Earlier measurements
+
+### BoM import in 2.0.0
 
 | Saved board | Parts | Baseline → 2.0.0 median BoM | Baseline → 2.0.0 median peak process RAM |
 | --- | ---: | ---: | ---: |
 | KERO Encoder | 79 | 29.4 → 26.2 ms | 60.0 → 57.3 MiB |
 | Berkeley Lab Marble | 1,006 | 432.8 → 394.7 ms | 448.2 → 387.6 MiB |
 
-Three alternating fresh Node.js processes per build loaded the same source. The serialized BoM reports matched. Peak process RAM includes the runtime and source input. Browser frame timing and GPU work are measured separately below. [Fixtures and method](https://github.com/wayri/kicad-webview/blob/v2.0.0/docs/WORKSPACE.md#bom-import-benchmark).
-
-{% include webview-layout-comparison.html %}
+Three alternating fresh Node.js processes per build loaded the same source. The serialized BoM reports matched. Peak process RAM includes the runtime and source input. Browser frame timing and GPU work are measured separately above. [Fixtures and method](https://github.com/wayri/kicad-webview/blob/v2.0.0/docs/WORKSPACE.md#bom-import-benchmark).
 
 {% include webview-jumperless-benchmarks.html %}
 
-## What changed in 1.2.7
+### Historical 3D tests in 1.2.7
 
 Dense, dimmed net inspection uses direct rendering and releases inactive post-processing buffers. A temporary 160,000-pixel drawing buffer limits raster work during zoom. Offscreen rigid highlight geometry is culled, while the net selection stays active. After the gesture, the viewer restores the saved geometry and full viewport resolution. Clearing the selection restores the configured post-processing preset.
 

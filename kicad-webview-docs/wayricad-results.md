@@ -7,11 +7,11 @@ doc_section: wayricad-results
 description: "Display saved WayriCAD Quick PI, Quick SI and QuickTherm fields on interactive 2D and 3D KiCad PCBs with source-hash verification and linked probes."
 ---
 
-[Open the saved-result demo](/assets/demos/wayricad-results.html) · [Public-board cases](/assets/demos/wayricad-results.html?gallery=public) · [WayriCAD tools](/wayricad/) · [Complete library API and limits](https://github.com/wayri/kicad-webview/blob/v0.7.0/docs/WAYRICAD-RESULTS.md)
+[Open the saved-result demo](/assets/demos/wayricad-results.html) · [Public-board cases](/assets/demos/wayricad-results.html?gallery=public) · [WayriCAD tools](/wayricad/) · [Complete library API and limits](https://github.com/wayri/kicad-webview/blob/main/docs/WAYRICAD-RESULTS.md)
 
 ## From native tools to a browser
 
-Use WayriCAD to compute the study, then use **Save results / Pocket KiVi** to retain its portable companion. This demo uses the self-hosted KiCad WebView **0.7.0** SDK to read those existing JSON structures and display the saved values beside the matching native PCB. It does not run the solver, execute a report, modify a design or fetch source paths found inside a result.
+Use WayriCAD to compute the study, then use **Save results / Pocket KiVi** to retain its portable companion. This demo uses the self-hosted KiCad WebView **{{ site.data.webview_release.self_hosted }}** SDK to read those existing JSON structures and display the saved values beside the matching native PCB. It does not run the solver, execute a report, modify a design or fetch source paths found inside a result.
 
 Keep the **original solve-time saved PCB fingerprint** and its corresponding PCB. A fresh hash of a changed board cannot establish where an older result came from. See [WayriCAD’s pinned export contract](https://github.com/wayri/WayriCAD/blob/0617fd201c0817d95648cec639744138aa59fe20/docs/POCKET_KIVI_EXPORT.md).
 
@@ -54,7 +54,7 @@ Host the script, source and result yourself, or use the versioned self-hosted sc
 
 Choose **Saved result layer** to retain the quantity while moving between saved layers. Use the PCB Layers panel to show or hide copper; hidden layers hide the corresponding overlay. The active result layer stays pinned while inspecting the board. Click a saved field or a PCB part/trace to link probe markers. Registered 3D clicks retain their exact hit value and elevation. Spatial probe links do not infer electrical connectivity.
 
-The 0.4.0 SDK adds `getResultLayers()`, `setLayer(name)`, `setBoardOverlay(boolean)` and `getBoardOverlayState()`. `Viewer.getSelectionPosition()` exposes a saved anchor or segment midpoint, or null. These additions are retained in the current self-hosted SDK and npm/CDN package.
+The SDK provides `getResultLayers()`, `setLayer(name)`, `setBoardOverlay(boolean)` and `getBoardOverlayState()`. `Viewer.getSelectionPosition()` exposes a saved anchor or segment midpoint, or null. These additions are retained in the current self-hosted SDK and npm/CDN package.
 
 ## Inspect, probe and cross-select
 
@@ -97,7 +97,7 @@ SI curves, thermal histories and full numerical data use the existing result
 renderer; unavailable structures remain explicit rather than being fabricated.
 
 In the retained public-board cases, PI fields register on the exact PCB in 2D
-and 3D. The 0.7.0 steady-thermal adapter displays independent 2D temperature maps
+and 3D. The steady-thermal adapter displays independent 2D temperature maps
 but does not propagate their saved layer/Z metadata into a board overlay or a
 standalone 3D field. Correct hashes are not a placement guarantee. The SI cases
 retain route-impedance screens; incomplete channel evidence leaves the eye
@@ -174,9 +174,9 @@ The demo uses public WayriCAD saved-board examples pinned to [0617fd2](https://g
 
 Original sample arrays and metadata spelling are retained, including legacy encoded unit strings; known plot labels follow the producer’s field conventions. No numerical unit conversion occurs. See [the original assumptions and producer provenance](https://github.com/wayri/WayriCAD/blob/0617fd201c0817d95648cec639744138aa59fe20/docs/examples/pocket-kivi/README.md), [retained demo credits](/assets/demos/wayricad-results/CREDITS.md) and [upstream example notice](/assets/demos/wayricad-results/UPSTREAM-LICENSE). Upstream design/example terms remain separate from WebView’s MPL-2.0 license.
 
-[Development acknowledgements, including AI assistance](/kicad-webview/docs/acknowledgements/) · [License and optional support](/kicad-webview/docs/license/) · [Library result API](https://github.com/wayri/kicad-webview/blob/v0.4.0/docs/WAYRICAD-RESULTS.md).
+[Development acknowledgements, including AI assistance](/kicad-webview/docs/acknowledgements/) · [License and optional support](/kicad-webview/docs/license/) · [Library result API](https://github.com/wayri/kicad-webview/blob/main/docs/WAYRICAD-RESULTS.md).
 
 
 ## Field palettes
 
-A matching 0.7 build adds WayriCAD, Viridis, Inferno and Grayscale choices shared by the 2D plot, standalone 3D field and registered board overlays. Palette changes retain supplied scalar values, units, ranges, probes and source association. Missing samples stay missing. These palettes are released in 0.7.0; the live results demo uses the matching SDK. See [release availability](/kicad-webview/docs/releases/).
+The viewer provides WayriCAD, Viridis, Inferno and Grayscale choices shared by the 2D plot, standalone 3D field and registered board overlays. Palette changes retain supplied scalar values, units, ranges, probes and source association. Missing samples stay missing. See [release availability](/kicad-webview/docs/releases/).
