@@ -9,7 +9,11 @@
     const modes = {
         noninverting: { name: 'Non-inverting amplifier', formula: 'Vout = Vin × (1 + RF / RG)' },
         inverting: { name: 'Biased inverting amplifier', formula: 'Vout = Vref + (Vref − Vin) × RF / RIN' },
-        follower: { name: 'Voltage follower', formula: 'Vout = Vin' }
+        follower: { name: 'Voltage follower', formula: 'Vout = Vin' },
+        summer: { name: 'Biased weighted summer', formula: 'Vout = Vref − RF[(VA − Vref)/RA + (VB − Vref)/RB]' },
+        lowpass: { name: 'Active low-pass filter', formula: '|Av| = (RF / RIN) / √(1 + (f / fc)²)' },
+        difference: { name: 'Difference amplifier', formula: 'Vout = (RF / RIN) × (VB − VA), matched ratios' },
+        cascade: { name: 'Two-stage amplifier', formula: 'Av = (1 + RF1 / RG1) × (1 + RF2 / RG2)' }
     };
     const project = 'LM358';
     const filename = project + '.kicad_sch';
@@ -19,14 +23,60 @@
     const stroke = '(stroke (width 0) (type default))';
     function calculate(state) {
         const ratio = state.feedback / state.resistance;
-        const gain = state.mode === 'follower' ? 1 : state.mode === 'inverting' ? -ratio : 1 + ratio;
-        const inverting = state.mode === 'inverting';
-        const output = inverting ? state.reference + gain * (state.input - state.reference) : gain * state.input;
-        const commonMode = inverting ? state.reference : state.input;
+        let gain = 1 + ratio;
+        let output = gain * state.input;
+        let commonMode = state.input;
+        let minimum = output;
+        let maximum = output;
+        let detail = '';
+        const filter = state.mode === 'lowpass';
+        switch (state.mode) {
+        case 'follower':
+            gain = 1;
+            output = state.input;
+            break;
+        case 'inverting':
+        case 'summer':
+            gain = -ratio;
+            commonMode = state.reference;
+            output = state.reference + gain * (state.input - state.reference);
+            if (state.mode === 'summer') {
+                const gainB = -state.feedback / state.inputResistanceB;
+                output += gainB * (state.inputB - state.reference);
+                detail = 'Input B gain ' + fmt(gainB) + ' V/V';
+            }
+            break;
+        case 'lowpass': {
+            const cutoff = 1 / (2 * Math.PI * state.feedback * 1000 * state.capacitance * 1e-9);
+            const normalized = state.frequency / cutoff;
+            gain = ratio / Math.hypot(1, normalized);
+            commonMode = state.reference;
+            output = gain * state.input;
+            minimum = state.reference - output;
+            maximum = state.reference + output;
+            detail = 'Cutoff ' + fmt(cutoff) + ' Hz · phase +' + fmt(180 - Math.atan(normalized) * 180 / Math.PI) + '° (output relative to input)';
+            break;
+        }
+        case 'difference':
+            gain = ratio;
+            output = gain * (state.inputB - state.input);
+            commonMode = state.inputB * ratio / (1 + ratio);
+            break;
+        case 'cascade': {
+            const intermediate = output;
+            const gain2 = 1 + state.feedback2 / state.resistance2;
+            gain *= gain2;
+            output = gain * state.input;
+            commonMode = Math.max(state.input, intermediate);
+            detail = 'Stage 1 output ' + fmt(intermediate) + ' V · stage 2 gain ' + fmt(gain2) + ' V/V';
+            break;
+        }
+        }
+        if (!filter) minimum = maximum = output;
         const warnings = [];
         if (commonMode > state.supply - 1.5) warnings.push('Input common-mode range exceeded.');
-        if (output < 0 || output > state.supply - 2) warnings.push('Ideal output is outside the illustrative swing range.');
-        return { gain, output, warning: warnings.join(' ') || 'Inside the illustrative headroom limits.' };
+        if (minimum < 0 || maximum > state.supply - 2) warnings.push('Ideal output is outside the illustrative swing range.');
+        return { gain, output, detail, filter, warning: warnings.join(' ') || 'Inside the illustrative headroom limits.' };
     }
 
     function makeSchematic(state, result) {
@@ -46,7 +96,10 @@
             line([-3.25, -3], [-1.75, -3]) + line([-2.5, -3.75], [-2.5, -2.25]) + ') (symbol "LM358_Channel_1_1" ' + ampPins + '))' +
             '(symbol "Lab:R" (pin_numbers (hide yes)) (pin_names (hide yes)) (in_bom yes) (on_board yes)' +
             '(symbol "R_0_1" (rectangle (start -3 1) (end 3 -1) ' + stroke + ' (fill (type none)))) (symbol "R_1_1" ' +
-            pin('passive', -5, 0, 0, 2, '', 1) + pin('passive', 5, 0, 180, 2, '', 2) + ')))';
+            pin('passive', -5, 0, 0, 2, '', 1) + pin('passive', 5, 0, 180, 2, '', 2) + '))' +
+            '(symbol "Lab:C" (pin_numbers (hide yes)) (pin_names (hide yes)) (in_bom yes) (on_board yes)' +
+            '(symbol "C_0_1" ' + line([-1, -2], [-1, 2]) + line([1, -2], [1, 2]) + ') (symbol "C_1_1" ' +
+            pin('passive', -5, 0, 0, 4, '', 1) + pin('passive', 5, 0, 180, 4, '', 2) + ')))';
         const symbol = (id, ref, value, x, y, refY, valueY) =>
             '(symbol (lib_id ' + quote('Lab:' + id) + ') (at ' + x + ' ' + y + ' 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid ' + uuid() + ')' +
             '(property "Reference" ' + quote(ref) + ' (at ' + x + ' ' + refY + ' 0) ' + font + ')' +
@@ -57,28 +110,59 @@
         const junction = (x, y) => '(junction (at ' + x + ' ' + y + ') (diameter 0) (color 0 0 0 0) (uuid ' + uuid() + '))';
         const note = (value, x, y) => '(text ' + quote(value) + ' (at ' + x + ' ' + y + ' 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid ' + uuid() + '))';
 
-        const inverting = state.mode === 'inverting';
-        const follower = state.mode === 'follower';
-        const parts = [
-            symbol('LM358_Channel', 'U1', 'LM358', 135, 101, 93.5, 111),
-            wire(143, 101, 149, 101), wire(149, 101, 158, 101), junction(149, 101), label('VOUT', 158, 101),
-            wire(134, 93, 134, 90), label('VCC', 134, 90), wire(134, 109, 134, 115), label('GND', 134, 115),
-            wire(100, 104, 127, 104), label(inverting ? 'VREF' : 'VIN', 100, 104),
-            wire(119, 98, 127, 98), wire(119, 98, 119, 86), wire(149, 86, 149, 101)
-        ];
-        if (follower) parts.push(wire(119, 86, 149, 86));
-        else parts.push(
-            symbol('R', 'R2', fmt(state.feedback) + 'k', 140, 86, 82, 84),
-            wire(119, 86, 135, 86), wire(145, 86, 149, 86),
-            symbol('R', 'R1', fmt(state.resistance) + 'k', 109, 98, 94, 96),
-            wire(100, 98, 104, 98), label(inverting ? 'VIN' : 'GND', 100, 98),
-            wire(114, 98, 119, 98), junction(119, 98)
+        const {mode} = state;
+        const biased = ['inverting', 'summer', 'lowpass'].includes(mode);
+        const secondStage = mode === 'cascade';
+        const parts = [];
+        function stage({x, ref, input, output, feedback, resistance, feedbackRef, gainRef}) {
+            const horizontal = (x1, y1, x2, y2) => wire(x + x1, y1, x + x2, y2);
+            const tag = (name, offset, y) => label(name, x + offset, y);
+            parts.push(
+                symbol('LM358_Channel', ref, 'LM358', x + 135, 101, 92, 111),
+                horizontal(143, 101, 149, 101), horizontal(149, 101, 158, 101), junction(x + 149, 101), tag(output, 158, 101),
+                horizontal(134, 93, 134, 90), tag('VCC', 134, 90), horizontal(134, 109, 134, 115), tag('GND', 134, 115),
+                horizontal(119, 98, 127, 98), horizontal(119, 98, 119, 86), horizontal(149, 86, 149, 101)
+            );
+            if (mode === 'difference') parts.push(
+                horizontal(100, 104, 104, 104), tag('VB', 100, 104),
+                symbol('R', 'R3', fmt(resistance) + 'k', 109, 104, 106, 108),
+                horizontal(114, 104, 127, 104), junction(119, 104), horizontal(119, 104, 119, 117),
+                horizontal(119, 117, 125, 117), symbol('R', 'R4', fmt(feedback) + 'k', 130, 117, 120, 122),
+                horizontal(135, 117, 146, 117), tag('GND', 146, 117)
+            );
+            else parts.push(horizontal(100, 104, 127, 104), tag(input, 100, 104));
+            if (mode === 'follower') parts.push(horizontal(119, 86, 149, 86));
+            else parts.push(
+                symbol('R', feedbackRef, fmt(feedback) + 'k', x + 140, 86, 82, 84),
+                horizontal(119, 86, 135, 86), horizontal(145, 86, 149, 86),
+                symbol('R', gainRef, fmt(resistance) + 'k', x + 109, 98, 94, 96),
+                horizontal(100, 98, 104, 98),
+                tag(mode === 'lowpass' ? 'VIN_AC' : ['summer', 'difference'].includes(mode) ? 'VA' : biased ? 'VIN' : 'GND', 100, 98),
+                horizontal(114, 98, 119, 98), junction(x + 119, 98)
+            );
+        }
+        stage({x: 0, ref: 'U1', input: biased ? 'VREF' : 'VIN', output: secondStage ? 'MID' : 'VOUT',
+            feedback: state.feedback, resistance: state.resistance, feedbackRef: 'R2', gainRef: 'R1'});
+        if (secondStage) stage({x: 75, ref: 'U2', input: 'MID', output: 'VOUT',
+            feedback: state.feedback2, resistance: state.resistance2, feedbackRef: 'R4', gainRef: 'R3'});
+        if (mode === 'summer') parts.push(
+            symbol('R', 'R3', fmt(state.inputResistanceB) + 'k', 109, 77, 73, 75),
+            label('VB', 100, 77), wire(100, 77, 104, 77), wire(114, 77, 119, 77),
+            wire(119, 77, 119, 86), junction(119, 86)
         );
+        if (mode === 'lowpass') parts.push(
+            symbol('C', 'C1', fmt(state.capacitance) + 'n', 140, 75, 71, 73),
+            wire(119, 86, 119, 75), wire(119, 75, 135, 75), junction(119, 86),
+            wire(145, 75, 149, 75), wire(149, 75, 149, 86), junction(149, 86)
+        );
+        const inputName = result.filter ? 'VIN peak ' : ['summer', 'difference'].includes(mode) ? 'VA ' : 'VIN ';
         parts.push(
-            note('VCC ' + fmt(state.supply) + ' V  |  VIN ' + fmt(state.input) + ' V' +
-                (inverting ? '  |  VREF ' + fmt(state.reference) + ' V' : ''), 100, 119),
-            note('Ideal VOUT ' + fmt(result.output) + ' V  |  Gain ' + fmt(result.gain) + ' V/V', 100, 122)
+            note('VCC ' + fmt(state.supply) + ' V  |  ' + inputName + fmt(state.input) + ' V' +
+                (biased ? '  |  VREF ' + fmt(state.reference) + ' V' : '') +
+                (['summer', 'difference'].includes(mode) ? '  |  VB ' + fmt(state.inputB) + ' V' : ''), 100, 126),
+            note((result.filter ? 'VOUT peak ' : 'Ideal VOUT ') + fmt(result.output) + ' V  |  Gain ' + fmt(result.gain) + ' V/V', 100, 129)
         );
+        if (result.detail) parts.push(note(result.detail, 100, 132));
         return '(kicad_sch (version 20250114) (generator "eeschema") (uuid ' + root + ') (paper "A4")' +
             '(title_block (title ' + quote(modes[state.mode].name) + '))' + library + '\n' + parts.join('\n') + '\n)';
     }
@@ -92,6 +176,8 @@
     }
 
     const initial = JSON.parse(byId('state').textContent);
+    const requestedMode = new URLSearchParams(location.search).get('circuit');
+    if (sdk.src && Object.hasOwn(modes, requestedMode)) initial.mode = requestedMode;
     for (const [key, value] of Object.entries(initial)) {
         if (Object.hasOwn(fields, key) && (key === 'mode' ? Object.hasOwn(modes, value) : Number.isFinite(value))) {
             fields[key].value = String(value);
@@ -130,12 +216,16 @@
 
     function refresh() {
         const mode = fields.mode.value;
-        for (const label of form.querySelectorAll('[data-resistor], [data-reference]')) {
-            const visible = label.hasAttribute('data-reference') ? mode === 'inverting' : mode !== 'follower';
+        for (const label of form.querySelectorAll('[data-resistor], [data-modes]')) {
+            const visible = label.dataset.modes ? label.dataset.modes.split(' ').includes(mode) : mode !== 'follower';
             label.hidden = !visible;
             label.querySelector('input').disabled = !visible;
         }
-        byId('resistor-label').textContent = mode === 'inverting' ? 'IN' : 'G';
+        byId('resistor-label').textContent = mode === 'summer' ? 'A' : ['inverting', 'lowpass', 'difference'].includes(mode) ? 'IN' : 'G';
+        byId('input-label').textContent = mode === 'lowpass' ? 'Input peak (V)' : ['summer', 'difference'].includes(mode) ? 'Input A (V)' : 'Input (V)';
+        byId('output-title').textContent = mode === 'lowpass' ? 'Ideal output peak' : 'Ideal output';
+        byId('gain-title').textContent = mode === 'lowpass' ? 'Gain magnitude' : mode === 'summer' ? 'Input A gain' : 'Signal gain';
+        byId('detail').hidden = true;
         if (!form.checkValidity()) {
             latest = pending = null;
             byId('gain').textContent = byId('output').textContent = '—';
@@ -149,6 +239,8 @@
         byId('gain').textContent = fmt(result.gain) + ' V/V';
         byId('output').textContent = fmt(result.output) + ' V';
         byId('formula').textContent = modes[mode].formula;
+        byId('detail').textContent = result.detail;
+        byId('detail').hidden = !result.detail;
         byId('limit').textContent = result.warning;
         latest = {state, source: makeSchematic(state, result)};
         byId('source').disabled = false;

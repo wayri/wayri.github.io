@@ -1,0 +1,15 @@
+<section id="circuit-calculators" class="wv-section" aria-labelledby="circuit-calculators-title">
+  <div class="wv-section-heading">
+    <div><h2 id="circuit-calculators-title">Interactive circuit calculators</h2></div>
+    <p>Change a circuit or component value and inspect the updated native KiCad schematic beside the calculated result.</p>
+  </div>
+  <style>#circuit-calculators iframe{display:block;width:100%;height:590px;border:1px solid #394760;border-radius:12px;background:#131722}@media(max-width:640px){#circuit-calculators iframe{height:920px}}</style>
+  <iframe src="{{ '/assets/demos/lm358-live.html' | relative_url }}?circuit=lowpass" title="Interactive LM358 circuit calculators and live schematic" loading="lazy"></iframe>
+  <div class="wv-actions">
+    <a href="{{ '/assets/demos/lm358-live.html' | relative_url }}">Open full workbench ↗</a>
+    <a href="{{ '/assets/demos/lm358-live.html' | relative_url }}?circuit=summer">Weighted summer ↗</a>
+    <a href="{{ '/assets/demos/lm358-live.html' | relative_url }}?circuit=difference">Difference amplifier ↗</a>
+    <a href="{{ '/assets/demos/lm358-live.html' | relative_url }}?circuit=cascade">Two-stage amplifier ↗</a>
+    <a href="{{ '/kicad-webview/docs/hosting/' | relative_url }}#mobile-and-host-applications">Slack and WayriCAD export ↗</a>
+  </div>
+</section>

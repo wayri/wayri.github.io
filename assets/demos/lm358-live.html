@@ -17,21 +17,27 @@ title: LM358 circuit calculators with KiCad WebView
 <body>
 <main class="workbench">
 <section class="controls" aria-labelledby="circuit-title">
-<h1 id="circuit-title">LM358 gain calculator</h1>
+<h1 id="circuit-title">LM358 circuit workbench</h1>
 <form id="lm358-form">
-<label>Circuit<select name="mode"><option value="noninverting">Non-inverting amplifier</option><option value="inverting">Biased inverting amplifier</option><option value="follower">Voltage follower</option></select></label>
+<label>Circuit<select name="mode"><option value="noninverting">Non-inverting amplifier</option><option value="inverting">Biased inverting amplifier</option><option value="follower">Voltage follower</option><optgroup label="Extended circuits"><option value="summer">Biased weighted summer</option><option value="lowpass">Active low-pass filter</option><option value="difference">Difference amplifier</option><option value="cascade">Two-stage amplifier</option></optgroup></select></label>
 <div class="fields">
 <label>Supply (V)<input name="supply" type="number" min="3" max="30" step="any" value="5" required></label>
-<label>Input (V)<input name="input" type="number" min="0" max="30" step="any" value="0.4" required></label>
+<label><span id="lm358-input-label">Input (V)</span><input name="input" type="number" min="0" max="30" step="any" value="0.4" required></label>
 <label data-resistor><span>R<sub>F</sub> (kΩ)</span><input name="feedback" type="number" min="0.1" max="1000" step="any" value="20" required></label>
 <label data-resistor><span>R<sub id="lm358-resistor-label">G</sub> (kΩ)</span><input name="resistance" type="number" min="0.1" max="1000" step="any" value="10" required></label>
-<label data-reference hidden>Reference (V)<input name="reference" type="number" min="0" max="30" step="any" value="0.6" required></label>
+<label data-modes="inverting summer lowpass" hidden>Reference (V)<input name="reference" type="number" min="0" max="30" step="any" value="0.6" required></label>
+<label data-modes="summer difference" hidden>Input B (V)<input name="inputB" type="number" min="0" max="30" step="any" value="0.7" required></label>
+<label data-modes="summer" hidden><span>R<sub>B</sub> (kΩ)</span><input name="inputResistanceB" type="number" min="0.1" max="1000" step="any" value="20" required></label>
+<label data-modes="lowpass" hidden>Feedback C (nF)<input name="capacitance" type="number" min="0.01" max="100000" step="any" value="10" required></label>
+<label data-modes="lowpass" hidden>Frequency (Hz)<input name="frequency" type="number" min="1" max="10000000" step="any" value="1000" required></label>
+<label data-modes="cascade" hidden>Stage 2 feedback (kΩ)<input name="feedback2" type="number" min="0.1" max="1000" step="any" value="10" required></label>
+<label data-modes="cascade" hidden>Stage 2 gain resistor (kΩ)<input name="resistance2" type="number" min="0.1" max="1000" step="any" value="10" required></label>
 </div>
 </form>
-<dl class="metrics"><div><dt>Signal gain</dt><dd><output id="lm358-gain">—</output></dd></div><div><dt>Ideal output</dt><dd><output id="lm358-output">—</output></dd></div></dl>
-<p class="formula" id="lm358-formula"></p>
+<dl class="metrics"><div><dt id="lm358-gain-title">Signal gain</dt><dd><output id="lm358-gain">—</output></dd></div><div><dt id="lm358-output-title">Ideal output</dt><dd><output id="lm358-output">—</output></dd></div></dl>
+<p class="formula" id="lm358-formula"></p><p class="formula" id="lm358-detail" hidden></p>
 <p class="limit" id="lm358-limit" role="status"></p>
-<details><summary>Calculation assumptions</summary><p>Single-supply DC example for one section of the LM358. Reference sources are ideal. The checks use 1.5 V input and 2 V output headroom from the positive rail for illustration. Actual swing depends on load, device variant and temperature. The ideal output is shown even when it is outside the screening range. This is a gain calculation, with no SPICE model or load analysis. <a href="https://www.ti.com/product/LM358" target="_blank" rel="noopener">TI LM358 datasheet and specs</a></p></details>
+<details><summary>Calculation assumptions</summary><p>Single-supply ideal feedback equations. The filter uses small-signal AC about the stated reference. The difference amplifier assumes matched resistor ratios. Reference sources are ideal. The checks use 1.5 V input and 2 V output headroom from the positive rail for illustration. Actual swing depends on load, device variant and temperature. The ideal output is shown even when it is outside the screening range. The model omits offset, finite gain-bandwidth, slew rate, and loading. <a href="https://www.ti.com/product/LM358" target="_blank" rel="noopener">TI LM358 datasheet and specs</a></p></details>
 </section>
 <section class="drawing" aria-labelledby="viewer-title">
 <header class="drawing-header"><p id="viewer-title"><strong>Live KiCad schematic</strong></p><div class="actions"><button type="button" id="lm358-source" disabled>Download schematic</button><button type="button" id="lm358-share" disabled>Download Slack HTML</button></div></header>
