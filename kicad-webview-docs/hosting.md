@@ -113,5 +113,7 @@ The release records responsive browser checks. Those checks do not establish phy
 | Native HTML attachment in another app | Depends on whether that client executes interactive HTML and permits WebGL. A download link alone is not a supported integration. |
 | npm or a public package CDN | Not published as part of this release. Use the versioned static files or ZIP. |
 
+The [LM358 calculator](/assets/demos/lm358-live.html) can download a single HTML file that preserves the chosen circuit and input values. The calculator and schematic remain interactive when the client runs attachment scripts. Use the browser fallback for a static preview. For saved projects, [WayriCAD Portable Web Export](https://github.com/wayri/WayriCAD/blob/main/portable_web_export_plugin/README.md) packages selected schematic sheets, the PCB, BoM and supported 3D assets into an offline viewer.
+
 The retired hosted preview service is not a dependency of the bundled HTML. No Forge login, app installation or platform account connection is needed to use the static release on this site.
 

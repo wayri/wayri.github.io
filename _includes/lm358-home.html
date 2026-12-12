@@ -1,0 +1,14 @@
+<section id="live-circuits" class="lab-section" aria-labelledby="live-circuits-title">
+  <div class="lab-section-heading">
+    <div><h2 id="live-circuits-title">Live LM358 circuits</h2><p>Choose a follower, non-inverting amplifier or biased inverting amplifier. Change the voltages and resistor values to see the DC calculation and KiCad schematic update together.</p></div>
+    <a class="lab-text-link" href="{{ '/assets/demos/lm358-live.html' | relative_url }}">Open full calculator ↗</a>
+  </div>
+  <style>#live-circuits iframe{display:block;width:100%;height:545px;border:1px solid #394760;border-radius:12px;background:#131722}@media(max-width:640px){#live-circuits iframe{height:820px}}</style>
+  <iframe src="{{ '/assets/demos/lm358-live.html' | relative_url }}" title="LM358 circuit calculator and live KiCad schematic" loading="lazy"></iframe>
+  <p>Take the calculator with you using <strong>Download Slack HTML</strong>. To share your own saved KiCad project, use <strong>Portable Web Export</strong> in WayriCAD to package its interactive schematic, layout and 3D views. Include model assets for linked 3D parts.</p>
+  <div class="lab-actions">
+    <a class="lab-button" href="https://github.com/wayri/WayriCAD/blob/main/portable_web_export_plugin/README.md">WayriCAD export guide ↗</a>
+    <a class="lab-button" href="{{ '/assets/lib/kicad-webview/releases/' | append: site.data.webview_release.self_hosted | append: '/kero-encoder-project.html' | relative_url }}" download="KERO-Encoder-project.html">Download interactive project example</a>
+    <a class="lab-button" href="{{ '/assets/demos/export.html' | relative_url }}">Try the browser exporter ↗</a>
+  </div>
+</section>

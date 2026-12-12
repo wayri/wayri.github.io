@@ -1,0 +1,49 @@
+---
+layout: null
+permalink: /assets/demos/lm358-live.html
+title: LM358 circuit calculators with KiCad WebView
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title }}</title>
+<style>
+:root{color-scheme:dark;font:15px/1.45 system-ui,sans-serif;background:#131722;color:#f1f3f8;--accent:#ffd37a;--muted:#bac4d8;--panel:#1a2334;--line:#394760}
+*{box-sizing:border-box}body{margin:0;padding:clamp(12px,2.5vw,24px)}.workbench{display:grid;grid-template-columns:minmax(235px,.67fr) minmax(0,1.5fr);gap:14px;max-width:1150px;margin:auto}.controls,.drawing{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px}.controls{padding:14px}.drawing{display:flex;flex-direction:column;overflow:hidden}h1{font-size:1.22rem;margin:0 0 .65rem}label{display:grid;gap:4px;color:var(--muted);font-size:.86rem}select,input,button{font:inherit;min-width:0;min-height:36px;border-radius:6px;border:1px solid #697890;background:#131c2a;color:inherit;padding:5px 8px}select,input{width:100%}button{cursor:pointer}button:disabled{opacity:.6;cursor:default}a{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.fields,.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:10px}.metrics{margin-bottom:0}.metrics div{padding:6px 8px;border:1px solid var(--line);border-radius:6px}dt{font-size:.78rem;color:var(--muted)}dd{margin:0;color:var(--accent);font-variant-numeric:tabular-nums;font-weight:650}.formula,.scope,.status{font-size:.8rem;color:var(--muted);margin:8px 0}.limit{margin:8px 0 0;color:#ffda91;font-size:.84rem;min-height:2.5em}.drawing-header,.drawing-footer{padding:8px 10px}.drawing-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.drawing-header p{margin:0}.actions{display:flex;flex-wrap:wrap;gap:6px}.actions button{font-size:.79rem}.drawing-footer{border-top:1px solid var(--line)}#lm358-viewer{height:375px;min-width:0;background:#151923}.status{margin:0;min-height:1.3em}[hidden]{display:none!important}details{font-size:.8rem;color:var(--muted)}summary{cursor:pointer}@media(max-width:640px){.workbench{grid-template-columns:1fr;gap:10px}#lm358-viewer{height:290px}.limit{min-height:0}}@media(prefers-color-scheme:light){:root{color-scheme:light;background:#f3f5f9;color:#17243a;--accent:#734b00;--muted:#3f4e66;--panel:#fff;--line:#ccd5e3}select,input,button{background:#f2f5fb;border-color:#8797af}.limit{color:#754900}#lm358-viewer{background:#ecf0f5}}
+</style>
+</head>
+<body>
+<main class="workbench">
+<section class="controls" aria-labelledby="circuit-title">
+<h1 id="circuit-title">LM358 gain calculator</h1>
+<form id="lm358-form">
+<label>Circuit<select name="mode"><option value="noninverting">Non-inverting amplifier</option><option value="inverting">Biased inverting amplifier</option><option value="follower">Voltage follower</option></select></label>
+<div class="fields">
+<label>Supply (V)<input name="supply" type="number" min="3" max="30" step="any" value="5" required></label>
+<label>Input (V)<input name="input" type="number" min="0" max="30" step="any" value="0.4" required></label>
+<label data-resistor><span>R<sub>F</sub> (kΩ)</span><input name="feedback" type="number" min="0.1" max="1000" step="any" value="20" required></label>
+<label data-resistor><span>R<sub id="lm358-resistor-label">G</sub> (kΩ)</span><input name="resistance" type="number" min="0.1" max="1000" step="any" value="10" required></label>
+<label data-reference hidden>Reference (V)<input name="reference" type="number" min="0" max="30" step="any" value="0.6" required></label>
+</div>
+</form>
+<dl class="metrics"><div><dt>Signal gain</dt><dd><output id="lm358-gain">—</output></dd></div><div><dt>Ideal output</dt><dd><output id="lm358-output">—</output></dd></div></dl>
+<p class="formula" id="lm358-formula"></p>
+<p class="limit" id="lm358-limit" role="status"></p>
+<details><summary>Calculation assumptions</summary><p>Single-supply DC example for one section of the LM358. Reference sources are ideal. The checks use 1.5 V input and 2 V output headroom from the positive rail for illustration. Actual swing depends on load, device variant and temperature. The ideal output is shown even when it is outside the screening range. This is a gain calculation, with no SPICE model or load analysis. <a href="https://www.ti.com/product/LM358" target="_blank" rel="noopener">TI LM358 datasheet and specs</a></p></details>
+</section>
+<section class="drawing" aria-labelledby="viewer-title">
+<header class="drawing-header"><p id="viewer-title"><strong>Live KiCad schematic</strong></p><div class="actions"><button type="button" id="lm358-source" disabled>Download schematic</button><button type="button" id="lm358-share" disabled>Download Slack HTML</button></div></header>
+<div id="lm358-viewer" aria-label="Interactive LM358 schematic"></div>
+<footer class="drawing-footer"><p class="status" id="lm358-status" role="status">Loading KiCad WebView…</p><p class="scope">Upload the downloaded HTML to a Slack conversation. Open it in a browser if the client shows a static preview.</p></footer>
+</section>
+</main>
+<noscript>Enable JavaScript to calculate and preview the LM358 circuit.</noscript>
+<script id="lm358-state" type="application/json">{}</script>
+<script id="lm358-sdk" src="{{ '/assets/lib/kicad-webview/releases/' | append: site.data.webview_release.self_hosted | append: '/kicad-webview.min.js' | relative_url }}"></script>
+<script>
+{% include lm358-calculator.js %}
+</script>
+</body>
+</html>
