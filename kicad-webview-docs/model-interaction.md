@@ -17,7 +17,16 @@ depend on the later site-specific interaction-locking API. For exact signatures,
 see [DemoController](/kicad-webview/docs/api-utilities/#democontroller) and
 [face selection](/kicad-webview/docs/api-viewer/#cameras).
 
-[Open the approved IRCA interaction demo](/assets/demos/model-interaction.html) to try the website’s existing review integration. It uses the site-demo bundle and approved IRCA display models; the portable API example below uses the credited public OLIMEX files.
+[Try all four controls on IRCA](/assets/demos/model-interaction.html) or [see the short button and LED example](/kicad-webview/#interactive-circuits). The full example below uses the credited OLIMEX project.
+
+| Attach to a face | JavaScript behavior | Try in the IRCA demo |
+| --- | --- | --- |
+| LED | `addLED` and `setLED` control color, brightness and on/off state. | Place the LED and adjust brightness. |
+| Button | `addButton` sends press and release callbacks. | Place the button on another face. Hold it to light the LED, then release it. |
+| Display | `addDisplay` maps a drawing surface to a face. | Place a TFT and tap it to read normalized coordinates. |
+| Knob | `addKnob` sends stepped values to `onChange`. | Add a knob and change its value to redraw the TFT. |
+
+Focus the board to use Space for the button and the up/down arrows for the knob.
 
 ## Choose actual geometry
 
