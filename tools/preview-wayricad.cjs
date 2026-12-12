@@ -10,6 +10,7 @@ function releasePreview() {
     const release = JSON.parse(read('_data/software_releases.json')).wayricad;
     const template = read('_includes/software-release.html');
     let section = template.match(/<section class="software-release-update"[\s\S]*?<\/section>/)[0];
+    section = section.replace("{% unless include.product == 'webview' %}", '').replace('{% endunless %}', '');
     section = section.replace(/{% if release.android %}[\s\S]*?{% endif %}/g, '');
     section = section.replace(/{% for change in release.changes %}([\s\S]*?){% endfor %}/,
         (_, item) => release.changes.map(change => item.replace('{{ change }}', escape(change))).join(''));
@@ -27,14 +28,15 @@ function preview() {
     const source = read('wayricad.html');
     const frontmatter = source.split('---')[1];
     let body = source.slice(source.indexOf('---',3)+3);
+    body = body.replace('{{ site.data.software_releases.wayricad.version }}',JSON.parse(read('_data/software_releases.json')).wayricad.version);
     const tools = data.groups.map(group => {
         const cards = group.tools.map(tool => {
             const review = tool.maintenance_review;
             const search = [group.title, tool.name, tool.description, review?.native, review?.adds].filter(Boolean).join(' ');
-            const details = review ? '<br><strong>Under consideration</strong><br><strong>Native KiCad workflow.</strong> ' +
+            const details = review ? '<br><strong>Native KiCad workflow.</strong> ' +
                 escape(review.native) + ' <a href="' + escape(review.reference) + '">KiCad reference</a><br><strong>What this plugin adds.</strong> ' +
                 escape(review.adds) : '';
-            return `<div class="wayricad-tool" data-search="${escape(search)}"><dt><a href="https://github.com/wayri/WayriCAD/blob/develop/${tool.guide}">${escape(tool.name)}</a></dt><dd>${escape(tool.description)}${details}</dd></div>`;
+            return `<div class="wayricad-tool" data-search="${escape(search)}"><dt><a href="https://github.com/wayri/WayriCAD/blob/develop/${tool.guide}"><img width="30" height="30" alt="" loading="lazy" src="${pathToFileURL(path.join(root,'assets/images/projects/wayricad-icons',tool.guide.split('/')[0]+'.png')).href}">${escape(tool.name)}</a></dt><dd><details><summary>${review?'Under consideration':'Details'}</summary>${escape(tool.description)}${details}</details></dd></div>`;
         }).join('');
         return `<section class="wayricad-tool-group" aria-labelledby="group-${group.id}"><h3 id="group-${group.id}">${escape(group.title)}</h3><dl>${cards}</dl></section>`;
     }).join('');

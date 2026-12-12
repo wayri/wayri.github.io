@@ -7,7 +7,7 @@ image: /assets/images/projects/wayricad-quick-pi.png
 lang: en
 ---
 <link rel="stylesheet" href="{{ '/assets/css/software-project.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-<link rel="stylesheet" href="{{ '/assets/css/wayricad.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/wayricad.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,15 +41,106 @@ lang: en
 }
 </script>
 <main class="software-project wayricad-project" id="main-content">
-    <header>
-        <p class="software-kicker"><i class="fa-solid fa-microchip" aria-hidden="true"></i> KiCad plugins · Active development</p>
-        <h1>WayriCAD<small>Formerly KiWay</small></h1>
-        <p class="software-lead">Open-source KiCad plugins for PCB design and simulation. Check voltage drop, signal integrity and board temperatures. Generate fanouts, add stitching vias, and prepare BOMs and manufacturing reviews in the same project.</p>
-        <nav class="software-actions" aria-label="WayriCAD resources"><a href="#install"><i class="fa-solid fa-download" aria-hidden="true"></i> Install in KiCad</a><a href="{{ '/assets/demos/wayricad-results.html' | relative_url }}">Try the interactive demo</a><a href="https://github.com/wayri/WayriCAD/releases/latest">Download plugin ZIPs</a></nav>
-        <p class="wayricad-facts">KiCad PCM installation <span aria-hidden="true">/</span> Python CLI and jobsets <span aria-hidden="true">/</span> GPL-3.0</p>
-        <nav class="wayricad-sections" aria-label="On this page"><a href="#tool-directory">Find a plugin</a><a href="#automation">CLI and jobsets</a><a href="#model-limits">Model limits</a><a href="#questions">Questions</a><a href="https://github.com/wayri/WayriCAD">Source code</a></nav>
+    <header class="wc-hero">
+        <div class="wc-intro">
+            <a class="wc-release" href="https://github.com/wayri/WayriCAD/releases/latest"><span></span> WayriCAD {{ site.data.software_releases.wayricad.version }} &nbsp; ↗</a>
+            <h1>WayriCAD</h1>
+            <p class="wc-tagline">PCB analysis inside KiCad.</p>
+            <p>Explore heat, voltage drop and signal quality on your layout. Pick from 27 open-source plugins.</p>
+            <div class="wc-actions">
+                <a class="wc-primary" href="#install">Install in KiCad <span aria-hidden="true">↓</span></a>
+                <a class="wc-play" href="{{ '/assets/video/wayricad-tour.mp4' | relative_url }}"><span aria-hidden="true">▶</span> Watch 28s demo</a>
+            </div>
+            <nav aria-label="WayriCAD links"><a href="#tool-directory">All plugins</a><a href="https://github.com/wayri/WayriCAD">GitHub ↗</a><a href="#automation">CLI</a></nav>
+        </div>
+        <figure id="marble" class="wc-board">
+            <div class="wc-viewbar">
+                <span>QuickTherm &nbsp; / &nbsp; Marble</span>
+                <div hidden id="wc-sides" role="group" aria-label="View board side">
+                    <button type="button" aria-pressed="true">Top</button><button type="button" aria-pressed="false">Bottom</button>
+                </div>
+            </div>
+            <div class="wc-scene">
+                <a href="{{ '/assets/images/projects/wc-top.png' | relative_url }}" class="wc-top"><img src="{{ '/assets/images/projects/wc-top.png' | relative_url }}" alt="Open the top-side QuickTherm simulation of Marble with the FPGA package probe" width="1452" height="819" fetchpriority="high"></a>
+                <a href="{{ '/assets/images/projects/wc-bottom.png' | relative_url }}" class="wc-bottom" hidden><img src="{{ '/assets/images/projects/wc-bottom.png' | relative_url }}" width="1452" height="819" alt="Open the bottom-side QuickTherm simulation with the U37 regulator probe"></a>
+            </div>
+            <figcaption><span aria-live="polite" id="wc-reading">U1 · FPGA package <strong>50.6 °C</strong></span><span>Simulated · 25 °C ambient</span></figcaption>
+        </figure>
     </header>
-    {% include software-release.html product='wayricad' %}
+    <dialog id="wc-tour" aria-label="WayriCAD 28-second tour">
+        <form method="dialog"><button>Close &nbsp; ×</button></form>
+        <video controls playsinline preload="none" aria-label="Five KiCad workflows with on-screen explanations and instrumental music"></video>
+    </dialog>
+    <section class="wc-show" aria-labelledby="wayricad-analysis">
+        <div class="wc-heading"><h2 id="wayricad-analysis">Explore the results</h2>
+        <a href="{{ '/assets/demos/wayricad-results.html' | relative_url }}?gallery=public">Try the interactive demo ↗</a></div>
+        <div class="wc-switches" role="group" aria-label="Choose a simulation" hidden></div>
+        <div class="wc-studies">
+            <figure data-study="Quick PI" id="wc-study-0">
+                <a href="{{ '/assets/images/projects/wc-drop.png' | relative_url }}"><img src="{{ '/assets/images/projects/wc-drop.png' | relative_url }}" width="1264" height="819" loading="lazy" alt="Simulated drop across the demo power board"></a>
+                <figcaption><h3>Voltage drop</h3><p>See where voltage falls across a 5 V rail under a 2 A load.</p><a href="/wayricad/quick-pi/">Quick PI guide →</a></figcaption>
+            </figure>
+            <figure data-study="Quick SI" id="wc-study-1">
+                <a href="{{ '/assets/images/projects/wc-eye.png' | relative_url }}"><img src="{{ '/assets/images/projects/wc-eye.png' | relative_url }}" width="1264" height="761" loading="lazy" alt="PRBS7 eye and step response with a linear source and no jitter"></a>
+                <figcaption><h3>Signal integrity</h3><p>Inspect a receiver eye and step response using a board-derived RLC model.</p><a href="/wayricad/quick-si/">Quick SI guide →</a></figcaption>
+            </figure>
+            <figure data-study="QuickTherm" id="wc-study-2">
+                <a href="{{ '/assets/images/projects/wc-bottom.png' | relative_url }}"><img src="{{ '/assets/images/projects/wc-bottom.png' | relative_url }}" width="1452" height="819" loading="lazy" alt="Marble bottom-side temperature plot and regulator probe"></a>
+                <figcaption><h3>Thermal paths</h3><p>Probe the regulator on the back of Marble and inspect the surrounding heat spread.</p><a href="/wayricad/quicktherm/">QuickTherm guide →</a></figcaption>
+            </figure>
+            <figure data-study="Trace RLC" id="wc-study-3">
+                <a href="{{ '/assets/images/projects/wc-path.png' | relative_url }}"><img src="{{ '/assets/images/projects/wc-path.png' | relative_url }}" width="1180" height="760" loading="lazy" alt="Routed copper colored by AC resistance contribution"></a>
+                <figcaption><h3>Trace impedance</h3><p>Follow each copper section and compare its AC resistance at 100 MHz.</p><a href="/wayricad/trace-rlc/">Trace RLC guide →</a></figcaption>
+            </figure>
+            <figure data-study="Quick EMerge" id="wc-study-4">
+                <a href="{{ '/assets/images/projects/wc-em.png' | relative_url }}"><img src="{{ '/assets/images/projects/wc-em.png' | relative_url }}" width="1264" height="738" loading="lazy" alt="Relative electric field around an antenna"></a>
+                <figcaption><h3>Antenna patterns</h3><p>Inspect the simulated 3D relative field at 2.4 GHz. This beta view shows pattern shape, not absolute gain.</p><a href="https://github.com/wayri/WayriCAD/blob/develop/quick_emerge_plugin/README.md">Quick EMerge guide →</a></figcaption>
+            </figure>
+        </div>
+    </section>
+    <section class="wc-install" aria-labelledby="install">
+        <div><h2 id="install">Install in KiCad</h2>
+        <p>In Plugin and Content Manager, open <b>Manage Repositories</b> and add this URL.</p></div>
+        <div>
+        <div class="wayricad-feed"><input id="pcm-feed" aria-label="WayriCAD repository URL" value="https://raw.githubusercontent.com/wayri/WayriCAD/develop/pcm/repo.json" readonly spellcheck="false"><button type="button" id="copy-pcm">Copy URL</button></div>
+        <span id="copy-status" role="status"></span>
+        <p>Choose your plugins, apply pending changes and restart the editor.</p>
+        <nav aria-label="Installation help"><a href="https://github.com/wayri/WayriCAD/blob/develop/docs/INSTALLATION.md">Setup guide</a><a href="https://github.com/wayri/WayriCAD/blob/develop/wayricad_runtime/RUNTIME_SETUP.md">Python setup</a><a href="https://github.com/wayri/WayriCAD/releases/latest">Download ZIPs ↗</a></nav>
+        </div>
+    </section>
+    <section aria-labelledby="tool-directory">
+        <div class="wc-heading"><h2 id="tool-directory">Plugin directory</h2><span id="plugin-count" role="status">All tools shown.</span></div>
+        <input type="search" id="plugin-search" aria-label="Filter plugins" placeholder="Search by tool or task…" autocomplete="off" aria-controls="wayricad-tools">
+        <div class="wc-switches" id="wc-categories" role="group" aria-label="Filter by task" hidden>
+            <button type="button" data-category="" aria-pressed="true">All</button>
+            <button type="button" data-category="analysis" aria-pressed="false">Analysis</button>
+            <button type="button" data-category="layout" aria-pressed="false">Layout</button>
+            <button type="button" data-category="documentation" aria-pressed="false">Connectivity</button>
+            <button type="button" data-category="project" aria-pressed="false">Assembly</button>
+            <button type="button" data-category="release" aria-pressed="false">Review</button>
+        </div>
+        <div id="wayricad-tools">
+        {% for group in site.data.wayricad.groups %}
+            <section class="wayricad-tool-group" aria-labelledby="group-{{ group.id }}">
+                <h3 id="group-{{ group.id }}">{{ group.title | escape }}</h3>
+                <dl>{% for tool in group.tools %}<div class="wayricad-tool" data-search="{{ group.title | append: ' ' | append: tool.name | append: ' ' | append: tool.description | append: ' ' | append: tool.maintenance_review.native | append: ' ' | append: tool.maintenance_review.adds | escape }}"><dt><a href="https://github.com/wayri/WayriCAD/blob/develop/{{ tool.guide }}"><img width="30" height="30" alt="" loading="lazy" src="/assets/images/projects/wayricad-icons/{{ tool.guide | split: '/' | first }}.png">{{ tool.name | escape }}</a></dt><dd><details><summary>{% if tool.maintenance_review %}Under consideration{% else %}Details{% endif %}</summary>{{ tool.description | escape }}{% if tool.maintenance_review %}<br><strong>Native KiCad workflow.</strong> {{ tool.maintenance_review.native | escape }} <a href="{{ tool.maintenance_review.reference | escape }}">KiCad reference</a><br><strong>What this plugin adds.</strong> {{ tool.maintenance_review.adds | escape }}{% endif %}</details></dd></div>{% endfor %}</dl>
+            </section>
+        {% endfor %}
+        </div>
+        <p id="plugin-empty" hidden>No matching tools. Try a broader task, or <a href="https://github.com/wayri/WayriCAD/issues">describe your workflow on GitHub</a>.</p>
+        <noscript><p>The complete directory is visible without JavaScript. Use your browser’s Find command to search it.</p></noscript>
+
+        <details id="kicad-11-maintenance"><summary>KiCad 11 maintenance review</summary><p>All eight tools under consideration remain supported. Changes depend on verified workflow parity in stable KiCad 11, including automation and migration. <a href="https://github.com/wayri/WayriCAD/blob/develop/docs/KICAD11_FEATURE_PARITY.md">Review the checklist</a>.</p></details>
+    </section>
+    <section class="wc-more" aria-labelledby="questions">
+        <h2 id="questions">Guides &amp; questions</h2>
+        <details id="automation"><summary>Command line &amp; jobsets</summary><p>Install the CLI separately to run scripted checks. <a href="https://github.com/wayri/WayriCAD/blob/develop/docs/CLI_USER_GUIDE.md">CLI guide</a> · <a href="https://github.com/wayri/WayriCAD/blob/develop/wayricad_runtime/JOBSETS.md">KiCad jobsets</a></p></details>
+        <details id="model-limits"><summary>How to read a simulation</summary><p>A routing preview is not a solved field. Check material values, terminals, model coverage and mesh sensitivity. <a href="https://github.com/wayri/WayriCAD/blob/develop/docs/METHODS_AND_RESEARCH.md">Methods and validation</a> · <a href="/kicad-webview/docs/wayricad-results/">View saved results</a></p></details>
+        <details><summary>What changed in this release?</summary>
+        {% include software-release.html product='wayricad' %}
+        <p>Development documentation may describe newer work. Check <a href="https://github.com/wayri/WayriCAD/blob/develop/docs/COMPATIBILITY.md">compatibility</a> and <a href="https://github.com/wayri/WayriCAD/blob/develop/docs/HELP_INDEX.md">offline help</a> before installing.</p></details>
+        <details><summary>More screenshots and examples</summary>
+        {% include product-capability-gallery.html product='wayricad' %}
     <section aria-labelledby="wayricad-512-captures">
         <h2 id="wayricad-512-captures">WayriCAD 5.1.2 in action</h2>
         <figure>
@@ -63,69 +154,11 @@ lang: en
         <p>Both screenshots use the public <a href="https://github.com/wayri/KERO/tree/7be8fef589bc28eee149323e3790ef95b0873032/encoder">KERO Encoder project</a>.</p>
     </section>
 
-    <section class="wayricad-overview" aria-label="Quick PI application preview">
-        {% include product-capability-gallery.html product='wayricad' %}
-    </section>
-    <section aria-labelledby="wayricad-analysis"><p class="software-kicker">Analysis tools</p><h2 id="wayricad-analysis">PCB trace impedance, voltage drop, signal integrity and thermal analysis</h2>
-        <div class="software-grid"><article><i class="fa-solid fa-bolt" aria-hidden="true"></i><h3><a href="/wayricad/quick-pi/">Quick PI</a></h3><p>Follow a PCB net selection into DC voltage drop, current density and copper-loss studies. Set source/load pads explicitly and review the power-path diagram before running a saved-geometry model.</p><a href="https://github.com/wayri/WayriCAD/blob/develop/quick_pi_plugin/README.md">Quick PI guide ↗</a></article><article><i class="fa-solid fa-wave-square" aria-hidden="true"></i><h3><a href="/wayricad/quick-si/">Quick SI</a></h3><p>Screen delay, reflections and return paths on a routed signal. Native Live refreshes electrical results after unsaved edits in KiCad 10. Use the saved-board workspace for multi-net and lossy channel studies.</p><a href="https://github.com/wayri/WayriCAD/blob/develop/signal_integrity_advisor_plugin/ReadMe.md">Quick SI guide ↗</a></article><article><i class="fa-solid fa-temperature-half" aria-hidden="true"></i><h3><a href="/wayricad/quicktherm/">QuickTherm</a></h3><p>Estimate component and board temperatures from declared dissipation and cooling. Review hotspots at steady state or play back a transient with temperature probes.</p><a href="https://github.com/wayri/WayriCAD/blob/develop/quick_therm_plugin/QUICK_THERM_USER_GUIDE.md">QuickTherm guide ↗</a></article><article><i class="fa-solid fa-ruler" aria-hidden="true"></i><h3><a href="/wayricad/trace-rlc/">Trace RLC</a></h3><p>Inspect routed KiCad traces, differential pairs, vias and reference planes. Use saved geometry and stackup to estimate impedance and section parasitics.</p><a href="https://github.com/wayri/WayriCAD/blob/develop/trace_impedance_plugin/ReadMe.md">Trace RLC guide ↗</a></article></div>
-        <p class="software-note">These are model-based engineering checks. Review materials, operating inputs, boundaries, omitted geometry, and convergence before relying on a result.</p>
-        <p><a href="{{ '/blog/2026/10/25/wayricad-quick-pi-si-thermal/' | relative_url }}">Read the PI / SI / thermal workflow notes</a>.</p>
-    </section>
-    <section aria-labelledby="wayricad-pcb-workflow">
-        <h2 id="wayricad-pcb-workflow">Start with the job you need to do</h2>
-        <div class="software-grid">
-            <article><h3>Escape a BGA or connector</h3><p>Preview track and via patterns against the board, then apply a reviewed fanout.</p><a href="https://github.com/wayri/WayriCAD/blob/develop/fanout_generator_plugin/ReadMe.md">Fanout Generator guide</a></article>
-            <article><h3>Check routed trace impedance</h3><p>Inspect resistance, inductance, capacitance and impedance along a path, with layer and reference-plane evidence.</p><a href="https://github.com/wayri/WayriCAD/blob/develop/trace_impedance_plugin/ReadMe.md">Trace RLC guide</a></article>
-            <article><h3>Prepare a PCB assembly BOM</h3><p>Review component data and variants, then export a BOM for assembly.</p><a href="https://github.com/wayri/WayriCAD/blob/develop/bom_studio_plugin/README.md">BOM Studio guide</a></article>
-        </div>
-        <p class="software-note">A routing preview shows proposed geometry. It is not a solved field. Use the linked guides to check what each model or preview covers.</p>
-    </section>
-    <section aria-labelledby="wayricad-signals"><h2 id="wayricad-signals">See the setup behind the result.</h2><figure><a href="{{ '/assets/images/projects/wayricad-quick-si.png' | relative_url }}"><img src="{{ '/assets/images/projects/wayricad-quick-si.png' | relative_url }}" width="1300" height="900" loading="lazy" alt="Quick SI route inspection with driver inputs and delay and reflection results"></a><figcaption>Quick SI screening with entered line and driver assumptions; not a measured channel or protocol sign-off.</figcaption></figure><figure><a href="{{ '/assets/images/projects/wayricad-quick-therm.png' | relative_url }}"><img src="{{ '/assets/images/projects/wayricad-quick-therm.png' | relative_url }}" width="1460" height="810" loading="lazy" alt="QuickTherm three-dimensional inspection of a generated thermal demonstration board"></a><figcaption>Computed thermal demonstration under assumed loads and cooling. Component markers are illustrative; temperatures are not measurements.</figcaption></figure><p><a href="{{ '/kicad-webview/#project-irca' | relative_url }}">See an executed Quick PI study on IRCA →</a></p></section>
-    <section aria-labelledby="tool-directory">
-        <p class="software-kicker">Choose by the engineering task</p><h2 id="tool-directory">KiCad plugin directory</h2>
-        <p>Choose the task you’re working on. Each guide explains the inputs, outputs, dependencies, which files the tool can change, and its limitations. The <a href="https://github.com/wayri/WayriCAD/releases/latest">latest release assets</a> determine what is installable; development documentation may describe newer work.</p>
-        <p class="software-note" id="kicad-11-maintenance">Tools marked <strong>Under consideration</strong> remain supported at their documented scope. Reduced maintenance or deprecation requires verified coverage of the complete supported workflow on a released KiCad 11 build, including automation and migration. All eight reviews remain open. <a href="https://github.com/wayri/WayriCAD/blob/develop/docs/KICAD11_FEATURE_PARITY.md">Read the full workflow parity checklist</a>.</p>
-        <label class="wayricad-search" for="plugin-search">Filter tools <input type="search" id="plugin-search" placeholder="Try impedance, BOM, harness or fanout" autocomplete="off" aria-controls="wayricad-tools"></label>
-        <p id="plugin-count" role="status" aria-live="polite">All tools shown.</p>
-        <div id="wayricad-tools">
-        {% for group in site.data.wayricad.groups %}
-            <section class="wayricad-tool-group" aria-labelledby="group-{{ group.id }}">
-                <h3 id="group-{{ group.id }}">{{ group.title | escape }}</h3>
-                <dl>{% for tool in group.tools %}<div class="wayricad-tool" data-search="{{ group.title | append: ' ' | append: tool.name | append: ' ' | append: tool.description | append: ' ' | append: tool.maintenance_review.native | append: ' ' | append: tool.maintenance_review.adds | escape }}"><dt><a href="https://github.com/wayri/WayriCAD/blob/develop/{{ tool.guide }}">{{ tool.name | escape }}</a></dt><dd>{{ tool.description | escape }}{% if tool.maintenance_review %}<br><strong>Under consideration</strong><br><strong>Native KiCad workflow.</strong> {{ tool.maintenance_review.native | escape }} <a href="{{ tool.maintenance_review.reference | escape }}">KiCad reference</a><br><strong>What this plugin adds.</strong> {{ tool.maintenance_review.adds | escape }}{% endif %}</dd></div>{% endfor %}</dl>
-            </section>
-        {% endfor %}
-        </div>
-        <p id="plugin-empty" hidden>No matching tools. Try a broader task, or <a href="https://github.com/wayri/WayriCAD/issues">describe your workflow on GitHub</a>.</p>
-        <noscript><p>The complete directory is visible without JavaScript. Use your browser’s Find command to search it.</p></noscript>
-    </section>
-    <section aria-labelledby="install">
-        <p class="software-kicker">Start with a saved project</p><h2 id="install">Install WayriCAD in KiCad</h2>
-        <ol class="wayricad-steps"><li>Open <strong>Plugin and Content Manager</strong> from KiCad Manager. Open <strong>Manage Repositories</strong> and add the feed below.</li><li>Select the WayriCAD repository and install an individual plugin. Alternatively, download a matching <code>-PCM.zip</code> release asset and choose <strong>Install from File</strong>; do not unpack it manually.</li><li>Follow the plugin’s runtime setup instructions. For IPC tools, enable KiCad’s API and configure Python as described in the installation guide. Scientific tools can require additional native dependencies.</li><li>Restart the editor, open and save your project, and launch the installed action. Review inputs and previews before any apply/export step.</li></ol>
-        <label class="wayricad-feed-label" for="pcm-feed">WayriCAD PCM repository URL</label>
-        <div class="wayricad-feed"><input id="pcm-feed" value="https://raw.githubusercontent.com/wayri/WayriCAD/develop/pcm/repo.json" readonly spellcheck="false"><button type="button" id="copy-pcm" title="Copy repository URL" aria-label="Copy repository URL"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></div>
-        <p id="copy-status" role="status" aria-live="polite"></p>
-        <p><a href="https://github.com/wayri/WayriCAD/blob/develop/docs/INSTALLATION.md">Illustrated installation guide</a> · <a href="https://github.com/wayri/WayriCAD/blob/develop/wayricad_runtime/RUNTIME_SETUP.md">Python and offline runtime setup</a> · <a href="https://github.com/wayri/WayriCAD/blob/develop/docs/TROUBLESHOOTING.md">Troubleshooting</a></p>
-        <p class="software-note">KiCad 10 is the documented baseline. KiCad 11 integration is in progress; check the <a href="https://github.com/wayri/WayriCAD/blob/develop/docs/COMPATIBILITY.md">compatibility matrix</a> rather than assuming every engine or OS is supported. Initial dependency preparation may need internet access. No single install command supplies every scientific/native runtime.</p>
-    </section>
-    <section aria-labelledby="automation">
-        <p class="software-kicker">Automation</p><h2 id="automation">CLI automation and KiCad jobsets</h2>
-        <p>The source/CLI installation exposes tool entry points independently of the desktop windows. A PCM plugin install is not a complete suite CLI installation. Use the maintained guide to prepare the required interpreter, then inspect the available commands:</p>
-        <pre><code>wayricad --help
-wayricad-rlc --help
-wayricad jobs --help</code></pre>
-        <p>Jobsets run your chosen analysis and export steps in a sequence, with a linked local report, logs and JSON evidence. Preserve source hashes, units, assumptions and nonzero exit codes when integrating with CI or external engineering assistants. Successful execution is not engineering approval.</p>
-        <div class="software-actions"><a href="https://github.com/wayri/WayriCAD/blob/develop/docs/CLI_USER_GUIDE.md">CLI user guide</a><a href="https://github.com/wayri/WayriCAD/blob/develop/wayricad_runtime/JOBSETS.md">Jobsets and workflow examples</a></div>
-    </section>
-    <section aria-labelledby="wayricad-web-results"><h2 id="wayricad-web-results">Take saved results into your website.</h2><p>KiCad WebView can read retained Quick PI, Quick SI and QuickTherm JSON beside the matching saved PCB. Explore fields, waveforms, saved thermal frames and point histories; cross-highlight supported exported net/object identities. Exact source hashes gate 2D/3D PCB registration, with saved layer selection and linked probe markers. Independent 3D fields require declared elevation, and full numerical arrays remain available.</p><p>Export the portable companion with the original solve-time PCB fingerprint. The browser displays supplied results; it does not rerun or qualify a solver. Missing values and unsupported geometry remain explicit.</p><p><a href="{{ '/assets/demos/wayricad-results.html' | relative_url }}">Generated fixture demo ↗</a> · <a href="{{ '/assets/demos/wayricad-results.html' | relative_url }}?gallery=public">Public-board results and provenance ↗</a> · <a href="{{ '/kicad-webview/docs/wayricad-results/' | relative_url }}">Import and integration guide ↗</a></p></section>
-    <section aria-labelledby="model-limits">
-        <h2 id="model-limits">Using the results</h2>
-        <div class="wayricad-limits"><article><h3>Understand the model limits</h3><p>Inputs can include saved copper, stackup, terminals, declared power and material values. A matching net name is not a verified return path, and a screenshot is not a measurement. Missing or unsupported terms must remain visible.</p></article><article><h3>Choose the right analysis</h3><p>DC voltage drop, thermal screening, transmission-line estimates and full-wave electromagnetic studies have different assumptions. Do not substitute one model for another or treat nominal protocol targets as certification.</p></article><article><h3>Preview and validate changes</h3><p>Use the affected plugin’s preview, backup and apply workflow. Re-run native KiCad DRC/ERC where relevant and review manufacturing requirements independently. Offline edits and live editor transactions have different safeguards.</p></article></div>
-        <p><a href="https://github.com/wayri/WayriCAD/blob/develop/docs/METHODS_AND_RESEARCH.md">Methods, research references and verification</a> · <a href="https://github.com/wayri/WayriCAD/blob/develop/docs/COMPATIBILITY.md">Compatibility and known limits</a></p>
-    </section>
-    <section aria-labelledby="questions"><h2 id="questions">Common questions</h2>
+
+        </details>
         {% for question in site.data.wayricad.questions %}<details class="wayricad-question"><summary>{{ question.title | escape }}</summary><p>{{ question.answer | escape }}</p></details>{% endfor %}
+        <p>WayriCAD (formerly KiWay) · GPL-3.0 · <a href="https://github.com/wayri/WayriCAD/issues">Report an issue</a> · <a href="https://github.com/wayri/WayriCAD/blob/develop/ACKNOWLEDGEMENTS.md">Credits</a></p>
     </section>
-    <section aria-labelledby="contribute"><h2 id="contribute">Contribute, report a bug, or follow development</h2><p>WayriCAD is GPL-3.0 open-source software maintained by Yawar / Wayri. A useful bug report includes the plugin and release, OS, KiCad/Python versions, exact steps, logs, and a minimal non-private fixture. Remove private board names, paths and credentials before sharing screenshots or reports.</p><p><a href="https://github.com/wayri/WayriCAD/issues">Report an issue</a> · <a href="https://github.com/wayri/WayriCAD/blob/develop/CONTRIBUTING.md">Contributing guide</a> · <a href="https://github.com/wayri/WayriCAD/blob/develop/ACKNOWLEDGEMENTS.md">Acknowledgements</a> · <a href="https://github.com/wayri/WayriCAD/blob/develop/LICENSE">License</a></p></section>
     {% include software-project-links.html %}
 </main>
-<script src="{{ '/assets/js/wayricad.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/wayricad.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

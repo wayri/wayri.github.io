@@ -23,7 +23,8 @@ const expectedTools = require('../_data/wayricad.json').groups.flatMap(group=>gr
             await page.goto(pathToFileURL(html).href,{waitUntil:'networkidle',timeout:30000});
             assert.equal(await page.locator('.wayricad-tool:visible').count(),expectedTools);
             for (const image of await page.locator('main img').all()) {
-                await image.scrollIntoViewIfNeeded();
+                // Decode even the inactive board side, study panels and folded examples.
+                await image.evaluate(img=>{ img.loading='eager'; });
                 await image.evaluate(img=>img.decode());
             }
             await page.evaluate(()=>scrollTo(0,0));
@@ -33,7 +34,28 @@ const expectedTools = require('../_data/wayricad.json').groups.flatMap(group=>gr
             assert.ok(geometry.scroll<=geometry.width,JSON.stringify(geometry));
             assert.ok(geometry.images.every(img=>img.loaded),JSON.stringify(geometry.images));
             assert.ok(geometry.screenshotTop<viewport.height,'Actual application image should begin in first viewport.');
+            const board = await page.locator('.wc-top').boundingBox();
+            const photo = await page.locator('.wc-top img').boundingBox();
+            assert.ok(photo.x + photo.width*.18 >= board.x && photo.x + photo.width*.71 <= board.x+board.width);
+            assert.ok(photo.y + photo.height*.25 >= board.y && photo.y + photo.height*.75 <= board.y+board.height);
             await page.screenshot({path:path.join(output,`wayricad-${viewport.width}.png`)});
+            await page.locator('#wc-sides button').last().click();
+            assert.match(await page.locator('#wc-reading').innerText(), /U37/);
+            assert.equal(await page.locator('.wc-bottom').isVisible(), true);
+            await page.locator('.wc-play').click();
+            await page.waitForFunction(()=>document.querySelector('#wc-tour video').readyState >= 2);
+            await page.keyboard.press('Escape');
+            assert.equal(await page.locator('#wc-tour').isVisible(),false);
+            for (const button of await page.locator('.wc-show .wc-switches button').all()) {
+                await button.click();
+                assert.equal(await page.locator('[data-study]:visible').count(),1);
+                assert.equal(await page.locator('[data-study]:visible').getAttribute('data-study'),await button.textContent());
+            }
+            for (const category of require('../_data/wayricad.json').groups) {
+                await page.locator('[data-category="'+category.id+'"]').click();
+                assert.equal(await page.locator('.wayricad-tool:visible').count(),category.tools.length);
+            }
+            await page.locator('[data-category=""]').click();
             await page.locator('#plugin-search').fill('impedance');
             assert.ok(await page.locator('.wayricad-tool:visible').count()>0);
             await page.locator('#plugin-search').fill('no-tool-matches-this');

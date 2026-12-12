@@ -2,18 +2,18 @@
   "checked_on": "2026-12-10",
   "wayricad": {
     "name": "WayriCAD",
-    "version": "5.2.1",
+    "version": "5.3.0",
     "channel": "Release",
     "released_on": "2026-12-12",
     "repo": "wayri/WayriCAD",
-    "summary": "QuickTherm adds native coupled 3D thermal inspection, cross sections and explicit via depth profiles.",
+    "summary": "Compare saved runs, rank signal lanes and check junction temperature margins.",
     "changes": [
-      "Open and solve prepared steady 3D thermal meshes with temperature and material sections.",
-      "Build detailed circular through-via studies with open or filled bores and optional caps.",
-      "Review the Marble refinement and CalculiX comparison in the release notes."
+      "Measure differences with A/B plot markers.",
+      "Find the worst modeled impedance deviation by layer and section.",
+      "Tune an antenna template and test coarser meshes in Quick EMerge."
     ],
     "note": "Available in KiCad Plugin and Content Manager or as individual PCM ZIP downloads.",
-    "guide": "https://github.com/wayri/WayriCAD/blob/v5.2.1/docs/RELEASE_NOTES_5.2.1.md"
+    "guide": "https://github.com/wayri/WayriCAD/blob/v5.3.0/docs/RELEASE_NOTES_5.3.0.md"
   },
   "spike": {
     "name": "SPIKE",

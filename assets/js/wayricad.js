@@ -5,12 +5,27 @@
     const groups = [...document.querySelectorAll('.wayricad-tool-group')];
     const count = document.getElementById('plugin-count');
     const empty = document.getElementById('plugin-empty');
+    const categories = document.getElementById('wc-categories');
+    let category = '';
+    if (categories) {
+        categories.hidden = false;
+        categories.addEventListener('click', event => {
+            const button = event.target.closest('button[data-category]');
+            if (!button) return;
+            category = button.dataset.category;
+            for (const option of categories.children) {
+                option.setAttribute('aria-pressed', String(option === button));
+            }
+            filter();
+        });
+    }
     function filter() {
         const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
         let visible = 0;
         rows.forEach(row => {
             const text = row.dataset.search.toLowerCase();
-            row.hidden = !terms.every(term => text.includes(term));
+            const matchesGroup = !category || row.closest('.wayricad-tool-group').getAttribute('aria-labelledby') === 'group-' + category;
+            row.hidden = !matchesGroup || !terms.every(term => text.includes(term));
             if (!row.hidden) visible++;
         });
         groups.forEach(group => { group.hidden = ![...group.querySelectorAll('.wayricad-tool')].some(row => !row.hidden); });
@@ -30,4 +45,53 @@
             status.textContent = 'Copy is unavailable here. The URL is selected for manual copying.';
         }
     });
+    const board = document.getElementById('marble');
+    if (!board) return;
+    const sides = document.getElementById('wc-sides');
+    const views = board.querySelectorAll('.wc-scene a');
+    const reading = document.getElementById('wc-reading');
+    sides.hidden = false;
+    [...sides.children].forEach((button, index) => button.addEventListener('click', () => {
+        views.forEach((view, i) => {
+            view.hidden = i !== index;
+            sides.children[i].setAttribute('aria-pressed', String(i === index));
+        });
+        reading.firstChild.textContent = index ? 'U37 · Regulator ' : 'U1 · FPGA package ';
+        reading.querySelector('strong').textContent = index ? '54.5 °C' : '50.6 °C';
+    }));
+
+    const switches = document.querySelector('.wc-show .wc-switches');
+    const studies = document.querySelectorAll('[data-study]');
+    studies.forEach((study, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = study.dataset.study;
+        button.setAttribute('aria-controls', study.id);
+        button.setAttribute('aria-pressed', String(index === 0));
+        study.hidden = index !== 0;
+        button.addEventListener('click', () => {
+            studies.forEach((panel, i) => {
+                panel.hidden = i !== index;
+                switches.children[i].setAttribute('aria-pressed', String(i === index));
+            });
+        });
+        switches.append(button);
+    });
+    switches.hidden = false;
+
+    const dialog = document.getElementById('wc-tour');
+    const play = document.querySelector('.wc-play');
+    const video = dialog.querySelector('video');
+    if (dialog.showModal) {
+        play.addEventListener('click', event => {
+            event.preventDefault();
+            if (!video.src) video.src = play.href;
+            dialog.showModal();
+            video.play().catch(() => {});
+        });
+        dialog.addEventListener('close', () => video.pause());
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog) dialog.close();
+        });
+    }
 })();
