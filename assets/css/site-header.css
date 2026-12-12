@@ -72,6 +72,7 @@
 .page-heading h1 { margin:0; font:600 clamp(2rem,4.5vw,3.6rem)/1.12 system-ui,sans-serif; letter-spacing:-.045em; }
 .page-heading a, .portfolio-footer a { display:inline-flex; align-items:center; min-height:44px; gap:7px; text-decoration:none; color:var(--frame-link); }
 .portfolio-footer { box-sizing:border-box; width:min(1216px,calc(100% - 40px)); margin:auto auto 0; padding:20px 0 28px; border-top:1px solid var(--frame-line); }
+.portfolio-footer .portfolio-signature { flex-basis:100%; color:var(--frame-muted); font:inherit; }
 body .portfolio-footer a { color:var(--frame-muted); }
 body .portfolio-footer a:hover, .page-heading a:hover { color:var(--frame-link); text-decoration:underline; text-underline-offset:4px; }
 #experience .relative { border-color:var(--frame-line); }

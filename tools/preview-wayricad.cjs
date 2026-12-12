@@ -77,6 +77,7 @@ function preview() {
     const description = frontmatter.match(/^description: "(.*)"/m)[1];
     layout = layout.replace('{% seo %}',`<title>${escape(title)} [source preview]</title><meta name="description" content="${escape(description)}">`);
     layout = layout.replace('{% include site-footer.html %}', read('_includes/site-footer.html'))
+        .replace('{% include site-signature.html %}', read('_includes/site-signature.html'))
         .replace("{{ site.time | date: '%Y' }}", String(new Date().getFullYear()));
     let html = layout.replace('{{ content }}',body);
     html = html.replace(/{% if [\s\S]*?{% endif %}/g,'');

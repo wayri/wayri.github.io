@@ -1,5 +1,4 @@
 <footer class="portfolio-footer">
-    <a href="{{ '/' | relative_url }}">© <span id="year">{{ site.time | date: '%Y' }}</span> Yawar Badri</a>
     <nav aria-label="Footer navigation">
         <a href="{{ '/about/' | relative_url }}">About</a>
         <a href="{{ '/assets/resume.pdf' | relative_url }}">Résumé</a>
@@ -7,4 +6,5 @@
         <a href="{{ '/pong/' | relative_url }}">Rocket Pong</a>
         <a href="{{ '/#contact' | relative_url }}">Contact</a>
     </nav>
+    <small class="portfolio-signature">© <span id="year">{{ site.time | date: '%Y' }}</span> {% include site-signature.html %}</small>
 </footer>
