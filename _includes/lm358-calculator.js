@@ -402,5 +402,18 @@
     byId('share').addEventListener('click', share);
     form.addEventListener('submit', event => event.preventDefault());
     form.addEventListener('input', refresh);
+    // Our two same-origin demo frames adapt to the active controls, including open notes.
+    const frame = window.frameElement;
+    if (frame?.hasAttribute('data-circuit-workbench') && window.ResizeObserver) {
+        let height = 0;
+        const observer = new ResizeObserver(() => {
+            const next = Math.ceil(document.body.getBoundingClientRect().height) + 4;
+            if (next !== height) {
+                height = next;
+                frame.style.height = next + 'px';
+            }
+        });
+        observer.observe(document.body);
+    }
     refresh();
 })();
