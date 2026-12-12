@@ -131,17 +131,54 @@
         carousel?.pause(); rotating = true; rotate.textContent = 'Pause rotation'; rotate.setAttribute('aria-pressed', 'true');
         if (!rotationFrame && visible && !document.hidden) rotationFrame = requestAnimationFrame(rotationTick);
     }
+    const instruments = $('.irca-instruments');
+    let controlsReady = false;
+    function renderControls(state) {
+        if (!instruments) return;
+        controlsReady = state.mapped.length > 0;
+        instruments.hidden = !controlsReady || mode !== 'assembly';
+        for (const button of instruments.querySelectorAll('[data-switch]')) {
+            const id = button.dataset.switch;
+            button.disabled = !state.mapped.includes(id);
+            const led = { left: 'green', right: 'amber' }[id];
+            if (led) button.setAttribute('aria-pressed', String(state[led]));
+        }
+        for (const input of instruments.querySelectorAll('[data-dial]')) {
+            input.disabled = !state.mapped.includes(input.dataset.dial);
+            input.value = state[input.dataset.dial];
+        }
+    }
+    instruments?.addEventListener('click', event => {
+        const button = event.target.closest('[data-switch]');
+        if (button) screen?.control(button.dataset.switch);
+    });
+    instruments?.addEventListener('input', ({ target }) => {
+        if (target.dataset.dial) screen?.control(target.dataset.dial, target.valueAsNumber);
+    });
     function display(next) {
         mode = next;
+        if (instruments) instruments.hidden = !controlsReady || mode !== 'assembly';
         modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.ircaMode === mode)));
         $('.irca-assembly').hidden = mode === 'pi'; $('.irca-pi').hidden = mode !== 'pi';
         inspect.hidden = mode === 'pi' || !viewer || loading;
     }
+    const scriptsReady = document.readyState === 'interactive' || document.readyState === 'loading'
+        ? new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true }))
+        : Promise.resolve();
     function loadRuntime() {
-        if (window.KiCadWebView) return Promise.resolve();
+        // The IRCA projection requires outermost-face selection. Keep the public SDK
+        // used by other demos intact, including when deferred scripts finish first.
+        const previous = window.KiCadWebView;
+        if (previous && (!previous.Viewer || previous.Viewer.prototype.setDemoInteraction)) return Promise.resolve(previous);
         if (!runtime) runtime = new Promise((resolve, reject) => {
             const script = document.createElement('script'); script.src = host.dataset.runtime;
-            script.onload = () => window.KiCadWebView ? resolve() : fail(); script.onerror = fail;
+            script.onload = () => {
+                const sdk = window.KiCadWebView;
+                if (previous) window.KiCadWebView = previous;
+                if (sdk && sdk !== previous) resolve(sdk);
+                else fail();
+            };
+            script.onerror = fail;
             function fail() { script.remove(); runtime = null; reject(new Error('Viewer unavailable')); }
             document.head.append(script);
         });
@@ -166,11 +203,13 @@
         loading = true; host.classList.remove('irca-load-error'); start.disabled = true; modes.forEach(button => button.disabled = true);
         status.textContent = 'Loading IRCA layout, schematic and component models…';
         try {
-            await loadRuntime(); metadata = await window.IRCAProject.ready(); if (disposed) return;
+            await scriptsReady;
+            const sdk = await loadRuntime(); metadata = await window.IRCAProject.ready(); if (disposed) return;
             stage.hidden = false; $('.irca-stage').classList.add('is-loading');
-            viewer = window.IRCAProject.createViewer(stage, { theme: theme() });
+            viewer = window.IRCAProject.createViewer(stage, { theme: theme() }, sdk.Viewer);
             viewer.addEventListener('ready', syncPresentation);
             screen = window.IRCAMiniScreen.attach(viewer, {
+                DemoController: sdk.DemoController, onControls: renderControls,
                 onInteract: () => { stopRotation(); carousel?.pause(); },
                 onReady: ready => { useScreen.disabled = cameraDemo.disabled = !ready; if (ready && !loading) setProductPose(); },
                 onStatus: text => { $('.irca-screen-status').textContent = text; },
@@ -190,7 +229,7 @@
                 setView: view => viewer.setView(view), setCamera3D: camera => viewer.setCamera3D(camera),
                 clearSelection: () => viewer.clearSelection()
             };
-            carousel = new KiCadWebView.ViewerCarousel($('.irca-carousel'), { viewer: adapter, interval: 6500, slides: [
+            carousel = new sdk.ViewerCarousel($('.irca-carousel'), { viewer: adapter, interval: 6500, slides: [
                 { label: 'IRCA assembly · select any component', clearSelection: true },
                 { label: 'IRCA PCB layout · 59 parts', input: 'IRCA review', options: { file: metadata.pcbPath }, view: 'pcb', clearSelection: true },
                 { label: 'IRCA schematic', input: 'IRCA review', options: { file: metadata.schematicPath }, view: 'schematic', clearSelection: true },

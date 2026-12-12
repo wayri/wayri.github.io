@@ -43,7 +43,7 @@
         const t = Math.max(0, Math.min(1, value)) * (stops.length - 1), index = Math.min(stops.length - 2, Math.floor(t)), mix = t - index;
         return 'rgb(' + stops[index].map((n, channel) => Math.round(n + (stops[index + 1][channel] - n) * mix)).join(',') + ')';
     }
-    function thermal(ctx) {
+    function thermal(ctx, brightness, contrast) {
         // An invented scene of a PCB and warm cup; this is presentation artwork.
         for (let row = 0; row < 74; row++) for (let column = 0; column < 152; column++) {
             const x = column / 151, y = row / 73;
@@ -58,7 +58,7 @@
             if (chip) heat += .12;
             if (cup) heat = .68 + .22 * (1 - cupRadius / .13);
             if (cupRadius > .13 && cupRadius < .15 || x > .938 && x < .978 && y > .34 && y < .55) heat += .4;
-            ctx.fillStyle = heatColor(heat); ctx.fillRect(8 + column * 2, 49 + row * 2, 2, 2);
+            ctx.fillStyle = heatColor((heat - .5) * contrast / 50 + brightness / 100); ctx.fillRect(8 + column * 2, 49 + row * 2, 2, 2);
         }
         ctx.strokeStyle = '#ffffffa0'; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(112, 112); ctx.lineTo(128, 112); ctx.moveTo(120, 104); ctx.lineTo(120, 120); ctx.stroke();
@@ -77,7 +77,7 @@
             if (view === target) return false;
             view = target; onChange(view); return true;
         }
-        function draw(ctx, canvas) {
+        function draw(ctx, canvas, { brightness = 50, contrast = 50 } = {}) {
             if (disposed) return;
             ctx.save(); ctx.scale(canvas.width / WIDTH, canvas.height / HEIGHT);
             ctx.fillStyle = '#091117'; ctx.fillRect(0, 0, WIDTH, HEIGHT);
@@ -96,7 +96,7 @@
                 ctx.fillStyle = '#192832'; ctx.fillRect(back.x, back.y, back.width, back.height);
                 ctx.fillStyle = '#dfbf48'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('<  Back', 16, 26);
                 ctx.fillStyle = '#edf2f4'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'right'; ctx.fillText('THERMAL CAMERA', 311, 25);
-                thermal(ctx);
+                thermal(ctx, brightness, contrast);
                 ctx.fillStyle = '#dfbf48'; ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center'; ctx.fillText('SIMULATED THERMAL / NO CAMERA FEED', WIDTH / 2, 230);
             }
             ctx.restore();

@@ -1,27 +1,76 @@
 (() => {
     'use strict';
     window.IRCAMiniScreen = {
-        attach(viewer, { onInteract = () => {}, onReady = () => {}, onStatus = () => {}, onFocusChange = () => {}, getViewport = () => ({ width: 1, height: 1 }) } = {}) {
+        attach(viewer, { DemoController = KiCadWebView.DemoController, onControls = () => {}, onInteract = () => {}, onReady = () => {}, onStatus = () => {}, onFocusChange = () => {}, getViewport = () => ({ width: 1, height: 1 }) } = {}) {
             let demo, pressed, disposed = false, focused = false, savedCamera;
+            const state = { green: true, amber: false, brightness: 50, contrast: 50 };
+            const mapped = new Set();
+            let dialFrame = 0;
+            function update() { onControls({ ...state, mapped: [...mapped] }); }
+            function install(id, reference, kind, options) {
+                try {
+                    demo[kind](id, { anchor: { reference, face: 'top' }, ...options });
+                    mapped.add(id);
+                } catch (error) { console.warn('IRCA', reference, error.message); }
+            }
+            function toggle(id) {
+                const on = !state[id];
+                if (mapped.has(id)) demo.setLED(id, { on });
+                state[id] = on;
+                update();
+            }
+            function mapControls() {
+                install('green', 'D4', 'addLED', { on: state.green, color: '#41ff89' });
+                install('amber', 'D5', 'addLED', { on: state.amber, color: '#ffb633' });
+                for (const [id, reference, action] of [
+                    ['home', 'SW1', () => ui.show('home')],
+                    ['left', 'SW2', () => toggle('green')],
+                    ['right', 'SW3', () => toggle('amber')],
+                    ['camera', 'SW6', () => ui.show('camera')]
+                ]) install(id, reference, 'addButton', {
+                    onPress: onInteract, onRelease: event => { if (!event.cancelled) action(); }
+                });
+                for (const [id, reference] of [['brightness', 'SW4'], ['contrast', 'SW5']]) {
+                    install(id, reference, 'addKnob', {
+                        min: 0, max: 100, step: 1, value: state[id],
+                        onChange({ value }) {
+                            onInteract(); state[id] = value; update();
+                            if (!ui.show('camera') && !dialFrame) dialFrame = requestAnimationFrame(() => {
+                                dialFrame = 0; paint();
+                            });
+                        }
+                    });
+                }
+                update();
+            }
+            function control(id, value) {
+                if (!demo?.active || !mapped.has(id)) return;
+                if (id === 'brightness' || id === 'contrast') demo.setKnob(id, value);
+                else { demo.press(id); demo.release(id); }
+            }
             const ui = IRCAMiniUI.create({ navigate: path => window.location.assign(new URL(path, document.baseURI)), onChange: () => paint() });
             function paint() {
                 if (!demo?.active || disposed) return;
-                demo.drawDisplay('site-screen', (ctx, canvas) => ui.draw(ctx, canvas));
+                demo.drawDisplay('site-screen', (ctx, canvas) => ui.draw(ctx, canvas, state));
             }
             function exit() {
                 if (!focused) return;
                 focused = false;
-                if (!viewer.disposed) viewer.setDemoInteraction(false);
+                if (!viewer.disposed) viewer.setDemoInteraction?.(false);
                 onFocusChange(false);
                 if (savedCamera && !viewer.disposed && viewer.view === '3d') viewer.setCamera3D(savedCamera);
                 savedCamera = null;
             }
-            function clear() { exit(); pressed = null; demo?.dispose(); demo = null; onReady(false); }
+            function resetControls() {
+                if (dialFrame) cancelAnimationFrame(dialFrame);
+                dialFrame = 0; pressed = null; mapped.clear(); update(); onReady(false);
+            }
+            function clear() { exit(); demo?.dispose(); demo = null; resetControls(); }
             function bind() {
                 if (disposed || viewer.view !== '3d' || viewer.path !== 'IRCA.kicad_pcb') return false;
                 clear();
                 try {
-                    demo = new KiCadWebView.DemoController(viewer);
+                    demo = new DemoController(viewer);
                     demo.addDisplay('site-screen', {
                         anchor: { reference: 'U2', face: 'top', faceSelection: 'outermost', minFaceAreaMm2: 300 }, mode: 'tft', width: 1024, height: 768,
                         onPress: event => { onInteract(); pressed = event.uv ? { ...event.uv } : null; },
@@ -32,9 +81,10 @@
                     });
                     const face = demo.getFace('site-screen');
                     if (!face.normal || face.width < 10 || face.height < 10) throw new Error('The display model is not ready.');
-                    demo.addEventListener('suspend', () => { pressed = null; onReady(false); });
+                    demo.addEventListener('suspend', resetControls);
                     demo.addEventListener('error', () => { onStatus('Mini display unavailable. The board viewer remains interactive.'); });
-                    paint(); onReady(true); onStatus('Tap the display to explore the site, or open the simulated thermal camera.');
+                    if (demo.addButton) mapControls();
+                    paint(); onReady(true); onStatus('Tap the display to explore or use the board controls.');
                     return true;
                 } catch (error) { clear(); onStatus('Mini display unavailable: ' + error.message); return false; }
             }
@@ -51,7 +101,7 @@
                 onInteract(); viewer.clearSelection(); viewer.setInspectorOpen(false);
                 if (!focused) {
                     savedCamera = viewer.getCamera3D(); focused = true;
-                    viewer.setDemoInteraction(true); onFocusChange(true);
+                    viewer.setDemoInteraction?.(true); onFocusChange(true);
                 }
                 reframe();
                 return true;
@@ -66,7 +116,7 @@
                 viewer.removeEventListener('dispose', dispose);
             }
             viewer.addEventListener('dispose', dispose);
-            return { focus, exit, reframe,
+            return { focus, exit, reframe, control,
                 getPresentationFrame() {
                     if (!demo?.active || disposed) return null;
                     const face = demo.getFace('site-screen');

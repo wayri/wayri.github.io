@@ -26,7 +26,7 @@ function fixture() {
         return { ok: true, arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) };
     };
     vm.createContext(context);
-    vm.runInContext(fs.readFileSync(path.join(root, 'assets/lib/kicad-webview/kicad-webview.min.js'), 'utf8'), context);
+    vm.runInContext(fs.readFileSync(path.join(root, 'assets/lib/irca-runtime-5e9a927/kicad-webview.min.js'), 'utf8'), context);
     // Parsing and inspection are real; the visual surface alone is replaced for Node.
     context.KiCadOwnedCanvas.mount = () => Object.assign(new EventTarget(), {
         viewport: { camera: { center: { x: 0, y: 0 }, zoom: 1, flipped: false } }, visibleLayers: new Set(),

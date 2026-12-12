@@ -8,6 +8,14 @@ function setup() {
     const navigations = [], readiness = [], demos = [], focusChanges = [];
     class Demo {
         constructor() { this.active = true; demos.push(this); }
+        controls = new Map();
+        addLED(id, options) { this.controls.set(id, options); }
+        setLED(id, patch) { Object.assign(this.controls.get(id), patch); }
+        addKnob(id, options) { this.controls.set(id, options); }
+        setKnob(id, value) { this.controls.get(id).onChange({ value }); }
+        addButton(id, options) { this.controls.set(id, options); }
+        press(id) { this.controls.get(id).onPress(); }
+        release(id) { this.controls.get(id).onRelease({}); }
         addDisplay(id, options) { this.options = options; }
         getFace() { return { normal: [0, 0, 1], width: 32, height: 24, center: [0, 0, 2], up: [0, 1, 0] }; }
         drawDisplay() { return true; }
@@ -71,5 +79,25 @@ test('cancelled and dragged display gestures cannot activate site links', () => 
     assert.equal(navigations.length, 0);
     onPress({ uv: projects }); onRelease({ uv: projects });
     assert.deepEqual(navigations, ['https://wayri.github.io/projects/']);
+    screen.dispose();
+});
+
+test('IRCA maps controls without picking faces and restores settings on returning to 3D', () => {
+    const { viewer, screen, demos } = setup();
+    viewer.dispatchEvent(new Event('modelsready'));
+    const controls = demos[0].controls;
+    assert.deepEqual([...controls.values()].map(c => c.anchor.reference),
+        ['D4', 'D5', 'SW1', 'SW2', 'SW3', 'SW6', 'SW4', 'SW5']);
+    controls.get('left').onRelease({ cancelled: true });
+    assert.equal(controls.get('green').on, true);
+    screen.control('left');
+    assert.equal(controls.get('green').on, false);
+    controls.get('right').onRelease({});
+    screen.control('brightness', 72);
+    viewer.view = 'pcb'; viewer.dispatchEvent(new Event('viewchange'));
+    screen.control('right');
+    viewer.view = '3d'; viewer.dispatchEvent(new Event('modelsready'));
+    assert.equal(demos[1].controls.get('amber').on, true);
+    assert.equal(demos[1].controls.get('brightness').value, 72);
     screen.dispose();
 });

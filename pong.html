@@ -110,7 +110,7 @@ permalink: /pong/
     </main>
 
     <footer class="border-t-2 border-themeBorder bg-themeContainer py-6 font-mono text-xs text-themeMuted text-center">
-        &copy; <span id="yr"></span> Yawar. Physical Layer Engineering.
+        &copy; <span id="yr">{{ site.time | date: '%Y' }}</span> {% include site-signature.html %}
     </footer>
 
 <script>
