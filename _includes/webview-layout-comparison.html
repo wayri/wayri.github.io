@@ -25,6 +25,7 @@
   {% endfor %}
   <p>{{ comparison.marble_summary | escape }}</p>
   <p>{{ comparison.kero_olimex_summary | escape }}</p>
+  <p>For a separate set of measurements, see the <a href="https://wayri.github.io/kicad-online/#benchmarks">KiCad Online 0.68.20 benchmark on Marble and KERO</a>. That study uses different trial conditions.</p>
   <details>
     <summary>Test setup and metric definitions</summary>
     <p>The tests used identical local PCB inputs, each viewer's default layers and fit, and rotated trial order in headless {{ comparison.environment.browser | escape }} on {{ comparison.environment.gpu | escape }} at 1280 × 760 and DPR 1. Ready covers local load and the first draw followed by two animation frames. Wheel response measures input to the next animation frame. Final draw measures elapsed time from the last input to the final observed drawing call. Final GPU draw uses an asynchronous WebGL query.</p>

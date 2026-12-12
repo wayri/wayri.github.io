@@ -67,28 +67,38 @@ lang: en
         <p class="software-note">Fast DC Drop, Fast Interference Check, impedance calculators, and OrCAD/Allegro/PSpice import are read-only screening/experimental tools. Validate engineering sign-off decisions in native desktop solvers.</p>
     </section>
     <section id="benchmarks" aria-labelledby="online-benchmarks-title">
-        <p class="software-kicker">Performance benchmarks · v0.68.20 vs. Prism, KiCad WebView, HuaQiu &amp; KiCanvas</p>
-        <h2 id="online-benchmarks-title">5-viewer Chrome 159 layout benchmarks</h2>
+        <p class="software-kicker">Desktop Layout · Chrome 159 · 9 December 2026</p>
+        <h2 id="online-benchmarks-title">KiCad Online and four PCB viewers</h2>
+        <p>KiCad Online recorded the lowest viewport-ready time on cold Marble at <strong>2,547 ms</strong>. HuaQiu recorded the lowest Marble wheel p95 at <strong>9.9 ms</strong> and final draw at <strong>4 ms</strong>. On warm KERO, KiCad Online recorded the lowest wheel p95 at <strong>11.5 ms</strong> and HuaQiu reached the viewport first at <strong>85 ms</strong>.</p>
         <figure style="margin:1.25rem 0"><a href="{{ '/assets/images/projects/kicad-online/release-0.68.20/benchmark-0.68.20-5viewer.svg' | relative_url }}"><img src="{{ '/assets/images/projects/kicad-online/release-0.68.20/benchmark-0.68.20-5viewer.svg' | relative_url }}" width="1376" height="786" loading="lazy" alt="KiCad Online v0.68.20 5-Viewer Chrome 159 Performance Benchmark"></a><figcaption>5-viewer Chrome 159 run on 42 MiB Berkeley Lab Marble and 0.69 MiB KERO Encoder. Lowest observed figures per metric are marked in green.</figcaption></figure>
-        <p>Measured live in Chrome 159 (<code>1280×760</code>, DPR 1, ANGLE D3D11 on Intel Arc 140T WebGL2) across five browser PCB viewers on the pinned public Berkeley Lab Marble (42.02 MiB, ~205k primitives) and KERO Encoder (0.69 MiB) fixtures.</p>
-        <div style="overflow-x:auto">
+        <div role="region" aria-label="Berkeley Lab Marble (42.02 MiB, ~205k primitives, cold trial t0)" tabindex="0" style="overflow-x:auto">
             <table>
-                <thead><tr><th>Board &amp; Trial</th><th>Viewer</th><th>Viewport Ready</th><th>Wheel Median</th><th>Wheel p95</th><th>Final Draw</th><th>JS Heap</th></tr></thead>
+                <caption>Berkeley Lab Marble (42.02 MiB, ~205k primitives, cold trial t0)</caption>
+                <thead><tr><th scope="col">Viewer</th><th scope="col">Viewport ready</th><th scope="col">Wheel median</th><th scope="col">Wheel p95</th><th scope="col">Final draw</th><th scope="col">Sampled JS heap</th></tr></thead>
                 <tbody>
-                    <tr><td><strong>BerkeleyLab/Marble</strong> (42 MiB, cold t0)</td><td><strong>KiCad Online 0.68.20</strong></td><td><strong>2,547 ms</strong></td><td><strong>5.7 ms</strong></td><td>11.9 ms</td><td>6 ms</td><td><strong>240.1 MiB</strong></td></tr>
-                    <tr><td><strong>BerkeleyLab/Marble</strong> (42 MiB, cold t0)</td><td>KiCAD Prism</td><td>2,701 ms</td><td>9.2 ms</td><td>51.3 ms</td><td>15 ms</td><td>682.1 MiB</td></tr>
-                    <tr><td><strong>BerkeleyLab/Marble</strong> (42 MiB, cold t0)</td><td>KiCad WebView (baseline)</td><td>2,910 ms</td><td>6.8 ms</td><td>13.1 ms</td><td>93 ms</td><td>700.3 MiB</td></tr>
-                    <tr><td><strong>BerkeleyLab/Marble</strong> (42 MiB, cold t0)</td><td>HuaQiu / ECAD Viewer</td><td>7,987 ms</td><td>5.9 ms</td><td><strong>9.9 ms</strong></td><td><strong>4 ms</strong></td><td>928.5 MiB</td></tr>
-                    <tr><td><strong>BerkeleyLab/Marble</strong> (42 MiB, cold t0)</td><td>KiCanvas</td><td>9,370 ms</td><td>7.2 ms</td><td>19.4 ms</td><td>5 ms</td><td>840.4 MiB</td></tr>
-                    <tr><td><strong>wayri/KERO</strong> (0.69 MiB, warm t1 / cold heap t0)</td><td><strong>KiCad Online 0.68.20</strong></td><td>136 ms</td><td><strong>5.4 ms</strong></td><td><strong>11.5 ms</strong></td><td>8 ms</td><td><strong>4.3 MiB</strong></td></tr>
-                    <tr><td><strong>wayri/KERO</strong> (0.69 MiB, warm t1 / cold heap t0)</td><td>HuaQiu / ECAD Viewer</td><td><strong>85 ms</strong></td><td>6.8 ms</td><td>14.1 ms</td><td>10 ms</td><td>26.6 MiB</td></tr>
-                    <tr><td><strong>wayri/KERO</strong> (0.69 MiB, warm t1 / cold heap t0)</td><td>KiCad WebView (baseline)</td><td>110 ms</td><td>9.3 ms</td><td>15.2 ms</td><td>109 ms</td><td>10.3 MiB</td></tr>
-                    <tr><td><strong>wayri/KERO</strong> (0.69 MiB, warm t1 / cold heap t0)</td><td>KiCanvas</td><td>160 ms</td><td>5.9 ms</td><td>15.5 ms</td><td><strong>5 ms</strong></td><td>11.0 MiB</td></tr>
-                    <tr><td><strong>wayri/KERO</strong> (0.69 MiB, warm t1 / cold heap t0)</td><td>KiCAD Prism</td><td>161 ms</td><td>8.4 ms</td><td>57.0 ms</td><td><strong>5 ms</strong></td><td>24.6 MiB</td></tr>
+                <tr><th scope="row"><strong>KiCad Online 0.68.20</strong></th><td><strong>2,547 ms</strong></td><td><strong>5.7 ms</strong></td><td>11.9 ms</td><td>6 ms</td><td><strong>240.1 MiB</strong></td></tr>
+                <tr><th scope="row">KiCAD Prism</th><td>2,701 ms</td><td>9.2 ms</td><td>51.3 ms</td><td>15 ms</td><td>682.1 MiB</td></tr>
+                <tr><th scope="row">KiCad WebView (baseline)</th><td>2,910 ms</td><td>6.8 ms</td><td>13.1 ms</td><td>93 ms</td><td>700.3 MiB</td></tr>
+                <tr><th scope="row">HuaQiu / ECAD Viewer</th><td>7,987 ms</td><td>5.9 ms</td><td><strong>9.9 ms</strong></td><td><strong>4 ms</strong></td><td>928.5 MiB</td></tr>
+                <tr><th scope="row">KiCanvas</th><td>9,370 ms</td><td>7.2 ms</td><td>19.4 ms</td><td>5 ms</td><td>840.4 MiB</td></tr>
                 </tbody>
             </table>
         </div>
-        <p class="software-note">Bold values mark the lowest observed figure per metric on each board. JavaScript heap samples reflect browser GC timing and exclude GPU/native allocations. <a href="https://github.com/wayri/KiCad-Online/blob/main/docs/BENCHMARKS.md">Full benchmark details &amp; measurement scope ↗</a></p>
+        <div role="region" aria-label="KERO Encoder (0.69 MiB, warm trial t1 / cold heap t0)" tabindex="0" style="overflow-x:auto">
+            <table>
+                <caption>KERO Encoder (0.69 MiB, warm trial t1 / cold heap t0)</caption>
+                <thead><tr><th scope="col">Viewer</th><th scope="col">Viewport ready</th><th scope="col">Wheel median</th><th scope="col">Wheel p95</th><th scope="col">Final draw</th><th scope="col">Sampled JS heap</th></tr></thead>
+                <tbody>
+                <tr><th scope="row"><strong>KiCad Online 0.68.20</strong></th><td>136 ms</td><td><strong>5.4 ms</strong></td><td><strong>11.5 ms</strong></td><td>8 ms</td><td><strong>4.3 MiB</strong></td></tr>
+                <tr><th scope="row">HuaQiu / ECAD Viewer</th><td><strong>85 ms</strong></td><td>6.8 ms</td><td>14.1 ms</td><td>10 ms</td><td>26.6 MiB</td></tr>
+                <tr><th scope="row">KiCad WebView (baseline)</th><td>110 ms</td><td>9.3 ms</td><td>15.2 ms</td><td>109 ms</td><td>10.3 MiB</td></tr>
+                <tr><th scope="row">KiCanvas</th><td>160 ms</td><td>5.9 ms</td><td>15.5 ms</td><td><strong>5 ms</strong></td><td>11.0 MiB</td></tr>
+                <tr><th scope="row">KiCAD Prism</th><td>161 ms</td><td>8.4 ms</td><td>57.0 ms</td><td><strong>5 ms</strong></td><td>24.6 MiB</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="software-note">The Chrome 159 run reports specific trials. Marble uses cold trial t0. KERO uses warm trial t1 for timing and cold trial t0 for heap. Bold marks the lowest observed sample per board and metric, including ties. Wheel p95 summarizes events within the recorded trial. Sampled JavaScript heap excludes GPU and native allocations and can vary with garbage collection. The test used Intel Arc 140T with ANGLE D3D11, a 1280 × 760 viewport and DPR 1.</p>
+        <p><a href="https://github.com/wayri/KiCad-Online/blob/main/docs/BENCHMARKS.md">Full benchmark report</a> · <a href="https://github.com/wayri/KiCad-Online/blob/main/docs/BENCHMARKS.md#historical-0504-90-trial-portfolio">Historical six-board matrix and trial CSVs</a> · <a href="https://wayri.github.io/kicad-webview/docs/performance/#layout-comparison">Separate WebView 45-trial comparison</a></p>
     </section>
     <section aria-labelledby="online-drawing-updates"><p class="software-kicker">Drawing and navigation</p><h2 id="online-drawing-updates">Keep the drawing, hierarchy and selection together.</h2><div class="software-grid"><article><h3>Back-side pad selection</h3><p>Pick a pad on the back of a 3D board and follow its saved net. The selection overlay yields to the saved geometry when picking.</p></article><article><h3>Connected sheet overview</h3><p>See the sheets and instances connected to the highlighted net. Clear the highlight to return to the full hierarchy.</p></article><article><h3>Review in place</h3><p>Use compact controls above new comments and replies. When a GitHub policy check stops a submission, the draft remains available.</p></article></div><p class="software-note">Each gallery capture identifies its build. See the release update above for current features and platform availability.</p></section>
 
