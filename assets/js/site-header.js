@@ -16,13 +16,35 @@
             theme.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
         };
         updateTheme();
-        theme.addEventListener('click', () => {
-            const dark = root.dataset.theme !== 'dark';
+        const applyTheme = dark => {
             if (dark) root.dataset.theme = 'dark';
             else root.removeAttribute('data-theme');
             try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (error) { /* Saving is optional. */ }
             updateTheme();
             window.dispatchEvent(new Event('themeChanged'));
+        };
+        let transition;
+        let requestedDark = root.dataset.theme === 'dark';
+        theme.addEventListener('click', () => {
+            const dark = requestedDark = !requestedDark;
+            if (!document.startViewTransition || !window.CSS?.registerProperty ||
+                window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches) {
+                applyTheme(dark);
+                return;
+            }
+            transition?.skipTransition();
+            root.dataset.sunlight = dark ? 'sunset' : 'sunrise';
+            const next = document.startViewTransition(() => {
+                if (requestedDark === dark && (root.dataset.theme === 'dark') !== dark) applyTheme(dark);
+            });
+            // A second click may cancel the snapshot before it is ready.
+            next.ready.catch(() => {});
+            transition = next;
+            next.finished.finally(() => {
+                if (transition !== next) return;
+                delete root.dataset.sunlight;
+                transition = null;
+            });
         });
         const setMenu = open => {
             navigation.classList.toggle('is-open', open);
