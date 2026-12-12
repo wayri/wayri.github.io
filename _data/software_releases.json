@@ -2,18 +2,18 @@
   "checked_on": "2026-12-10",
   "wayricad": {
     "name": "WayriCAD",
-    "version": "5.3.0",
+    "version": "5.3.1",
     "channel": "Release",
     "released_on": "2026-12-12",
     "repo": "wayri/WayriCAD",
-    "summary": "Compare saved runs, rank signal lanes and check junction temperature margins.",
+    "summary": "All 27 plugins now include illustrated offline help.",
     "changes": [
-      "Measure differences with A/B plot markers.",
-      "Find the worst modeled impedance deviation by layer and section.",
-      "Tune an antenna template and test coarser meshes in Quick EMerge."
+      "Start with a guided task in each plugin.",
+      "Find examples and model limits in the feature reference.",
+      "Use topic links and troubleshooting steps without leaving KiCad."
     ],
     "note": "Available in KiCad Plugin and Content Manager or as individual PCM ZIP downloads.",
-    "guide": "https://github.com/wayri/WayriCAD/blob/v5.3.0/docs/RELEASE_NOTES_5.3.0.md"
+    "guide": "https://github.com/wayri/WayriCAD/blob/v5.3.1/docs/RELEASE_NOTES_5.3.1.md"
   },
   "spike": {
     "name": "SPIKE",

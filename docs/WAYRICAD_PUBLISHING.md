@@ -3,6 +3,14 @@
 Canonical product page: <https://wayri.github.io/wayricad/>. Keep the former
 KiWay name as a recognition aid, not a second landing page.
 
+## Product media
+
+The 28-second tour and the six study images are from the WayriCAD 5.3.0
+showcase. The two Marble views show simulated package temperatures at 25 °C
+ambient. Keep the probe readouts paired with their source images. The release
+badge follows the current release independently of this media. Directory
+icons use each plugin's source folder name from its guide path.
+
 ## Sources and Checks
 
 - Edit `wayricad.html`, `_data/wayricad.json`, `assets/css/wayricad.css` and
