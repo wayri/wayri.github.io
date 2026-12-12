@@ -1,0 +1,35 @@
+<section class="wv-section" id="interactive-circuits" aria-labelledby="visual-controls-title">
+  <div class="wv-section-heading">
+    <div><p class="wv-eyebrow">Interactive 3D models</p><h2 id="visual-controls-title">Make your 3D board interactive</h2></div>
+    <p>Pick a component face on the 3D board. Use JavaScript to connect a button to a status LED or turn a dial to redraw a display.</p>
+  </div>
+  <div class="wv-control-guide">
+    <dl>
+      <div><dt><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> LEDs</dt><dd>Set the color and brightness, or flash a warning when a value crosses a threshold.</dd></div>
+      <div><dt><i class="fa-solid fa-display" aria-hidden="true"></i> Displays</dt><dd>Draw text, images or live plots on a matrix, OLED, LCD or full-color TFT. Read where someone taps the screen.</dd></div>
+      <div><dt><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Buttons</dt><dd>Respond to press and release separately. In the IRCA demo, hold Space with the board focused to light the LED.</dd></div>
+      <div><dt><i class="fa-solid fa-sliders" aria-hidden="true"></i> Knobs</dt><dd>Choose a range and step size. Turn the knob or use the up and down arrow keys to update the display.</dd></div>
+    </dl>
+    <div class="wv-control-example">
+      <h3>Connect a button to an LED</h3>
+      <p>With the classic script and a 3D project loaded, run this in an async function. Pick the LED face first and the button face second.</p>
+      <pre tabindex="0" aria-label="JavaScript example"><code>const demo = new KiCadWebView.DemoController(viewer);
+demo.addLED('power', {
+  face: await viewer.pickDemoFace(),
+  color: '#65ff84', on: false
+});
+demo.addButton('start', {
+  face: await viewer.pickDemoFace(),
+  onPress: () =&gt; demo.setLED('power', true),
+  onRelease: () =&gt; demo.setLED('power', false)
+});
+demo.bindKey('Space', {id: 'start', action: 'press'});</code></pre>
+    </div>
+  </div>
+  <nav class="wv-actions" aria-label="Interactive circuit examples">
+    <a class="wv-action wv-action-primary" href="/assets/demos/model-interaction.html">Try all four on IRCA →</a>
+    <a href="#scripted">Try the TFT display</a>
+    <a href="/kicad-webview/docs/model-interaction/">Full JavaScript example and API ↗</a>
+  </nav>
+  <p class="wv-caption">Your script controls the visuals. The demo leaves the KiCad files unchanged and runs without firmware, electrical simulation or hardware access.</p>
+</section>

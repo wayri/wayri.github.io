@@ -117,7 +117,7 @@ lang: en
     </header>
 
     <nav class="wv-menu" aria-label="On this page">
-        <a href="#explore">Demos</a><a href="#circuit-calculators">Circuits</a><a href="#embed">Embed</a><a href="#layout-comparison">Benchmarks</a><a href="#questions">FAQ</a>
+        <a href="#explore">Demos</a><a href="#circuit-calculators">Circuits</a><a href="#interactive-circuits">Controls</a><a href="#embed">Embed</a><a href="#layout-comparison">Benchmarks</a><a href="#questions">FAQ</a>
     </nav>
     <section id="explore" aria-labelledby="wv-explore-title">
         <div class="wv-section-heading"><div><p class="wv-eyebrow">Live examples</p><h2 id="wv-explore-title">Explore the viewer</h2></div>
@@ -249,9 +249,9 @@ await IRCAProject.load(project);
     </section>
     </details>
     <details class="wv-group">
-        <summary><i class="fa-solid fa-code" aria-hidden="true"></i><strong>Scripted interactions</strong><span>Displays, controls and live project updates</span></summary>
+        <summary><i class="fa-solid fa-code" aria-hidden="true"></i><strong>Scripted interactions</strong><span>TFT display and live project updates</span></summary>
     <section id="scripted" class="wv-section" aria-labelledby="scripted-title">
-        <div class="wv-section-heading"><div><p class="wv-eyebrow">Scripted 3D presentations</p><h2 id="scripted-title">Full-color TFT &amp; virtual controls.</h2></div><p>Graphics and input attached to the actual displayed geometry.</p></div>
+        <div class="wv-section-heading"><div><p class="wv-eyebrow">Scripted 3D presentations</p><h2 id="scripted-title">Draw on a full-color TFT</h2></div><p>Graphics and input attached to the actual displayed geometry.</p></div>
         <p class="wv-section-intro">Paint an OLED, LCD, matrix or full-color TFT surface, drive a virtual LED, and respond to buttons, knobs or viewer-scoped keys. The host supplies the graphics and behavior; the saved design stays unchanged.</p>
         <div class="wv-capability-demo">
             <div id="scripted-board" class="wv-scripted-board" aria-label="IRCA scripted 3D display demonstration"><p class="wv-demo-placeholder">Load IRCA, then choose a component face for the virtual display.</p></div>
@@ -302,6 +302,7 @@ await IRCAProject.load(project);
     </details>
     </section>
     {% include webview-circuit-calculators.html %}
+    {% include webview-visual-controls.html %}
     <details class="wv-group">
         <summary><i class="fa-solid fa-terminal" aria-hidden="true"></i><strong>Embed and download</strong><span>JavaScript, CDN, GitHub Pages and offline export</span></summary>
     <section class="wv-section" aria-labelledby="webview-start-title">
