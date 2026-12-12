@@ -4,8 +4,9 @@
 
   // Also reveal nested targets for bookmarks, browser history and shared view links.
   function reveal() {
+    const linked = new URLSearchParams(location.search).get('demo-panel') === 'linked';
     const target = location.hash.startsWith('#kicad-view=')
-      ? page.querySelector('#workspace')
+      ? page.querySelector(linked ? '#capability-demos' : '#workspace')
       : document.getElementById(location.hash.slice(1));
     if (!target || !page.contains(target)) return;
     const group = target.closest('.wv-group');
