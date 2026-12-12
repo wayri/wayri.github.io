@@ -1,11 +1,12 @@
 /* Product landing page only. The viewer and docs keep their own controls. */
 .webview-product.wv-landing {
-  --wv-accent: color-mix(in srgb, #23bca9 72%, var(--body-ink));
+  --wv-accent: #006c61;
   --wv-surface: color-mix(in srgb, var(--body-ink) 4%, var(--paper));
   max-width: 1320px;
   line-height: 1.55;
   padding-top: 5rem;
 }
+:root[data-theme="dark"] .webview-product.wv-landing { --wv-accent: #51d5c0; }
 .wv-landing .wv-hero {
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: clamp(24px, 4vw, 64px);
@@ -42,13 +43,13 @@
   margin: 20px 0 26px;
   max-width: 38ch;
 }
-.wv-landing .wv-primary, .wv-landing .wv-menu {
+.wv-landing .wv-start-links, .wv-landing .wv-menu {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
-.wv-landing .wv-primary a, .wv-landing .wv-menu a {
+.wv-landing .wv-start-links a, .wv-landing .wv-menu a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -59,9 +60,9 @@
   padding: 10px 14px;
   border-radius: 8px;
 }
-.wv-landing .wv-primary a:first-child { background: var(--link); color: var(--paper); }
-.wv-landing .wv-primary a:nth-child(2) { border: 1px solid var(--rule); }
-.wv-landing :is(.wv-menu, .wv-primary) a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.wv-landing .wv-start-links a:first-child { background: var(--link); color: var(--paper); }
+.wv-landing .wv-start-links a:nth-child(2) { border: 1px solid var(--muted); }
+.wv-landing :is(.wv-menu, .wv-start-links) a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .wv-landing .wv-install {
   display: flex;
   align-items: center;
@@ -167,8 +168,8 @@
 }
 @media (max-width: 640px) {
   .wv-landing .wv-hero { padding: 6px 0 20px; }
-  .wv-landing .wv-primary { gap: 6px; }
-  .wv-landing .wv-primary a { padding: 9px 12px; font-size: 13px; }
+  .wv-landing .wv-start-links { gap: 6px; }
+  .wv-landing .wv-start-links a { padding: 9px 12px; font-size: 13px; }
   .wv-landing .wv-menu { justify-content: space-between; gap: 0; }
   .wv-landing .wv-menu a { padding: 10px 3px; font-size: 12px; }
   .wv-landing .wv-hero .irca-demo .irca-modes button { font-size: 11px; padding: 4px 2px; min-height: 40px; }
