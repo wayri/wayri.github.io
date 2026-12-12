@@ -10,3 +10,5 @@ assets/demos/public-hardware/** -text
 assets/demos/public-hardware/models/R_Array_Convex_4x0402-037ac34fd14d.wrl -whitespace
 assets/demos/wayricad-results/** -text
 assets/demos/wayricad-results/public-boards/*.json -text whitespace=cr-at-eol
+# Keep the IRCA distribution byte-identical to its signed-off PIN.json hashes.
+assets/lib/irca-runtime-5e9a927/** -text
