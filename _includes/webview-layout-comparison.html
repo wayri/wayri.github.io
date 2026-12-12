@@ -4,7 +4,7 @@
 <section id="layout-comparison" class="wv-section" aria-labelledby="layout-comparison-title">
   <div class="wv-section-heading">
     <div><h2 id="layout-comparison-title">KiCad PCB viewer benchmarks</h2></div>
-    <p>{{ comparison.trials }} trials on KERO, OLIMEX and Marble compare the WebView deferred 3D source build, WebView 1.2.7, KiCanvas, Huaqiu ECAD Viewer and KiCad Prism.</p>
+    <p>{{ comparison.trials }} trials on KERO, OLIMEX and Marble compare {{ comparison.webview_build | escape }}, KiCanvas, Huaqiu ECAD Viewer and KiCad Prism.</p>
   </div>
   <p>
     {% if show_detail %}
@@ -28,15 +28,15 @@
   <details>
     <summary>Test setup and metric definitions</summary>
     <p>The tests used identical local PCB inputs, each viewer's default layers and fit, and rotated trial order in headless {{ comparison.environment.browser | escape }} on {{ comparison.environment.gpu | escape }} at 1280 × 760 and DPR 1. Ready covers local load and the first draw followed by two animation frames. Wheel response measures input to the next animation frame. Final draw measures elapsed time from the last input to the final observed drawing call. Final GPU draw uses an asynchronous WebGL query.</p>
-    <p>JavaScript heap was measured after garbage collection. Sampled peak RAM sums Chrome process working sets and can count shared pages more than once. The source build is identified by the module hash in the raw dataset. The comparison uses the Huaqiu PCB SDK and Prism's raw-PCB browser engine. Prepared server bundles and physical phone performance have separate costs.</p>
-    <p><a href="{{ comparison.previous_report }}">Compare the earlier adaptive run</a> | <a href="{{ comparison.report }}">View the current trial report on GitHub</a></p>
+    <p>JavaScript heap was measured after garbage collection. Sampled peak RAM sums Chrome process working sets and can count shared pages more than once. The npm distribution and peer engines are identified by module hashes in the raw dataset. The comparison uses the Huaqiu PCB SDK and Prism's raw-PCB browser engine. Prepared server bundles and physical phone performance have separate costs.</p>
+    <p><a href="{{ comparison.previous_report }}">See the archived source-build comparison</a> | <a href="{{ comparison.report }}">View the current trial report on GitHub</a></p>
   </details>
   {% if show_detail %}
     <h3 id="layout-individual-trials">All {{ comparison.trials }} individual PCB Layout trials</h3>
     <p>Each board has three rounds in execution order. A dash marks an unmeasured value.</p>
     {% for board in comparison.individualTrials %}
       <details class="wv-benchmark-trials">
-        <summary>{{ board.name | escape }} (15 trials)</summary>
+        <summary>{{ board.name | escape }} ({{ comparison.trials_per_board }} trials)</summary>
         {% for item in board.groups %}
           {% assign label = board.name | append: ' / ' | append: item.title | append: ' / individual trials' %}
           {% include webview-benchmark-table.html label=label headings=item.headings rows=item.rows %}
