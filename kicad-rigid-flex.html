@@ -7,40 +7,87 @@ image: /assets/kicad-tour/rigid-flex.jpg
 lang: en
 ---
 <style>
-.ko-flex{max-width:960px;margin:auto;padding:clamp(16px,3vw,36px) 16px 64px;line-height:1.6}
-.ko-flex h1{font-size:clamp(1.65rem,4vw,2.6rem);line-height:1.15;margin:.4em 0}
-.ko-flex video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#101921;border-radius:12px}
-.ko-flex figure{margin:1rem 0}
-.ko-flex figcaption{font-size:.95rem;margin:.6rem 0}
-.ko-flex nav{display:flex;gap:.6rem;flex-wrap:wrap}
-.ko-flex a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
-.ko-flex nav a{padding:.55rem .85rem;border:1px solid currentColor;border-radius:8px;text-decoration:none}
-.ko-flex nav a:first-child{background:#00685b;color:white;border-color:#00685b}
-.ko-flex nav a:hover{text-decoration:underline}
-.ko-flex p,.ko-flex ol{max-width:76ch}
+.ko-flex {
+  --accent:#006955;
+  max-width:1180px;
+  margin:auto;
+  padding:92px 0 56px;
+  font:16px/1.55 system-ui,sans-serif;
+  color:var(--body-ink);
+}
+[data-theme="dark"] .ko-flex { --accent:#86e8cd }
+.ko-flex a { color:var(--accent); font-weight:600 }
+.ko-flex .trail { font-size:14px; color:var(--muted) }
+.ko-flex h1,.ko-flex h2,.ko-flex strong { color:var(--ink) }
+.ko-flex h1 { font-size:clamp(30px,3.6vw,46px); letter-spacing:-.045em; line-height:1.1; margin:10px 0 24px; text-wrap:balance }
+.ko-flex h2 { font-size:22px; letter-spacing:-.03em; margin:0 0 14px }
+.ko-flex .guide { display:grid; grid-template-columns:minmax(0,2.25fr) minmax(294px,1fr); gap:clamp(24px,3vw,42px) }
+.ko-flex figure,.ko-flex p,.ko-flex ol { margin:0 }
+.ko-flex video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#101921; border-radius:12px; scroll-margin-top:90px }
+.ko-flex figcaption { font-size:14px; margin:12px 0 18px; color:var(--muted) }
+.ko-flex nav { display:flex; gap:8px; flex-wrap:wrap }
+.ko-flex nav a { display:grid; place-items:center; padding:10px 14px; border:1px solid var(--rule); border-radius:9px; text-decoration:none; font-size:14px }
+.ko-flex nav a:first-child { background:var(--accent); color:var(--paper); border-color:var(--accent) }
+.ko-flex nav a:hover { border-color:var(--accent); text-decoration:underline }
+.ko-flex ol { padding-left:1.35em }
+.ko-flex li { padding-left:4px; margin:0 0 12px }
+.ko-flex li::marker { color:var(--accent); font-weight:700 }
+.ko-flex .check { border-top:1px solid var(--rule); padding-top:20px; margin-top:22px }
+.ko-flex .check p { font-size:14px; margin-top:12px }
+.ko-flex dl { display:grid; grid-template-columns:1fr auto; gap:6px 12px; font-size:14px; margin:0 }
+.ko-flex dd { margin:0; font-weight:650; color:var(--accent); font-variant-numeric:tabular-nums }
+.ko-flex details { border-top:1px solid var(--rule); margin-top:28px; padding-top:16px }
+.ko-flex summary { color:var(--accent); cursor:pointer; font-weight:600 }
+.ko-flex details p { max-width:75ch; margin-top:12px }
+@media(max-width:900px) {
+  .ko-flex .guide { grid-template-columns:1fr }
+  .ko-flex { max-width:740px; padding-top:84px }
+}
+@media(max-width:560px) {
+  .ko-flex nav { display:grid; grid-template-columns:1fr 1fr }
+  .ko-flex nav a { padding:10px 5px }
+  .ko-flex nav a:first-child { grid-column:1/-1 }
+  .ko-flex h1 { margin-bottom:18px }
+}
 </style>
 <main class="ko-flex">
-<a href="/kicad-online/">KiCad Online</a> / 3D viewer
+<div class="trail"><a href="/kicad-online/">KiCad Online</a> &nbsp;/&nbsp; 3D viewer</div>
 <h1>Fold a KiCad rigid-flex PCB in 3D</h1>
-<figure>
-<video controls muted playsinline preload="none" width="1600" height="900" poster="/assets/kicad-tour/rigid-flex.jpg" aria-label="Ribbon rigid-flex PCB folding demo" aria-describedby="sequence" src="/assets/kicad-tour/rigid-flex.mp4"></video>
-<figcaption id="sequence">13 seconds &middot; Silent demo. Ribbon starts flat, bends through 90&deg; to 180&deg; around a 7.50 mm inner radius, then returns flat. The copper follows the curve without adding board length.</figcaption>
-</figure>
-<nav aria-label="Try the example">
-<a href="/assets/kicad-tour/Ribbon.kicad_pcb" download>Download Ribbon.kicad_pcb</a>
-<a href="/kicad-online/#next-preview">Get KiCad Online</a>
-<a href="/assets/kicad-tour/rigid-flex.mp4" download>Save MP4</a>
-</nav>
-<h2>Try the fold on your board</h2>
-<ol>
-<li>Keep the full board outline on <strong>Edge.Cuts</strong>. Draw a straight bend line on <strong>User.1</strong>.</li>
-<li>Draw two parallel lines on <strong>User.2</strong> across the strip, one on each side of the bend line. These mark where the rigid sections begin.</li>
-<li>Open the PCB in <strong>3D &rarr; Flex</strong>. Select the bend line, adjust the angle and radius, then open <strong>Bend check</strong> to inspect copper strain.</li>
-</ol>
-<h2>How large a bend radius fits?</h2>
-<p>Ribbon has 26 mm of flexible length. A 180&deg; bend uses half a circle, so the largest inner radius is 26 mm divided by &pi; minus half the example stack thickness (0.20 mm). That gives <strong>8.17 mm</strong> rounded down to fit.</p>
-<p>The example uses two 18 &micro;m copper layers with about 27% coverage on each. At a 7.50 mm inner radius, estimated peak copper strain is 1.32%. Increasing the radius to 8.17 mm reduces that estimate to 1.21%. Copper coverage alone cannot establish a safe bend radius. Confirm the stack, allowable strain and bending cycles with your fabricator.</p>
-<p><strong>Preview</strong> &middot; The maximum radius and strain at that radius shown in the video are experimental and are not included in v0.68.54.</p>
+<div class="guide">
+<div>
+  <figure>
+    <video controls muted playsinline preload="none" width="1600" height="900" poster="/assets/kicad-tour/rigid-flex.jpg" aria-label="Ribbon rigid-flex PCB folding demo" aria-describedby="sequence" src="/assets/kicad-tour/rigid-flex.mp4"></video>
+    <figcaption id="sequence">13 seconds &middot; Silent demo. Ribbon folds from flat to 90&deg;, then to 180&deg; and back, keeping the same board length.</figcaption>
+  </figure>
+  <nav aria-label="Try the example">
+    <a href="/assets/kicad-tour/Ribbon.kicad_pcb" download>Download Ribbon.kicad_pcb</a>
+    <a href="/kicad-online/#next-preview">Get KiCad Online</a>
+    <a href="/assets/kicad-tour/rigid-flex.mp4" download>Save MP4</a>
+  </nav>
+</div>
+<div>
+  <h2>Try the fold</h2>
+  <ol>
+    <li>Keep the outline on <strong>Edge.Cuts</strong>. Draw the bend line on <strong>User.1</strong>.</li>
+    <li>On <strong>User.2</strong>, draw two parallel lines across the strip to mark the flex boundaries, one on each side of the bend.</li>
+    <li>In <strong>3D &rarr; Flex</strong>, select the bend line. Adjust the angle and radius, then open <strong>Bend check</strong>.</li>
+  </ol>
+  <section class="check">
+    <h2>Ribbon at 180&deg;</h2>
+    <dl>
+      <dt>Flex length</dt><dd>26 mm</dd>
+      <dt>Inner radius</dt><dd>7.50 mm</dd>
+      <dt>Estimated copper strain</dt><dd>1.32%</dd>
+    </dl>
+    <p><strong>Preview</strong> &middot; The largest radius that fits this span is 8.17 mm, with an estimated strain of 1.21%. These two calculations are not included in v0.68.54.</p>
+  </section>
+</div>
+</div>
+<details>
+  <summary>How the bend radius and strain are estimated</summary>
+  <p>At 180&deg;, the bend uses half a circle. Divide the 26 mm flex length by &pi; and subtract half the 0.20 mm stack thickness. Rounded down to fit, the maximum inner radius is 8.17 mm.</p>
+  <p>Ribbon uses two 18 &micro;m copper layers with about 27% coverage on each. The viewer estimates strain as the copper bends around the curve. Copper coverage alone cannot establish a safe bend radius. Confirm the stack, allowable strain and bending cycles with your fabricator.</p>
+</details>
 </main>
 <script type="application/ld+json">
 {
