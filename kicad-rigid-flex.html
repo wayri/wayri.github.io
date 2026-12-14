@@ -1,0 +1,59 @@
+---
+layout: product
+title: "Fold a KiCad rigid-flex PCB in 3D | KiCad Online"
+description: "Watch a 180-degree rigid-flex PCB fold in KiCad Online. Download the example KiCad board and try bend lines, inner radius and copper strain in the 3D viewer."
+permalink: /kicad-online/rigid-flex/
+image: /assets/kicad-tour/rigid-flex.jpg
+lang: en
+---
+<style>
+.ko-flex{max-width:960px;margin:auto;padding:clamp(16px,3vw,36px) 16px 64px;line-height:1.6}
+.ko-flex h1{font-size:clamp(1.65rem,4vw,2.6rem);line-height:1.15;margin:.4em 0}
+.ko-flex video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#101921;border-radius:12px}
+.ko-flex figure{margin:1rem 0}
+.ko-flex figcaption{font-size:.95rem;margin:.6rem 0}
+.ko-flex nav{display:flex;gap:.6rem;flex-wrap:wrap}
+.ko-flex a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.ko-flex nav a{padding:.55rem .85rem;border:1px solid currentColor;border-radius:8px;text-decoration:none}
+.ko-flex nav a:first-child{background:#00685b;color:white;border-color:#00685b}
+.ko-flex nav a:hover{text-decoration:underline}
+.ko-flex p,.ko-flex ol{max-width:76ch}
+</style>
+<main class="ko-flex">
+<a href="/kicad-online/">KiCad Online</a> / 3D viewer
+<h1>Fold a KiCad rigid-flex PCB in 3D</h1>
+<figure>
+<video controls muted playsinline preload="none" width="1600" height="900" poster="/assets/kicad-tour/rigid-flex.jpg" aria-label="Ribbon rigid-flex PCB folding demo" aria-describedby="sequence" src="/assets/kicad-tour/rigid-flex.mp4"></video>
+<figcaption id="sequence">13 seconds &middot; Silent demo. Ribbon starts flat, bends through 90&deg; to 180&deg; around a 7.50 mm inner radius, then returns flat. The copper follows the curve without adding board length.</figcaption>
+</figure>
+<nav aria-label="Try the example">
+<a href="/assets/kicad-tour/Ribbon.kicad_pcb" download>Download Ribbon.kicad_pcb</a>
+<a href="/kicad-online/#next-preview">Get KiCad Online</a>
+<a href="/assets/kicad-tour/rigid-flex.mp4" download>Save MP4</a>
+</nav>
+<h2>Try the fold on your board</h2>
+<ol>
+<li>Keep the full board outline on <strong>Edge.Cuts</strong>. Draw a straight bend line on <strong>User.1</strong>.</li>
+<li>Draw two parallel lines on <strong>User.2</strong> across the strip, one on each side of the bend line. These mark where the rigid sections begin.</li>
+<li>Open the PCB in <strong>3D &rarr; Flex</strong>. Select the bend line, adjust the angle and radius, then open <strong>Bend check</strong> to inspect copper strain.</li>
+</ol>
+<h2>How large a bend radius fits?</h2>
+<p>Ribbon has 26 mm of flexible length. A 180&deg; bend uses half a circle, so the largest inner radius is 26 mm divided by &pi; minus half the example stack thickness (0.20 mm). That gives <strong>8.17 mm</strong> rounded down to fit.</p>
+<p>The example uses two 18 &micro;m copper layers with about 27% coverage on each. At a 7.50 mm inner radius, estimated peak copper strain is 1.32%. Increasing the radius to 8.17 mm reduces that estimate to 1.21%. Copper coverage alone cannot establish a safe bend radius. Confirm the stack, allowable strain and bending cycles with your fabricator.</p>
+<p><strong>Preview</strong> &middot; The maximum radius and strain at that radius shown in the video are experimental and are not included in v0.68.54.</p>
+</main>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoObject",
+ "name":"Fold a KiCad rigid-flex PCB in 3D",
+ "description":"KiCad Online folds the Ribbon example board to 180 degrees and back, showing the 26 mm flex span and a preview of the bend radius and copper strain checks.",
+ "thumbnailUrl":"https://wayri.github.io/assets/kicad-tour/rigid-flex.jpg",
+ "contentUrl":"https://wayri.github.io/assets/kicad-tour/rigid-flex.mp4",
+ "mainEntityOfPage":"https://wayri.github.io/kicad-online/rigid-flex/",
+ "uploadDate":"2026-12-15T00:00:00+05:30",
+ "duration":"PT13S",
+ "inLanguage":"en",
+ "about":{"@type":"SoftwareApplication","name":"KiCad Online","url":"https://wayri.github.io/kicad-online/"}
+}
+</script>

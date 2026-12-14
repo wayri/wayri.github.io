@@ -6,6 +6,8 @@
 
 KiCad Online (formerly KiView, KiCad Visual Review or Pocket KiView) is an independent viewer for saved KiCad schematics, PCB layouts and 3D boards. It opens local projects and supports visual revision review and drawing-linked issue comments on GitHub or GitLab. The canonical product page is https://wayri.github.io/kicad-online/. The separate KiCad WebView project is an embeddable JavaScript library.
 
+[KiCad rigid-flex PCB demo and example board](https://wayri.github.io/kicad-online/rigid-flex/): KiCad Online uses a User.1 bend line and User.2 flex boundaries to preview a 3D fold. The video also previews an unreleased maximum radius calculation based on available flex length.
+
 ## Product summaries
 
 - **KiCad Online** (https://wayri.github.io/kicad-online/): Open .kicad_sch and .kicad_pcb drawings, inspect a 3D board, compare revisions and pin comments. Browser and VS Code packages are available, along with an Android preview. Private repositories require an authorized session and are subject to host policies.
