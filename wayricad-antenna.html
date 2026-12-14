@@ -1,0 +1,69 @@
+---
+layout: product
+permalink: /wayricad/antenna/
+title: "Antenna lab | Quick EMerge for KiCad"
+description: "Explore three antenna boards in KiCad WebView. Download the KiCad projects, tune an inset-fed patch and compare simulated steering angles in Quick EMerge."
+image: /assets/demos/quick-emerge/Quick-EMerge-cover.jpg
+---
+<style>
+#emlab{max-width:1200px;margin:auto;padding:clamp(18px,4vw,50px) 18px 70px;font:17px/1.5 system-ui;color:inherit}
+#emlab h1,#emlab h2{letter-spacing:-.04em;line-height:1.12;margin:14px 0;font-weight:740}
+#emlab h1{font-size:clamp(32px,5vw,60px)}
+#emlab h2{font-size:clamp(25px,3vw,36px)}
+#emlab .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:650}
+#emlab a{text-decoration:underline;text-underline-offset:3px;color:inherit}
+#emlab .controls,#emlab .choices{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#emlab .controls{justify-content:space-between;margin:24px 0 12px}
+#emlab button,#emlab a.download{font:600 15px/1.3 system-ui;cursor:pointer;border:1px solid #879aa5;border-radius:9px;padding:11px 15px;background:transparent;color:inherit;text-decoration:none}
+#emlab button[aria-pressed=true],#emlab a.download{background:#05695e;border-color:#05695e;color:white}
+#emlab iframe{display:block;width:100%;height:clamp(370px,60vh,690px);border:0;border-radius:14px;background:#101927}
+#emlab #caption{margin:10px 0 0;font-variant-numeric:tabular-nums}
+#emlab .lower{margin-top:40px;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:clamp(20px,4vw,56px)}
+#emlab video{width:100%;border-radius:12px;background:#091626}
+#emlab .notes{max-width:920px;margin-top:36px;font-size:15px}
+@media(max-width:760px){#emlab .lower{grid-template-columns:1fr}#emlab button{font-size:14px;padding:10px}#emlab{font-size:16px}}
+</style>
+<main id="emlab">
+<div class="eyebrow"><a href="/wayricad/">WayriCAD</a> &nbsp; / &nbsp; Quick EMerge beta</div>
+<h1>Antenna lab</h1>
+<p>Inspect the copper in KiCad WebView, then open the same design in KiCad to run the study.</p>
+<div class="controls">
+<div class="choices" role="group" aria-label="Antenna board">
+<button data-board="dual-feed" aria-pressed="false">Dual feed</button>
+<button data-board="inset" aria-pressed="false">Tuned patch</button>
+<button data-board="array" aria-pressed="true">2 × 2 array</button>
+</div>
+<div class="choices" role="group" aria-label="Board view">
+<button data-view="pcb" aria-pressed="true">PCB</button>
+<button data-view="3d" aria-pressed="false">3D</button>
+<a id="expand" target="_blank" rel="noopener" href="/assets/lib/kicad-webview/releases/2.0.2/embed.html?theme=dark&amp;view=pcb&amp;src=/assets/demos/quick-emerge/array.kicad_pcb">Full screen ↗</a>
+</div></div>
+<iframe id="antenna" allowfullscreen title="Interactive KiCad antenna PCB" src="/assets/lib/kicad-webview/releases/2.0.2/embed.html?theme=dark&amp;view=pcb&amp;src=/assets/demos/quick-emerge/array.kicad_pcb"></iframe>
+<p id="caption" aria-live="polite">Four 28 × 22 mm patches on 40 mm centres. Select P1–P4 to inspect the feed locations.</p>
+<div class="controls"><a class="download" href="/assets/demos/quick-emerge/antenna-lab.zip" download>Download all three KiCad projects</a>
+<a href="https://github.com/wayri/WayriCAD/tree/develop/examples/quick_emerge/antenna_lab">Project guide on GitHub ↗</a></div>
+<div class="lower">
+<video controls playsinline preload="none" aria-label="Quick EMerge walkthrough with written captions and instrumental music" poster="/assets/demos/quick-emerge/Quick-EMerge-cover.jpg" src="/assets/demos/quick-emerge/Quick-EMerge-Antenna-Study.mp4"></video>
+<div><div class="eyebrow">63 second walkthrough</div><h2>From a patch to a steered beam</h2>
+<p>Probe a 2.45 GHz field map. Then try a separate inset-fed design at 3 GHz. Shortening the patch from 23 to 22 mm improved simulated return loss from 7.84 to 12.15 dB.</p>
+<p>In the coupled 2 × 2 model, a 35° steering command put the strongest sampled field at 22°. Compare the two radiation cuts in the video.</p>
+<a href="/assets/demos/quick-emerge/Quick-EMerge-studies.zip" download>Get the solver setups and numerical data ↓</a></div>
+</div>
+<div class="notes"><h2>Run the examples</h2>
+<p>Open a downloaded project in KiCad 10. Launch Quick EMerge from PCB Editor, load the JSON setup in that project folder, preview the geometry and run. The solver uses the template dimensions in the setup. Changes to the PCB do not update the template.</p>
+<p>The square patch uses <a href="https://arxiv.org/abs/2106.07291">Rezaeipour and Sadeghzadeh’s dimensions</a> with two ideal feeds. It did not reproduce the published impedance match. The interactive 4 × 4 steering example uses <a href="https://doi.org/10.3390/s23031324">Verho et al.’s scan law</a> with ideal elements. The separate 2 × 2 simulation includes mutual coupling and omits active hardware.</p>
+<p>These are coarse simulations with unverified mesh convergence. The boards show port markers and a 0.51 mm ground setback. The templates use ideal ports and full ground. Physical launches and matching networks are outside the demo.</p></div>
+</main>
+<script>
+(()=>{
+ const lab=document.getElementById('emlab'), frame=lab.querySelector('iframe'),expand=lab.querySelector('#expand');
+ const captions={array:lab.querySelector('#caption').textContent,'dual-feed':'27 × 27 mm square on a 1 mm substrate. P1 and P2 mark the orthogonal feeds.',inset:'The 22 mm patch selected from five lengths. The two slots are 1.2 mm wide and 7 mm deep.'};
+ lab.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
+  if(button.getAttribute('aria-pressed')==='true')return;
+  button.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  const board=lab.querySelector('[data-board][aria-pressed=true]').dataset.board, view=lab.querySelector('[data-view][aria-pressed=true]').dataset.view;
+  const url=new URL(frame.src);url.searchParams.set('src','/assets/demos/quick-emerge/'+board+'.kicad_pcb');url.searchParams.set('view',view);
+  frame.src=expand.href=url.href;lab.querySelector('#caption').textContent=captions[board];
+ }));
+})();
+</script>

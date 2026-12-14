@@ -94,7 +94,7 @@ lang: en
             </figure>
             <figure data-study="Quick EMerge" id="wc-study-4">
                 <a href="{{ '/assets/images/projects/wc-em.png' | relative_url }}"><img src="{{ '/assets/images/projects/wc-em.png' | relative_url }}" width="1264" height="738" loading="lazy" alt="Relative electric field around an antenna"></a>
-                <figcaption><h3>Antenna patterns</h3><p>Inspect the simulated 3D relative field at 2.4 GHz. This beta view shows pattern shape, not absolute gain.</p><a href="https://github.com/wayri/WayriCAD/blob/develop/quick_emerge_plugin/README.md">Quick EMerge guide →</a></figcaption>
+                <figcaption><h3>Antenna patterns</h3><p>Inspect the simulated 3D relative field at 2.4 GHz. This beta view shows pattern shape, not absolute gain.</p><a href="/wayricad/antenna/">Explore the antenna lab →</a> · <a href="https://github.com/wayri/WayriCAD/blob/develop/quick_emerge_plugin/README.md">Quick EMerge guide →</a></figcaption>
             </figure>
         </div>
     </section>
@@ -130,7 +130,7 @@ lang: en
                     <dt><a href="https://github.com/wayri/WayriCAD/blob/develop/{{ tool.guide }}"><img width="30" height="30" alt="" loading="lazy" src="/assets/images/projects/wayricad-icons/{{ tool.guide | split: '/' | first }}.png">{{ tool.name | escape }}</a></dt>
                     <dd><details><summary>{% if tool.maintenance_review %}Under consideration{% elsif tool.feature.animated %}See demo{% else %}See example{% endif %}</summary>
                         <figure class="wc-tip">
-                            <figcaption><strong>{{ tool.feature.title | escape }}</strong> {{ tool.feature.tip | escape }}</figcaption>
+                            <figcaption><strong>{{ tool.feature.title | escape }}</strong> {{ tool.feature.tip | escape }}{% if example_id == 'quick_emerge' %} <a href="/wayricad/antenna/">Open interactive antenna lab →</a>{% endif %}</figcaption>
                             <a href="{{ example_path }}.webp" data-alt="{{ tool.feature.alt | escape }}"{% if tool.feature.animated %} data-motion="{{ example_path }}.gif"{% endif %}><span>Open full image ↗</span></a>
                             {% if tool.feature.animated %}<button hidden type="button">Play demo</button><noscript><a href="{{ example_path }}.gif">Open GIF</a></noscript>{% endif %}
                         </figure>
