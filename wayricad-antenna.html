@@ -22,11 +22,21 @@ image: /assets/demos/quick-emerge/Quick-EMerge-cover.jpg
 #emlab video{width:100%;border-radius:12px;background:#091626}
 #emlab .notes{max-width:920px;margin-top:36px;font-size:15px}
 @media(max-width:760px){#emlab .lower{grid-template-columns:1fr}#emlab button{font-size:14px;padding:10px}#emlab{font-size:16px}}
+#emlab [hidden]{display:none!important}
+#emlab #results{background:#091523;color:#edf6ff;border-radius:14px;padding:14px}
+#emlab #results:fullscreen{overflow:auto}
+#emlab #results .controls{margin:0 0 8px}
+#emlab #fieldplot{display:block;width:100%;height:clamp(340px,54vh,730px);touch-action:none;cursor:crosshair}
+#emlab #readout{display:block;text-align:center;font:600 15px/1.6 system-ui;font-variant-numeric:tabular-nums}
+#emlab #results label{display:flex;gap:8px;align-items:center}
+#emlab #results input{accent-color:#55dfcf}
+#emlab #results button{padding:8px 10px}
+#emlab #scale{font-size:14px;text-align:center;color:#b6cbdf}
 </style>
 <main id="emlab">
 <div class="eyebrow"><a href="/wayricad/">WayriCAD</a> &nbsp; / &nbsp; Quick EMerge beta</div>
 <h1>Antenna lab</h1>
-<p>Inspect the copper in KiCad WebView, then open the same design in KiCad to run the study.</p>
+<p>Switch between KiCad WebView and saved Quick EMerge simulations. Probe the fields or rotate the radiation pattern.</p>
 <div class="controls">
 <div class="choices" role="group" aria-label="Antenna board">
 <button data-board="dual-feed" aria-pressed="false">Dual feed</button>
@@ -36,9 +46,30 @@ image: /assets/demos/quick-emerge/Quick-EMerge-cover.jpg
 <div class="choices" role="group" aria-label="Board view">
 <button data-view="pcb" aria-pressed="true">PCB</button>
 <button data-view="3d" aria-pressed="false">3D</button>
+<button data-view="results" aria-pressed="false">Simulation</button>
 <a id="expand" target="_blank" rel="noopener" href="/assets/lib/kicad-webview/releases/2.0.2/embed.html?theme=dark&amp;view=pcb&amp;src=/assets/demos/quick-emerge/array.kicad_pcb">Full screen ↗</a>
 </div></div>
 <iframe id="antenna" allowfullscreen title="Interactive KiCad antenna PCB" src="/assets/lib/kicad-webview/releases/2.0.2/embed.html?theme=dark&amp;view=pcb&amp;src=/assets/demos/quick-emerge/array.kicad_pcb"></iframe>
+<section id="results" hidden aria-label="Saved simulation results">
+<div class="controls">
+<div class="choices" aria-label="Quantity" role="group">
+<button data-mode="E" aria-pressed="true">E field</button>
+<button data-mode="H" aria-pressed="false">H field</button>
+<button data-mode="cut" aria-pressed="false">Radiation cut</button>
+<button data-mode="surface" aria-pressed="false">3D pattern</button>
+</div>
+<div class="choices" id="scan">Steer
+<button data-scan="0" aria-pressed="true">0°</button>
+<button data-scan="35" aria-pressed="false">35°</button>
+</div>
+<label id="outlines"><input type="checkbox" checked> Copper outline</label>
+<label id="az" hidden>Cut φ <input type="range" min="0" max="178" step="2" value="0"><span>0°</span></label>
+<button id="reset">Reset view</button>
+</div>
+<div id="scale"></div>
+<canvas id="fieldplot" tabindex="0" aria-label="Simulation plot. Use arrow keys to probe or rotate."></canvas>
+<output id="readout"></output>
+</section>
 <p id="caption" aria-live="polite">Four 28 × 22 mm patches on 40 mm centres. Select P1–P4 to inspect the feed locations.</p>
 <div class="controls"><a class="download" href="/assets/demos/quick-emerge/antenna-lab.zip" download>Download all three KiCad projects</a>
 <a href="https://github.com/wayri/WayriCAD/tree/develop/examples/quick_emerge/antenna_lab">Project guide on GitHub ↗</a></div>
@@ -54,16 +85,4 @@ image: /assets/demos/quick-emerge/Quick-EMerge-cover.jpg
 <p>The square patch uses <a href="https://arxiv.org/abs/2106.07291">Rezaeipour and Sadeghzadeh’s dimensions</a> with two ideal feeds. It did not reproduce the published impedance match. The interactive 4 × 4 steering example uses <a href="https://doi.org/10.3390/s23031324">Verho et al.’s scan law</a> with ideal elements. The separate 2 × 2 simulation includes mutual coupling and omits active hardware.</p>
 <p>These are coarse simulations with unverified mesh convergence. The boards show port markers and a 0.51 mm ground setback. The templates use ideal ports and full ground. Physical launches and matching networks are outside the demo.</p></div>
 </main>
-<script>
-(()=>{
- const lab=document.getElementById('emlab'), frame=lab.querySelector('iframe'),expand=lab.querySelector('#expand');
- const captions={array:lab.querySelector('#caption').textContent,'dual-feed':'27 × 27 mm square on a 1 mm substrate. P1 and P2 mark the orthogonal feeds.',inset:'The 22 mm patch selected from five lengths. The two slots are 1.2 mm wide and 7 mm deep.'};
- lab.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
-  if(button.getAttribute('aria-pressed')==='true')return;
-  button.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-  const board=lab.querySelector('[data-board][aria-pressed=true]').dataset.board, view=lab.querySelector('[data-view][aria-pressed=true]').dataset.view;
-  const url=new URL(frame.src);url.searchParams.set('src','/assets/demos/quick-emerge/'+board+'.kicad_pcb');url.searchParams.set('view',view);
-  frame.src=expand.href=url.href;lab.querySelector('#caption').textContent=captions[board];
- }));
-})();
-</script>
+<script defer src="/assets/demos/quick-emerge/viewer.js"></script>
