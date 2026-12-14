@@ -1,0 +1,22 @@
+.ko #demos { margin:32px 0 40px; scroll-margin-top:84px }
+.ko #demos h2 { margin-bottom:16px }
+.ko .demo-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,234px),1fr)); gap:14px }
+.ko .demo-card { min-width:0; border:1px solid var(--rule); border-radius:12px; overflow:hidden }
+.ko .demo-card:focus-within,.ko .demo-card:hover { border-color:var(--accent) }
+.ko .demo-card a { display:block; text-decoration:none; padding:11px 12px; font-size:15px; font-weight:650 }
+.ko .demo-card a:hover { text-decoration:underline }
+.ko .demo-card a:focus-visible { outline-offset:-4px }
+.ko .demo-card .demo-play { position:relative; padding:0; background:#10161e; overflow:hidden }
+.ko .demo-play img { display:block; width:100%; height:auto; aspect-ratio:8/5; object-fit:contain }
+.ko .demo-play span { position:absolute; bottom:7px; left:7px; background:#091218eb; color:white; border:1px solid #ffffff60; border-radius:30px; font-size:12px; padding:4px 10px }
+.ko .demo-play:hover span,.ko .demo-play:focus-visible span { background:#006955 }
+.ko .demo-card a:last-child::after { content:" \2192" }
+.ko #demos dialog { width:min(96vw,1120px); padding:0; border:1px solid var(--rule); background:var(--paper); border-radius:12px }
+.ko #demos dialog::backdrop { background:#04070bd9 }
+.ko #demos form { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 16px }
+.ko #demos button { flex:none; font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-radius:8px; padding:6px 10px; cursor:pointer }
+.ko #demos video { display:block; max-height:75vh; border-radius:0 }
+@media(max-width:520px) {
+  .ko .demo-card { display:grid; grid-template-columns:36% 1fr; align-items:center }
+  .ko .demo-list { grid-template-columns:1fr; gap:9px }
+}

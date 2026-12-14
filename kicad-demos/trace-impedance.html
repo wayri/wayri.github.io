@@ -1,0 +1,19 @@
+---
+layout: "kicad-guide"
+title: "Inspect trace impedance and route resistance | KiCad Online"
+heading: "Inspect trace impedance and route resistance"
+permalink: "/kicad-online/trace-impedance/"
+description: "Follow a route on Marble, check the endpoint selection and inspect the electrical estimates alongside the layout."
+guide_order: 8
+topic: "Trace impedance"
+image: "/assets/kicad-tour/trace-impedance.jpg"
+clip: "/assets/kicad-tour/trace-impedance.mp4"
+seconds: 9
+runtime: "PT9S"
+walkthrough: true
+published_video: "2026-12-15T03:00:00+05:30"
+steps: ["Select a signal or differential pair and open Trace impedance.", "Check the proposed source and sink pads. Adjust the endpoints if the net branches.", "Inspect copper sections, via contributions and the selected reference layer."]
+question: "Why are some estimates missing?"
+answer: "A route may cross layers or change width. Review individual sections when a single impedance would be misleading. Missing stackup, plane or coupling data can prevent an estimate."
+related: ["/kicad-online/fast-dc-drop/", "/kicad-online/fast-interference-check/"]
+---

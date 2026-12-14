@@ -8,6 +8,24 @@ KiCad Online (formerly KiView, KiCad Visual Review or Pocket KiView) is an indep
 
 [KiCad rigid-flex PCB demo and example board](https://wayri.github.io/kicad-online/rigid-flex/): KiCad Online uses a User.1 bend line and User.2 flex boundaries to preview a 3D fold. The video also previews an unreleased maximum radius calculation based on available flex length.
 
+## KiCad Online feature demos
+
+- [Estimate PCB voltage drop in KiCad Online](https://wayri.github.io/kicad-online/fast-dc-drop/)
+- [Screen KiCad PCB traces for crosstalk](https://wayri.github.io/kicad-online/fast-interference-check/)
+- [Annotate a KiCad PCB and draft an issue comment](https://wayri.github.io/kicad-online/commenting/)
+- [Compare KiCad PCB revisions side by side](https://wayri.github.io/kicad-online/visual-diff/)
+- [Open a KiCad project directly from GitHub](https://wayri.github.io/kicad-online/open-from-github/)
+- [Inspect a 12-layer KiCad PCB in Layout](https://wayri.github.io/kicad-online/pcb-layers/)
+- [Follow a KiCad PCB net in 3D X-ray](https://wayri.github.io/kicad-online/3d-xray/)
+- [Inspect trace impedance and route resistance](https://wayri.github.io/kicad-online/trace-impedance/)
+- [Review KiCad stackup and copper coverage](https://wayri.github.io/kicad-online/board-analytics/)
+- [Cross-select KiCad BoM parts and drawings](https://wayri.github.io/kicad-online/interactive-bom/)
+- [Read saved KiCad simulation waveforms](https://wayri.github.io/kicad-online/simulation/)
+- [Inspect Gerber layers and drill files](https://wayri.github.io/kicad-online/gerber-viewer/)
+- [View Altium SchDoc and PcbDoc files in the browser](https://wayri.github.io/kicad-online/altium-viewer/)
+- [Explore buck converter and PCB trace calculators](https://wayri.github.io/kicad-online/pcb-calculators/)
+- [Explore an embedded KiCad WebView project](https://wayri.github.io/kicad-online/embedded-viewer/)
+
 ## Product summaries
 
 - **KiCad Online** (https://wayri.github.io/kicad-online/): Open .kicad_sch and .kicad_pcb drawings, inspect a 3D board, compare revisions and pin comments. Browser and VS Code packages are available, along with an Android preview. Private repositories require an authorized session and are subject to host policies.

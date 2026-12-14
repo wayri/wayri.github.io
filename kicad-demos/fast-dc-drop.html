@@ -1,0 +1,19 @@
+---
+layout: "kicad-guide"
+title: "Estimate PCB voltage drop in KiCad Online"
+heading: "Estimate PCB voltage drop in KiCad Online"
+permalink: "/kicad-online/fast-dc-drop/"
+description: "Follow a KERO trace from route resistance to current density, then inspect the voltage drop map and via losses."
+guide_order: 1
+topic: "Fast DC Drop"
+image: "/assets/kicad-tour/dc.jpg"
+clip: "/assets/kicad-tour/dc.mp4"
+seconds: 8
+runtime: "PT8.125S"
+walkthrough: false
+published_video: "2026-12-12T20:27:47Z"
+steps: ["Select a routed net in Layout and open Trace impedance.", "Choose source and load contacts, then set the load current.", "Open Fast DC Drop and switch between voltage drop and current density."]
+question: "Where does the voltage drop occur?"
+answer: "Compare points along the same path at a fixed current. A narrow section or a via can contribute more resistance than a wide copper pour. This screening estimate depends on the saved copper and model assumptions. It cannot establish a current rating."
+related: ["/kicad-online/fast-interference-check/", "/kicad-online/trace-impedance/"]
+---

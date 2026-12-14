@@ -8,6 +8,7 @@ lang: en
 ---
 <link rel="stylesheet" href="/assets/kicad-tour/tour.css">
 <script defer src="/assets/kicad-tour/tour.js"></script>
+<link rel="stylesheet" href="/assets/kicad-tour/library.css">
 <main class="ko">
 <header id="next-preview">
   <div><h1>KiCad Online</h1><p>Open a project from GitHub or GitLab in one click. Follow a net from schematic to 3D.</p></div>
@@ -30,10 +31,30 @@ lang: en
 <a href="https://github.com/piecol/CM5_MINIMA_REV2/blob/main/CM5_MINIMA_2.kicad_pro">Try CM5 on GitHub ↗</a>
 <a href="/assets/kicad-tour/icon-guide.png">Ribbon &amp; icon guide</a>
 <a href="/assets/kicad-tour/xray.gif" download>Download X-ray GIF</a>
-<a href="/kicad-online/rigid-flex/">Rigid-flex demo &amp; example PCB</a>
+<a href="#demos">Feature demos &amp; guides</a>
 <a href="#benchmarks">Benchmarks</a>
 <a href="#questions">FAQ</a>
 </nav>
+<script defer src="/assets/kicad-tour/library.js"></script>
+<section id="demos" aria-labelledby="demo-heading">
+  <h2 id="demo-heading">Feature demos &amp; guides</h2>
+  <dialog aria-labelledby="demo-title">
+    <form method="dialog"><a id="demo-title"></a><button aria-label="Close demo" autofocus>Close &times;</button></form>
+    <video muted controls playsinline preload="none"></video>
+  </dialog>
+  <div class="demo-list">
+    {% assign guides = site.pages | where_exp: "item", "item.guide_order != nil" | sort: "guide_order" %}
+    {% for item in guides %}
+    <article class="demo-card">
+      <a class="demo-play" href="{{ item.clip }}" aria-label="Play {{ item.topic | escape }} demo">
+        <img loading="lazy" src="{{ item.image }}" alt="" width="320" height="200">
+        <span aria-hidden="true">&#9654; {{ item.seconds }}s</span>
+      </a>
+      <a href="{{ item.url }}">{{ item.topic | escape }}</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
 <section id="capabilities">
 <div class="heading"><h2>Capabilities &amp; compatibility</h2>
 <input hidden type="search" aria-label="Find a feature or file format" placeholder="Search features, formats, platforms…"></div>

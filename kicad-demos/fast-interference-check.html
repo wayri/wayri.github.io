@@ -1,0 +1,19 @@
+---
+layout: "kicad-guide"
+title: "Screen KiCad PCB traces for crosstalk | KiCad Online"
+heading: "Screen KiCad PCB traces for crosstalk"
+permalink: "/kicad-online/fast-interference-check/"
+description: "See how a selected KERO route is checked for nearby nets and why the reference fill matters when reviewing coupling estimates."
+guide_order: 2
+topic: "Fast Interference Check"
+image: "/assets/kicad-tour/si.jpg"
+clip: "/assets/kicad-tour/si.mp4"
+seconds: 5
+runtime: "PT5.125S"
+walkthrough: false
+published_video: "2026-12-12T20:27:47Z"
+steps: ["Select the trace you want to check in Layout.", "Open Interference check and review the nearby nets.", "Inspect the reference layer and adjacent fill before interpreting the coupling estimates."]
+question: "Why does the reference plane matter?"
+answer: "The example lists eight nearby nets and reports missing adjacent reference fill. Review the return path and the stackup before relying on estimates of near-end or far-end crosstalk. Validate critical routes with a signal integrity solver."
+related: ["/kicad-online/fast-dc-drop/", "/kicad-online/trace-impedance/"]
+---

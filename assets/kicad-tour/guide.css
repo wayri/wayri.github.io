@@ -1,0 +1,49 @@
+
+.ko-guide {
+  --accent:#006955;
+  max-width:1180px;
+  margin:auto;
+  padding:92px 0 56px;
+  font:16px/1.55 system-ui,sans-serif;
+  color:var(--body-ink);
+}
+[data-theme="dark"] .ko-guide { --accent:#86e8cd }
+.ko-guide a { color:var(--accent); font-weight:600 }
+.ko-guide .trail { font-size:14px; color:var(--muted) }
+.ko-guide h1,.ko-guide h2,.ko-guide strong { color:var(--ink) }
+.ko-guide h1 { font-size:clamp(30px,3.6vw,46px); letter-spacing:-.045em; line-height:1.1; margin:10px 0 24px; text-wrap:balance }
+.ko-guide h2 { font-size:22px; letter-spacing:-.03em; margin:0 0 14px }
+.ko-guide .guide { display:grid; grid-template-columns:minmax(0,2.25fr) minmax(294px,1fr); gap:clamp(24px,3vw,42px) }
+.ko-guide figure,.ko-guide p,.ko-guide ol { margin:0 }
+.ko-guide video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#101921; border-radius:12px; scroll-margin-top:90px }
+.ko-guide figcaption { font-size:14px; margin:12px 0 18px; color:var(--muted) }
+.ko-guide nav { display:flex; gap:8px; flex-wrap:wrap }
+.ko-guide nav a { display:grid; place-items:center; padding:10px 14px; border:1px solid var(--rule); border-radius:9px; text-decoration:none; font-size:14px }
+.ko-guide nav a:first-child { background:var(--accent); color:var(--paper); border-color:var(--accent) }
+.ko-guide nav a:hover { border-color:var(--accent); text-decoration:underline }
+.ko-guide ol { padding-left:1.35em }
+.ko-guide li { padding-left:4px; margin:0 0 12px }
+.ko-guide li::marker { color:var(--accent); font-weight:700 }
+.ko-guide .check { border-top:1px solid var(--rule); padding-top:20px; margin-top:22px }
+.ko-guide .check p { font-size:14px; margin-top:12px }
+.ko-guide dl { display:grid; grid-template-columns:1fr auto; gap:6px 12px; font-size:14px; margin:0 }
+.ko-guide dd { margin:0; font-weight:650; color:var(--accent); font-variant-numeric:tabular-nums }
+.ko-guide details { border-top:1px solid var(--rule); margin-top:28px; padding-top:16px }
+.ko-guide summary { color:var(--accent); cursor:pointer; font-weight:600 }
+.ko-guide details p { max-width:75ch; margin-top:12px }
+@media(max-width:900px) {
+  .ko-guide .guide { grid-template-columns:1fr }
+  .ko-guide { max-width:740px; padding-top:84px }
+}
+@media(max-width:560px) {
+  .ko-guide nav { display:grid; grid-template-columns:1fr 1fr }
+  .ko-guide nav a { padding:10px 5px }
+  .ko-guide nav a:first-child { grid-column:1/-1 }
+  .ko-guide h1 { margin-bottom:18px }
+}
+
+.ko-guide .more { margin-top:26px; padding-top:16px; border-top:1px solid var(--rule) }
+.ko-guide .more a { display:inline-block; margin:4px 20px 4px 0 }
+.ko-guide video { aspect-ratio:8/5 }
+.ko-guide li { margin-bottom:16px }
+@media(max-width:560px) { .ko-guide nav { grid-template-columns:1fr } }

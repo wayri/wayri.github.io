@@ -1,0 +1,44 @@
+---
+layout: product
+---
+<link rel="stylesheet" href="/assets/kicad-tour/guide.css">
+<main class="ko-guide">
+  <div class="trail"><a href="/kicad-online/">KiCad Online</a> / <a href="/kicad-online/#demos">Feature demos</a></div>
+  <h1>{{ page.heading | escape }}</h1>
+  <div class="guide">
+    <div>
+      <figure>
+        <video controls muted playsinline preload="none" width="1200" height="750" poster="{{ page.image }}" src="{{ page.clip }}" aria-label="{{ page.heading | escape }}" aria-describedby="sequence"></video>
+        <figcaption id="sequence">{{ page.seconds }}s &middot; {% if page.walkthrough %}Guided screenshots from an earlier build{% else %}Silent demo{% endif %}. {{ page.description | escape }}</figcaption>
+      </figure>
+      <nav aria-label="Resources">
+        {% if page.topic == 'Embedded viewer' %}<a href="/kicad-webview/">Explore KiCad WebView</a>{% else %}<a href="/kicad-online/#online-availability">Get KiCad Online</a>{% endif %}
+        <a href="{{ page.clip }}" download>Save MP4</a>
+      </nav>
+    </div>
+    <div>
+      <h2>Try it yourself</h2>
+      <ol>{% for step in page.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
+      <section class="check"><h2>{{ page.question | escape }}</h2><p>{{ page.answer | escape }}</p></section>
+    </div>
+  </div>
+  <div class="more"><strong>More demos</strong><br>
+    {% assign guides = site.pages | where_exp: "item", "item.guide_order != nil" | sort: "guide_order" %}
+    {% for item in guides %}{% if page.related contains item.url %}<a href="{{ item.url }}">{{ item.topic | escape }}</a>{% endif %}{% endfor %}
+    <a href="/kicad-online/#demos">All demos &rarr;</a>
+  </div>
+</main>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoObject",
+ "name":{{ page.heading | jsonify }},
+ "description":{{ page.description | jsonify }},
+ "thumbnailUrl":{{ page.image | absolute_url | jsonify }},
+ "contentUrl":{{ page.clip | absolute_url | jsonify }},
+ "mainEntityOfPage":{{ page.url | absolute_url | jsonify }},
+ "uploadDate":{{ page.published_video | jsonify }},
+ "duration":{{ page.runtime | jsonify }},
+ "inLanguage":"en"
+}
+</script>
