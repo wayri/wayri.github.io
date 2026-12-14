@@ -5,7 +5,7 @@
   const ctx = canvas.getContext('2d'), read = $('#readout'), scale = $('#scale');
   const captions = {
     array: $('#caption').textContent,
-    'dual-feed': '27 Ã— 27 mm square on a 1 mm substrate. P1 and P2 mark the orthogonal feeds.',
+    'dual-feed': '27 × 27 mm square on a 1 mm substrate. P1 and P2 mark the orthogonal feeds.',
     inset: 'The 22 mm patch selected from five lengths. The two slots are 1.2 mm wide and 7 mm deep.'
   };
   const choice = key => $(' [data-' + key + '][aria-pressed=true]').dataset[key];
@@ -24,7 +24,7 @@
     $('#scan').hidden = board !== 'array';
     $('#outlines').hidden = !field;
     $('#az').hidden = mode !== 'cut';
-    const freq = study.ghz + ' GHz Â· ';
+    const freq = study.ghz + ' GHz · ';
     if (field) {
       const grid = study[mode], n = grid.length;
       limit = Math.max(...Object.values(cases).flatMap(d => d[mode].flat()));
@@ -35,14 +35,14 @@
         g.fillStyle = color(value/limit);
         g.fillRect(i,n-1-j,1,1);
       }));
-      scale.textContent = freq + 'z = ' + study.z + ' mm Â· ' + n + ' Ã— ' + n + ' samples' +
-        (board === 'array' ? ' Â· shared scan scale' : '') + ' Â· +Y up';
+      scale.textContent = freq + 'z = ' + study.z + ' mm · ' + n + ' × ' + n + ' samples' +
+        (board === 'array' ? ' · shared scan scale' : '') + ' · +Y up';
     } else {
       peak = Math.max(...study.far.flat());
       const index = study.far.flat().indexOf(peak);
       const theta = 2*Math.floor(index/181);
-      scale.textContent = freq + 'relative |E| Â· sampled peak Î¸ ' + theta + 'Â°' +
-        (theta ? ' Ï† ' + (index%181*2-180) + 'Â°' : '') + ' Â· normalized per run';
+      scale.textContent = freq + 'relative |E| · sampled peak θ ' + theta + '°' +
+        (theta ? ' φ ' + (index%181*2-180) + '°' : '') + ' · normalized per run';
     }
     draw();
   }
@@ -61,11 +61,11 @@
       return;
     }
     $('#expand').href = '#results';
-    $('#caption').textContent = 'Saved FEM simulation Â· ' +
-      (board === 'array' ? 'Coupled 2 Ã— 2 array.' : board === 'inset' ? 'Optimized 22 mm patch.' : 'Two ideal probes.') +
+    $('#caption').textContent = 'Saved FEM simulation · ' +
+      (board === 'array' ? 'Coupled 2 × 2 array.' : board === 'inset' ? 'Optimized 22 mm patch.' : 'Two ideal probes.') +
       ' Hover or tap to probe. Drag the 3D pattern to rotate. Arrow keys also work. Field coordinates use the board centre. Radiation shows relative field, not gain.';
     if (data) return prepare();
-    read.textContent = 'Loading saved fieldsâ€¦';
+    read.textContent = 'Loading saved fields…';
     if (!loading) loading = fetch('/assets/demos/quick-emerge/fields.json')
       .then(r => { if (!r.ok) throw Error(); return r.json(); })
       .then(d => { data = d; if (!results.hidden) prepare(); })
@@ -104,11 +104,11 @@
     ctx.textAlign = 'left'; label('0',px,py+size+39);
     ctx.textAlign = 'right'; label(limit.toPrecision(4)+' '+unit,px+size,py+size+39);
     const mm = k => ((k/n-.5)*study.span).toFixed(2);
-    read.textContent = 'x '+mm(i)+' Â· y '+mm(j)+' mm   |'+mode+'| '+grid[j][i].toPrecision(5)+' '+unit;
+    read.textContent = 'x '+mm(i)+' · y '+mm(j)+' mm   |'+mode+'| '+grid[j][i].toPrecision(5)+' '+unit;
   }
   function cut() {
     const phi = Number($('#az input').value);
-    $('#az span').textContent = phi+'Â°';
+    $('#az span').textContent = phi+'°';
     const radius = size/2;
     for (let i=1;i<=4;i++) {
       ctx.beginPath(); ctx.arc(cx,cy,radius*i/4,0,2*Math.PI);
@@ -118,8 +118,8 @@
       const dx = radius*Math.sin(a*rad), dy = radius*Math.cos(a*rad);
       path([[cx-dx,cy+dy],[cx+dx,cy-dy]],'#405975');
     }
-    label('0Â°  +Z',cx,cy-radius-8); label('180Â°',cx,cy+radius+17);
-    label('âˆ’90Â°',cx-radius-18,cy+4); label('90Â°',cx+radius+16,cy+4);
+    label('0°  +Z',cx,cy-radius-8); label('180°',cx,cy+radius+17);
+    label('−90°',cx-radius-18,cy+4); label('90°',cx+radius+16,cy+4);
     const sample = a => study.far[Math.abs(a)/2][phi/2+(a<0?0:90)]/peak;
     function project(a) {
       const r = radius*sample(a);
@@ -128,8 +128,8 @@
     path(Array.from({length:181},(_,i)=>project(i*2-180)),'#5ee7d2','#4bd1bb33');
     dot(...project(angle));
     const value = sample(angle);
-    read.textContent = 'Î¸ '+Math.abs(angle)+'Â° Â· Ï† '+(phi-(angle<0?180:0))+'Â° Â· '+value.toFixed(3)+
-      ' of peak Â· '+(value ? (20*Math.log10(value)).toFixed(2) : 'âˆ’âˆž')+' dB';
+    read.textContent = 'θ '+Math.abs(angle)+'° · φ '+(phi-(angle<0?180:0))+'° · '+value.toFixed(3)+
+      ' of peak · '+(value ? (20*Math.log10(value)).toFixed(2) : '−∞')+' dB';
   }
   function surface() {
     const a = yaw*rad, b = tilt*rad, r = size*.48;
@@ -159,7 +159,7 @@
     }
     ctx.lineWidth = .65;
     for (const [,quad,v] of faces.sort((a,b)=>a[0]-b[0])) path(quad,'#09152366',color(v));
-    read.textContent = 'Drag to rotate Â· Radius and colour show relative |E| Â· violet 0 to yellow 1';
+    read.textContent = 'Drag to rotate · Radius and colour show relative |E| · violet 0 to yellow 1';
   }
   function draw() {
     if (!study || results.hidden) return;
