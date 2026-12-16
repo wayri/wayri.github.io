@@ -2,18 +2,18 @@
   "checked_on": "2026-12-10",
   "wayricad": {
     "name": "WayriCAD",
-    "version": "5.4.0",
+    "version": "5.5.0",
     "channel": "Release",
     "released_on": "2026-12-17",
     "repo": "wayri/WayriCAD",
-    "summary": "Inspect solved surfaces, routed channels and winding stacks in 3D inside KiCad.",
+    "summary": "Compare sealed air and vacuum cooling in QuickTherm and trace winding losses in Quick Magnetics.",
     "changes": [
-      "Orbit, clip and pin probes on Quick PI and QuickTherm surfaces.",
-      "Follow routed centerlines in Quick SI or inspect saved Quick EMerge field samples.",
-      "Open the stack designer in Quick Magnetics. Find impedance and placement tools under QuickRLCG and Quick Place."
+      "Probe the air temperature slice or inspect two chassis contacts in 3D.",
+      "Compare stitched via banks, harmonic currents and solder heating in the stack designer.",
+      "Try a pulse transformer or coreless link, then export a separate KiCad board for review."
     ],
-    "note": "Available in KiCad Plugin and Content Manager or as individual PCM ZIP downloads.",
-    "guide": "https://github.com/wayri/WayriCAD/blob/v5.4.0/docs/RELEASE_NOTES_5.4.0.md"
+    "note": "Enclosure studies use simplified packages and equivalent board copper. Check the heat balance and grid sensitivity before using the estimates.",
+    "guide": "https://github.com/wayri/WayriCAD/blob/v5.5.0/docs/RELEASE_NOTES_5.5.0.md"
   },
   "spike": {
     "name": "SPIKE",
