@@ -2,18 +2,18 @@
   "checked_on": "2026-12-10",
   "wayricad": {
     "name": "WayriCAD",
-    "version": "5.3.5",
+    "version": "5.4.0",
     "channel": "Release",
     "released_on": "2026-12-17",
     "repo": "wayri/WayriCAD",
-    "summary": "Find a command, resize a panel or search thousands of pads without leaving KiCad.",
+    "summary": "Inspect solved surfaces, routed channels and winding stacks in 3D inside KiCad.",
     "changes": [
-      "Use the compact ribbon across 27 plugins. Narrow windows keep actions in Commands.",
-      "Filter Quick PI terminals by net and connector, then inspect the matching pads.",
-      "Resize Quick SI channel evidence and review coil geometry alongside its response in Planar Magnetics."
+      "Orbit, clip and pin probes on Quick PI and QuickTherm surfaces.",
+      "Follow routed centerlines in Quick SI or inspect saved Quick EMerge field samples.",
+      "Open the stack designer in Quick Magnetics. Find impedance and placement tools under QuickRLCG and Quick Place."
     ],
     "note": "Available in KiCad Plugin and Content Manager or as individual PCM ZIP downloads.",
-    "guide": "https://github.com/wayri/WayriCAD/blob/v5.3.5/docs/RELEASE_NOTES_5.3.5.md"
+    "guide": "https://github.com/wayri/WayriCAD/blob/v5.4.0/docs/RELEASE_NOTES_5.4.0.md"
   },
   "spike": {
     "name": "SPIKE",

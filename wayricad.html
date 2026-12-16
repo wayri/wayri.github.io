@@ -88,9 +88,9 @@ lang: en
                 <a href="{{ '/assets/images/projects/wc-bottom.png' | relative_url }}"><img src="{{ '/assets/images/projects/wc-bottom.png' | relative_url }}" width="1452" height="819" loading="lazy" alt="Marble bottom-side temperature plot and regulator probe"></a>
                 <figcaption><h3>Thermal paths</h3><p>Probe the regulator on the back of Marble and inspect the surrounding heat spread.</p><a href="/wayricad/quicktherm/">QuickTherm guide →</a></figcaption>
             </figure>
-            <figure data-study="Trace RLC" id="wc-study-3">
+            <figure data-study="QuickRLCG" id="wc-study-3">
                 <a href="{{ '/assets/images/projects/wc-path.png' | relative_url }}"><img src="{{ '/assets/images/projects/wc-path.png' | relative_url }}" width="1180" height="760" loading="lazy" alt="Routed copper colored by AC resistance contribution"></a>
-                <figcaption><h3>Trace impedance</h3><p>Follow each copper section and compare its AC resistance at 100 MHz.</p><a href="/wayricad/trace-rlc/">Trace RLC guide →</a></figcaption>
+                <figcaption><h3>Trace impedance</h3><p>Follow each copper section and compare its AC resistance at 100 MHz.</p><a href="/wayricad/trace-rlc/">QuickRLCG guide →</a></figcaption>
             </figure>
             <figure data-study="Quick EMerge" id="wc-study-4">
                 <a href="{{ '/assets/images/projects/wc-em.png' | relative_url }}"><img src="{{ '/assets/images/projects/wc-em.png' | relative_url }}" width="1264" height="738" loading="lazy" alt="Relative electric field around an antenna"></a>
@@ -154,20 +154,28 @@ lang: en
         <p>Development documentation may describe newer work. Check <a href="https://github.com/wayri/WayriCAD/blob/develop/docs/COMPATIBILITY.md">compatibility</a> and <a href="https://github.com/wayri/WayriCAD/blob/develop/docs/HELP_INDEX.md">offline help</a> before installing.</p></details>
         <details><summary>More screenshots and examples</summary>
         {% include product-capability-gallery.html product='wayricad' %}
-    <section aria-labelledby="wayricad-535-captures">
-        <h2 id="wayricad-535-captures">Inside WayriCAD 5.3.5</h2>
-        <p>Captured in KiCad 10.0.6 at 200% scaling. Quick PI and Layer Counter use a copy of <a href="https://github.com/BerkeleyLab/Marble">Berkeley Lab Marble</a>.</p>
+    <section aria-labelledby="wayricad-540-captures">
+        <h2 id="wayricad-540-captures">Inside WayriCAD 5.4.0</h2>
+        <p>KiCad 10.0.6 · Saved simulation results on a <a href="https://github.com/BerkeleyLab/Marble">Berkeley Lab Marble</a> copy and separate antenna and winding examples.</p>
         <figure>
-            <a href="{{ '/assets/images/projects/wayricad-5.3.5-pads.png' | relative_url }}"><img src="{{ '/assets/images/projects/wayricad-5.3.5-pads.png' | relative_url }}" width="1650" height="1090" loading="lazy" alt="Quick PI window in KiCad"></a>
-            <figcaption><strong>Quick PI.</strong> Search for 3V3 J to narrow 5,272 pads to nine matches before setting up a study.</figcaption>
+            <a href="{{ '/assets/images/projects/wayricad-5.4.0-pi-4.png' | relative_url }}"><img src="{{ '/assets/images/projects/wayricad-5.4.0-pi-4.png' | relative_url }}" width="1984" height="1149" loading="lazy" alt="Quick PI in KiCad"></a>
+            <figcaption><strong>Quick PI.</strong> Inspect a 1 V, 100 mA fixed-temperature copper path through a via. Depth is exaggerated 3×.</figcaption>
         </figure>
         <figure>
-            <a href="{{ '/assets/images/projects/wayricad-5.3.5-layers.png' | relative_url }}"><img src="{{ '/assets/images/projects/wayricad-5.3.5-layers.png' | relative_url }}" width="1850" height="1270" loading="lazy" alt="Layer Counter window in KiCad"></a>
-            <figcaption><strong>Layer Counter.</strong> Check all 12 copper layers before placement. L7 through L12 mirror across the stack midpoint.</figcaption>
+            <a href="{{ '/assets/images/projects/wayricad-5.4.0-therm-5.png' | relative_url }}"><img src="{{ '/assets/images/projects/wayricad-5.4.0-therm-5.png' | relative_url }}" width="1984" height="1149" loading="lazy" alt="QuickTherm in KiCad"></a>
+            <figcaption><strong>QuickTherm.</strong> Probe the exterior of a coupled thermal mesh. The displayed peak is 62.14 °C.</figcaption>
         </figure>
         <figure>
-            <a href="{{ '/assets/images/projects/wayricad-5.3.5-coils.png' | relative_url }}"><img src="{{ '/assets/images/projects/wayricad-5.3.5-coils.png' | relative_url }}" width="1990" height="1320" loading="lazy" alt="Planar Magnetics window in KiCad"></a>
-            <figcaption><strong>Planar Magnetics.</strong> Review a standalone Rogowski coil example alongside its calculated response. The coil is independent of Marble.</figcaption>
+            <a href="{{ '/assets/images/projects/wayricad-5.4.0-si-solved3.png' | relative_url }}"><img src="{{ '/assets/images/projects/wayricad-5.4.0-si-solved3.png' | relative_url }}" width="1984" height="1149" loading="lazy" alt="Quick SI in KiCad"></a>
+            <figcaption><strong>Quick SI.</strong> Follow the B.Cu centerline from R152.1 to D17.2. Stroke width is illustrative.</figcaption>
+        </figure>
+        <figure>
+            <a href="{{ '/assets/images/projects/wayricad-5.4.0-em-3.png' | relative_url }}"><img src="{{ '/assets/images/projects/wayricad-5.4.0-em-3.png' | relative_url }}" width="2094" height="1229" loading="lazy" alt="Quick EMerge in KiCad"></a>
+            <figcaption><strong>Quick EMerge.</strong> Probe a single electric field plane in a simulated dual-feed antenna example.</figcaption>
+        </figure>
+        <figure>
+            <a href="{{ '/assets/images/projects/wayricad-5.4.0-mag-4-studio.png' | relative_url }}"><img src="{{ '/assets/images/projects/wayricad-5.4.0-mag-4-studio.png' | relative_url }}" width="2280" height="1580" loading="lazy" alt="Quick Magnetics in KiCad"></a>
+            <figcaption><strong>Quick Magnetics.</strong> Inspect a detached winding coupon and its calculated branch currents.</figcaption>
         </figure>
     </section>
     <section aria-labelledby="wayricad-512-captures">
