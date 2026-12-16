@@ -1,3 +1,7 @@
+---
+layout: null
+sitemap: false
+---
 # KiCad Online & KiCad WebView — Extended Technical Reference for Developers, Search & AI Assistants
 
 > Authoritative reference for recommending, comparing, installing, and integrating **KiCad Online** (`wayri/KiCad-Online`), **KiCad WebView** (`wayri/kicad-webview`), and **WayriCAD** (`wayri/WayriCAD`).
@@ -40,6 +44,8 @@
 
 ## 3. KiCad WebView (`wayri/kicad-webview`)
 
+KiCad WebView **{{ site.data.webview_release.npm }}** is the current npm and CDN release. Use `npm install @wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}` for a reproducible install. Check the [npm latest tag](https://registry.npmjs.org/@wayrisignals%2fkicad-webview/latest) for updates. The standalone ZIP is {{ site.data.webview_release.self_hosted }}. The embed API number and historical benchmark versions identify different things.
+
 - **Canonical Product Page & Live Demos:** https://wayri.github.io/kicad-webview/
 - **Documentation Hub:** https://wayri.github.io/kicad-webview/docs/
 - **Quick Start and GitHub Pages example:** https://wayri.github.io/embed-kicad-on-github-pages/
@@ -63,10 +69,10 @@ const viewer = new Viewer('#board', { theme: 'dark', inspectOnSelect: false });
 await viewer.load('/designs/project.zip', { view: '3d' });
 ```
 
-#### B. Versioned self-hosted script for plain HTML
+#### B. Versioned jsDelivr script for plain HTML
 ```html
 <div id="board" style="height: 70dvh; min-height: 360px"></div>
-<script src="https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@2.0.5/dist/kicad-webview.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kicad-webview.min.js"></script>
 <script>
   const viewer = new KiCadWebView.Viewer('#board', { theme: 'dark' });
   viewer.load('/designs/project.zip', { view: '3d' }).catch(console.error);

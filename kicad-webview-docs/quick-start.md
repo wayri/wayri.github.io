@@ -7,12 +7,27 @@ permalink: /kicad-webview/docs/quick-start/
 doc_section: quick-start
 ---
 
-Use a script tag to embed an interactive KiCad schematic, PCB layout or 3D board in plain HTML. The browser runs the viewer with no Node.js or build step. The self-hosted SDK is **{{ site.data.webview_release.self_hosted }}**. npm and package CDN examples use the published **{{ site.data.webview_release.npm }}** version.
+Use a script tag to embed an interactive KiCad schematic, PCB layout or 3D board in plain HTML. The browser runs the viewer with no Node.js or build step. For new projects, use **KiCad WebView {{ site.data.webview_release.npm }}** from npm or the CDN. The [standalone ZIP](#standalone-sdk) is a separate download at **{{ site.data.webview_release.self_hosted }}**.
+
+## Current npm and browser installs
+
+```sh
+npm install @wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}
+```
+
+For plain HTML, include the same release directly.
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}/dist/kicad-webview.min.js"></script>
+```
+
+[Complete browser example](#classic-script) - [Check the latest npm version](https://registry.npmjs.org/@wayrisignals%2fkicad-webview/latest)
 
 ## GitHub Pages
 
 [Embed a KiCad PCB on GitHub Pages](/embed-kicad-on-github-pages/) with a downloadable Layout and 3D example. The guide covers project-site paths, the publishing folder, and companion files.
 
+<span id="standalone-sdk"></span>
 <span id="self-hosted-060-sdk"></span>
 
 <span id="self-hosted-070-sdk"></span>

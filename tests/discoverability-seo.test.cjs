@@ -109,7 +109,12 @@ test('KiCad Online, KiCad WebView, and KiCad Viewer pages have complete SEO fron
             assert.equal(app.name, spec.appName);
             assert.equal(app.url, `https://wayri.github.io${spec.permalink}`);
             assert.ok(!('aggregateRating' in app), `${spec.file} must not fabricate aggregateRating`);
-            assert.ok(!('softwareVersion' in app), `${spec.file} must not hardcode softwareVersion in JSON-LD`);
+            if (spec.file === 'kicad-webview.html') {
+                assert.equal(app.softwareVersion, '{{ site.data.webview_release.npm }}');
+                assert.equal(app.downloadUrl, 'https://www.npmjs.com/package/@wayrisignals/kicad-webview/v/{{ site.data.webview_release.npm }}');
+            } else {
+                assert.ok(!('softwareVersion' in app), `${spec.file} must not hardcode softwareVersion in JSON-LD`);
+            }
             assert.ok(src, `${spec.file} missing SoftwareSourceCode`);
             assert.equal(src.codeRepository, spec.repo);
         }
@@ -120,4 +125,16 @@ test('KiCad Online, KiCad WebView, and KiCad Viewer pages have complete SEO fron
     assert.ok(indexSchema['@graph'].some(n => n['@type'] === 'WebSite'));
     assert.ok(indexSchema['@graph'].some(n => n['@type'] === 'Person' && n.name === 'Yawar Badri'));
     assert.ok(indexSchema['@graph'].some(n => n['@type'] === 'ItemList'));
+});
+
+test('WebView discovery uses the release data and omits archived SDK pages from sitemap discovery', () => {
+    for (const file of ['llms.txt', 'llms-full.txt']) {
+        const text = read(file);
+        assert.ok(text.startsWith('---'));
+        assert.ok(text.includes('@wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}'));
+        assert.ok(text.includes('https://registry.npmjs.org/@wayrisignals%2fkicad-webview/latest'));
+    }
+    assert.match(read('_config.yml'), /path: "assets\/lib\/kicad-webview"\s+values:\s+sitemap: false/);
+    assert.ok(read('kicad-webview-docs/performance.md').includes('webview-jumperless-benchmarks.html'));
+    assert.ok(!read('kicad-webview.html').includes('webview-jumperless-benchmarks.html'));
 });

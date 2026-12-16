@@ -16,6 +16,7 @@ lang: en
       "@id": "https://wayri.github.io/kicad-webview/#software",
       "name": "KiCad WebView",
       "alternateName": "@wayrisignals/kicad-webview",
+      "softwareVersion": "{{ site.data.webview_release.npm }}",
       "description": "Embed interactive KiCad schematics, PCB layouts, 3D boards, Gerbers and BoMs on websites with an MPL-2.0 WebGL2 JavaScript SDK, CDN script, iframe or HTML export.",
       "url": "https://wayri.github.io/kicad-webview/",
       "applicationCategory": "DeveloperApplication",
@@ -40,7 +41,7 @@ lang: en
       "softwareHelp": {"@type": "CreativeWork", "url": "https://wayri.github.io/kicad-webview/docs/"},
       "isAccessibleForFree": true,
       "license": "https://www.mozilla.org/MPL/2.0/",
-      "downloadUrl": "https://github.com/wayri/kicad-webview/releases",
+      "downloadUrl": "https://www.npmjs.com/package/@wayrisignals/kicad-webview/v/{{ site.data.webview_release.npm }}",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -381,7 +382,7 @@ await viewer.load('https://wayri.github.io/assets/demos/public-hardware/olimex-p
         <summary><i class="fa-solid fa-chart-simple" aria-hidden="true"></i><strong>Performance</strong><span>36 desktop trials and 3D gesture tests</span></summary>
     {% include webview-layout-comparison.html %}
 
-    {% include webview-jumperless-benchmarks.html %}
+    <p id="benchmarks"><a href="/kicad-webview/docs/performance/#benchmarks">Historical Jumperless 3D zoom and pinch measurements</a></p>
     </details>
     <section id="licensing" class="wv-section wv-license" aria-labelledby="license-title"><div><p class="wv-eyebrow">Open source / MPL-2.0</p><h2 id="license-title">License and support</h2></div><div><p><strong>KiCad WebView is free to use, including commercially, under MPL-2.0.</strong> No payment or individual commercial-use approval is required.</p><p>Need help embedding or customizing KiCad WebView? Optional paid implementation, maintenance, and support are available at <a href="mailto:support.kivi@sigharmonic.com">support.kivi@sigharmonic.com</a>. You do not need to buy these services to use or integrate the library. <a href="{{ '/kicad-webview/sponsor/' | relative_url }}">Support ongoing development through voluntary sponsorship ↗</a></p><p>The self-hosted <strong>{{ site.data.webview_release.self_hosted }} SDK</strong> and npm/CDN <strong>{{ site.data.webview_release.npm }} package</strong> are published under the <a href="https://github.com/wayri/kicad-webview/blob/v{{ site.data.webview_release.self_hosted }}/LICENSE">Mozilla Public License 2.0</a>. Commercial use and integration are permitted under its terms. MPL applies to covered source files; keep notices and make the corresponding covered source available when distributing the software.</p><p>Matching <a href="https://github.com/wayri/kicad-webview/tree/v{{ site.data.webview_release.self_hosted }}">{{ site.data.webview_release.self_hosted }} SDK source</a>, <a href="https://github.com/wayri/kicad-webview/tree/v{{ site.data.webview_release.npm }}">{{ site.data.webview_release.npm }} npm/CDN source</a> and <a href="https://github.com/wayri/kicad-webview/blob/v{{ site.data.webview_release.self_hosted }}/LICENSING.md">release licensing notes</a> are public. Third-party components, example hardware and trademarks retain their separate terms.</p><p>The approved IRCA demonstrations use the current MPL-2.0 SDK with a separately maintained review-data adapter and public display assets. Previous demonstrations used a separately maintained <a href="{{ '/assets/lib/kicad-webview/LICENSE' | relative_url }}">site-demo bundle with its supplied license</a> and additional demo APIs. Those historical demo files remain distinct from the versioned SDK; IRCA design data retains its own terms. The archived beta.1 files retain their original notices; the historical beta.2 download is preserved; the current self-hosted SDK and npm/CDN versions are listed above with matching public source.</p><div class="wv-actions"><a href="https://github.com/wayri/kicad-webview">GitHub repository ↗</a><a href="{{ '/kicad-webview/docs/license/' | relative_url }}">License &amp; release details</a><a href="{{ '/kicad-webview/docs/acknowledgements/' | relative_url }}">Credits &amp; development acknowledgements</a></div></div></section>
     <section id="questions" class="wv-section" aria-labelledby="webview-questions-title">

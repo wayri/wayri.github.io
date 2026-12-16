@@ -103,3 +103,13 @@ defaults:
       path: "kicad-webview-docs"
     values:
       image: /assets/demos/irca/assembly-preview.png
+
+  # Serve immutable SDK downloads without advertising archived docs as current pages.
+  - scope:
+      path: "assets/lib/kicad-webview"
+    values:
+      sitemap: false
+  - scope:
+      path: "assets/lib/irca-runtime-5e9a927"
+    values:
+      sitemap: false
