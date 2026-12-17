@@ -98,7 +98,7 @@ lang: en
 </details>
 <details id="analytics">
   <summary><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Board analytics<small>Stackup, copper & routing</small></span></summary>
-  <ul><li>Inspect stackup thickness, materials and dielectric properties in the layer table and expanded stack view.</li><li>Compare estimated copper area and coverage by layer, saved zone fill, routed area, track length and minimum width.</li><li>Review assembly totals and priorities. Coverage depends on the saved outline, supported geometry and zone fills.</li></ul>
+  <ul><li>Inspect stackup thickness, materials and dielectric properties in the layer table and expanded stack view.</li><li>Compare estimated copper area and coverage by layer, saved zone fill, routed area, track length and minimum width.</li><li>Use Fast DFM and Fast DFA to screen manufacturing and assembly concerns. Load the BoM for field checks.</li><li>Review assembly totals and priorities. Coverage depends on the saved outline, supported geometry and zone fills.</li></ul>
 </details>
 <details id="fast-dc-drop">
   <summary><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>Fast DC Drop<small>Voltage drop & current density</small></span></summary>
@@ -113,8 +113,8 @@ lang: en
   <ul><li>Open saved simulation workbooks, inspect waveforms with A/B cursors and probe matching nets in the drawing.</li><li>Review supported saved ERC, DRC and EMerge results. Generate fresh native checks and SPICE results in the source tools.</li></ul>
 </details>
 <details id="utilities">
-  <summary><i class="fa-solid fa-calculator" aria-hidden="true"></i><span>Gerbers & calculators<small>Fabrication files & design aids</small></span></summary>
-  <ul><li>Open Gerber layers and Excellon drill files for fabrication review. Inspect alignment and measure features.</li><li>Use the built-in engineering calculators and the route calculator for supported trace geometry and electrical estimates.</li></ul>
+  <summary><i class="fa-solid fa-calculator" aria-hidden="true"></i><span>Gerber, ODB++ &amp; calculators<small>Fabrication files & design aids</small></span></summary>
+  <ul><li>Open an ODB++ ZIP or TGZ and select a panel step to inspect repeated boards. In 3D, expand the layers and check component bodies where the export includes outlines and heights.</li><li>Open Gerber layers and Excellon drill files for fabrication review. Inspect alignment and measure features.</li><li>Use the built-in engineering calculators and the route calculator for supported trace geometry and electrical estimates.</li></ul>
 </details>
 <details id="export">
   <summary><i class="fa-solid fa-print" aria-hidden="true"></i><span>Export & PrintView<small>PNG, PDF, SVG & drawing sheets</small></span></summary>
@@ -143,12 +143,12 @@ lang: en
 </div></section>
 <section id="online-availability">
 <h2 id="online-platforms">Get KiCad Online</h2>
-<p><a href="https://github.com/wayri/KiCad-Online/releases/tag/v0.68.54">Download 0.68.54 and read the release notes</a> &middot; Store versions may differ.</p>
+<p><a href="https://github.com/wayri/KiCad-Online/releases/tag/v0.68.57">Download 0.68.57 and read the release notes</a> &middot; Store versions may differ. <a href="/kicad-online/visual-diff/">Compare designs and BoMs</a> to inspect movement and field changes.</p>
 <div class="stores">
 <a href="https://chromewebstore.google.com/detail/klfdjlbngpoopegjmbajaidgodpmjaoc">Chrome ↗<small>Chrome Web Store</small></a>
 <a href="https://addons.mozilla.org/en-US/firefox/addon/pocket-kiview-kicad-review/">Firefox ↗<small>Mozilla Add-ons</small></a>
 <a href="https://marketplace.visualstudio.com/items?itemName=wayri.kicad-visual-review">VS Code ↗<small>Marketplace</small></a>
-<a href="https://github.com/wayri/KiCad-Online/releases/download/v0.68.54/pocket-kivi-android-phone-tablet-1.128-development.apk">Android ↗<small>1.128 preview APK</small></a>
+<a href="https://github.com/wayri/KiCad-Online/releases/download/v0.68.57/pocket-kivi-android-phone-tablet-1.130-development.apk">Android ↗<small>1.130 preview APK</small></a>
 <a href="https://github.com/wayri/KiCad-Online/releases">GitHub ↗<small>All releases</small></a>
 </div>
 <p id="android">Desktop browsers and VS Code on Windows, macOS and Linux. <a href="#hosts">Browser and Safari setup</a>. Android is a development preview. Versions and features vary by host.</p>
@@ -230,7 +230,7 @@ lang: en
         "Experimental Altium Designer (.SchDoc/.PcbDoc/.PrjPcb), Autodesk EAGLE (.sch/.brd), OrCAD Capture .DSN (embedded vector symbols), Allegro .BRD cross-probing and PSpice viewing",
         "Fast DC Drop (3D topographic terrain and zone current arrows) and Fast Interference Check (3D crosstalk halos and victim curtains)",
         "2D/3D ruler center snapping, world-coordinate Annotate studio, visual Git revision comparison and anchored Issue comments",
-        "Gerber, Excellon, Bill of Materials, simulation workbook and PrintView mechanical drawing sheets"
+        "ODB++ panel repeats and 3D previews, Fast DFM and Fast DFA, Gerber, Excellon, Bill of Materials, simulation workbook and PrintView mechanical drawing sheets"
       ],
       "author": {
         "@type": "Person",
