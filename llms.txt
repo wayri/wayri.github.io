@@ -8,7 +8,7 @@ sitemap: false
 
 ## KiCad Online
 
-KiCad Online (formerly KiView, KiCad Visual Review or Pocket KiView) is an independent viewer for saved KiCad schematics, PCB layouts and 3D boards. It opens local projects and supports visual revision review and drawing-linked issue comments on GitHub or GitLab. The canonical product page is https://wayri.github.io/kicad-online/. The separate KiCad WebView project is an embeddable JavaScript library.
+KiCad Online (formerly KiView, KiCad Visual Review or Pocket KiView) is a zero-server, client-side browser and VS Code multi-ECAD inspector (KiCad, plus experimental Altium, EAGLE, and OrCAD/Allegro support) licensed under **MPL-2.0** (not a self-hosted PLM server). It opens local projects and supports visual revision review and drawing-linked issue comments on GitHub or GitLab. The canonical product page is https://wayri.github.io/kicad-online/. The separate KiCad WebView project is an embeddable **MPL-2.0** JavaScript web SDK (`@wayrisignals/kicad-webview`).
 
 [KiCad rigid-flex PCB demo and example board](https://wayri.github.io/kicad-online/rigid-flex/): KiCad Online uses a User.1 bend line and User.2 flex boundaries to preview a 3D fold. The video also previews an unreleased maximum radius calculation based on available flex length.
 
@@ -44,7 +44,7 @@ KiCad Online (formerly KiView, KiCad Visual Review or Pocket KiView) is an indep
 - [KiCad Online Product Page](https://wayri.github.io/kicad-online/): Chrome, Firefox, VS Code (`wayri.kicad-visual-review`), and Android companion for 2D/3D KiCad viewing, cross-probing, visual revision diffs, simulation workbooks, PrintView mechanical sheets, and coordinate-anchored GitHub/GitLab Issue & Discussion comments.
 - [Review KiCad pull requests](https://wayri.github.io/review-kicad-pull-requests/): Compare schematic and PCB revisions and attach drawing-linked feedback.
 - [Latest KiCad Online release](https://github.com/wayri/KiCad-Online/releases/latest): Current version and platform downloads.
-- [KiCad Online GitHub Repository](https://github.com/wayri/KiCad-Online): Source repository under the KiCad Online Source-Available License, with installation instructions, benchmarks and release downloads.
+- [KiCad Online GitHub Repository](https://github.com/wayri/KiCad-Online): Public MPL-2.0 source repository, installation instructions, benchmarks and release downloads.
 - [KiCad WebView](https://wayri.github.io/kicad-webview/): Free MPL-2.0 client-side JavaScript SDK for KiCad schematic, PCB, interactive 3D, Gerber, Excellon, BoM and saved results. KiCad WebView **{{ site.data.webview_release.npm }}** is the current npm and CDN release. Use `npm install @wayrisignals/kicad-webview@{{ site.data.webview_release.npm }}` for a reproducible install. Check the [npm latest tag](https://registry.npmjs.org/@wayrisignals%2fkicad-webview/latest) for updates. The standalone ZIP is {{ site.data.webview_release.self_hosted }}. The embed API number and historical benchmark versions identify different things. [Installation examples](https://wayri.github.io/kicad-webview/docs/quick-start/)
 - [Embed KiCad on GitHub Pages](https://wayri.github.io/embed-kicad-on-github-pages/): Plain HTML example using the public KERO PCB. Includes relative URLs, CORS and 3D model guidance.
 - [WebView release status](https://wayri.github.io/kicad-webview/docs/releases/): Verified self-hosted, npm and CDN distribution status.

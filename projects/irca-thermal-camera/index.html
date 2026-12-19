@@ -1,0 +1,81 @@
+---
+layout: default
+title: "IRCA Thermal Camera | AA-Powered PCB Bench Thermal Imager — Wayri"
+description: "IRCA is a compact, AA-powered thermal camera built for PCB bench debugging, with local storage, USB, wireless access, and interactive 3D/schematic inspection via KiCad WebView."
+image: /assets/demos/irca/assembly-preview.png
+permalink: /projects/irca-thermal-camera/
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://wayri.github.io/projects/irca-thermal-camera/#product",
+  "name": "IRCA Thermal Camera",
+  "description": "Compact AA-powered thermal camera for PCB testing and bench debugging, featuring local storage, USB, and wireless access.",
+  "image": "https://wayri.github.io/assets/demos/irca/assembly-preview.png",
+  "url": "https://wayri.github.io/projects/irca-thermal-camera/",
+  "brand": {
+    "@type": "Brand",
+    "name": "Wayri"
+  },
+  "manufacturer": {
+    "@type": "Person",
+    "name": "Yawar Badri",
+    "url": "https://wayri.github.io/about/"
+  },
+  "category": "Bench Test Hardware"
+}
+</script>
+
+<nav aria-label="Breadcrumb" class="text-xs font-mono text-themeMuted mb-6">
+    <a href="{{ '/' | relative_url }}" class="hover:text-themeAccent">Home</a> / <a href="{{ '/projects/' | relative_url }}" class="hover:text-themeAccent">Projects</a> / <span class="text-themeText">IRCA Thermal Camera</span>
+</nav>
+
+<header class="mb-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+        <h1 class="text-3xl md:text-4xl font-bold text-themeText">IRCA Thermal Camera</h1>
+        <span class="text-xs font-mono uppercase bg-themeAccent/10 text-themeAccent border border-themeAccent/30 px-2.5 py-1">Personal Hardware Project</span>
+    </div>
+    <p class="text-lg text-themeMuted max-w-3xl">
+        A handheld, AA-powered thermal camera engineered for fast PCB hotspot hunting and bench diagnostics — with local capture storage, USB, and wireless access.
+    </p>
+    <div class="mt-5 flex flex-wrap gap-3">
+        <a href="{{ '/projects/' | relative_url }}" class="px-4 py-2 border border-themeBorder text-sm text-themeText hover:border-themeAccent">← All Projects</a>
+        <a href="{{ '/wayricad/quicktherm/' | relative_url }}" class="px-4 py-2 border border-themeBorder text-sm text-themeText hover:border-themeAccent">Matching WayriCAD QuickTherm Workflow ↗</a>
+    </div>
+</header>
+
+<section class="mb-12" aria-labelledby="irca-viewer-heading">
+    <h2 id="irca-viewer-heading" class="text-xl font-bold text-themeText mb-4">Interactive 3D, PCB &amp; Schematic Inspector</h2>
+    {% include irca-demo.html %}
+</section>
+
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+    <div class="doc-container p-5 border-l-4 border-l-themeAccent">
+        <h2 class="text-lg font-bold text-themeText mb-3">Key Hardware Specifications</h2>
+        <ul class="text-sm text-themeMuted space-y-2 list-disc pl-4">
+            <li><strong>Power:</strong> Standard AA cell operation for grab-and-go bench use without proprietary battery packs.</li>
+            <li><strong>Connectivity:</strong> USB data/power interface plus wireless access and on-board local capture storage.</li>
+            <li><strong>UI &amp; Controls:</strong> Integrated display with physical switches and rotary/level adjustment controls.</li>
+            <li><strong>Power Integrity Screening:</strong> 3.3 V rail analyzed with a normalized 1 A unit-load Fast PI copper drop model (35 µm copper).</li>
+        </ul>
+    </div>
+    <div class="doc-container p-5 border-l-4 border-l-themeBorder">
+        <h2 class="text-lg font-bold text-themeText mb-3">Matching EDA &amp; Simulation Workflows</h2>
+        <ul class="text-sm text-themeMuted space-y-2 list-disc pl-4">
+            <li><a href="{{ '/wayricad/quick-pi/' | relative_url }}" class="text-themeAccent hover:underline">WayriCAD Quick PI</a> — verify copper voltage drop and current density across regulator-to-controller rails.</li>
+            <li><a href="{{ '/wayricad/quicktherm/' | relative_url }}" class="text-themeAccent hover:underline">WayriCAD QuickTherm</a> — correlate simulated PCB thermal hotspots against bench IR captures.</li>
+            <li><a href="{{ '/kicad-webview/' | relative_url }}" class="text-themeAccent hover:underline">KiCad WebView SDK</a> — powers the interactive 3D assembly, schematic, and Fast PI overlay above.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="mb-12">
+    <h2 class="text-xl font-bold text-themeText mb-4">Computed Power-Integrity Reference</h2>
+    <figure class="doc-container p-4">
+        <img src="{{ '/assets/demos/irca/dc-drop.png' | relative_url }}" alt="Computed IRCA front and back copper voltage drop for a 1 A normalized load" width="1800" height="1080" loading="lazy" class="w-full h-auto rounded border border-themeBorder/30">
+        <figcaption class="text-xs text-themeMuted mt-2">Saved 3.3 V rail DC copper voltage-drop study (normalized 1 A unit load, 35 µm copper). Model reference; not a measured operating rating.</figcaption>
+    </figure>
+</section>
+
+{% include reach-out.html %}

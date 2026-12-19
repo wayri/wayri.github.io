@@ -12,9 +12,9 @@
         <span id="webview-card-status" role="status">Rotate the assembly, explore the layout and select a part here.</span>
     </div>
     <div class="project-links"><a href="{{ '/kicad-webview/#project-irca' | relative_url }}">Explore IRCA assembly &amp; Fast PI <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
-    <p class="text-sm text-themeMuted">A self-contained, read-only viewer for KiCad schematics, PCB layouts, 3D boards, Gerber layers and Excellon drills. Embed a design in a website or engineering note, inspect saved part and pad properties, and explore manufacturing ZIPs without a rendering server.</p>
-    <div class="project-links"><a href="{{ '/kicad-webview/' | relative_url }}">Product &amp; live demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="{{ '/kicad-webview/#embed' | relative_url }}">Embedding examples</a><a href="{{ '/kicad-webview/#licensing' | relative_url }}">License</a></div>
-    <p class="project-availability">Open-source SDK under MPL-2.0. The advanced site demo uses a separately maintained bundle with its supplied terms. Approximate 3D stand-ins remain labelled in the viewer. <a href="https://github.com/wayri/kicad-webview">GitHub source ↗</a></p>
+    <p class="text-sm text-themeMuted">Embeddable, read-only WebGL2 SDK for KiCad schematics, PCB layouts, 3D boards, Gerber layers, and Excellon drills. Embed interactive designs in websites or documentation portals with zero rendering server.</p>
+    <div class="project-links"><a href="{{ '/kicad-webview/' | relative_url }}">SDK &amp; live demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="{{ '/kicad-webview/#embed' | relative_url }}">Embedding examples</a><a href="{{ '/kicad-webview/#licensing' | relative_url }}">License</a></div>
+    <p class="project-availability">Open-source under <strong>MPL-2.0</strong>. <a href="https://github.com/wayri/kicad-webview">GitHub source ↗</a></p>
 </article>
 <script src="{{ '/assets/js/irca-project.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/webview-project-card.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
@@ -42,9 +42,9 @@
     <div class="flex justify-between items-start gap-3 mb-2"><h4 class="font-bold text-themeText text-lg"><a href="{{ '/kicad-online/' | relative_url }}">KiCad Online <span class="text-sm font-normal text-themeMuted">(formerly KiView / KiCad Visual Review)</span></a></h4><span class="text-[10px] font-mono text-themeMuted uppercase">VS Code / Browser</span></div>
     {% include software-release.html product='kicad_online' compact=true %}
     {% include kicad-online-gallery.html compact=true %}
-    <p class="text-sm text-themeMuted">Review KiCad schematics and PCB layouts beside your code, with net and layer inspection, cross-probing, assembly data and visual revision comparisons. The Chromium companion lets you review supported designs on GitHub and GitLab pages or in local projects.</p>
+    <p class="text-sm text-themeMuted">Zero-server client-side browser and VS Code multi-ECAD inspector for KiCad, Altium, EAGLE, and OrCAD/Allegro designs. Cross-probe schematics, PCBs, and 3D assemblies locally or on GitHub and GitLab without backend infrastructure.</p>
     <div class="project-links"><a href="{{ '/kicad-online/' | relative_url }}">Website &amp; demos ↗</a><a href="https://marketplace.visualstudio.com/items?itemName=wayri.kicad-visual-review"><i class="fa-solid fa-code" aria-hidden="true"></i> VS Code Marketplace</a><a href="https://chromewebstore.google.com/detail/kicad-visual-review-for-g/klfdjlbngpoopegjmbajaidgodpmjaoc"><i class="fa-brands fa-chrome" aria-hidden="true"></i> Chrome Web Store</a><a href="https://addons.mozilla.org/en-US/firefox/addon/pocket-kiview-kicad-review/"><i class="fa-brands fa-firefox-browser" aria-hidden="true"></i> Mozilla Add-ons</a><a href="https://github.com/wayri/KiCad-Online/blob/main/USER-GUIDE.md">User guide</a><a href="https://github.com/wayri/KiCad-Online">Project repository</a></div>
-    <p class="project-availability">Available on the VS Code Marketplace, Chrome Web Store and Mozilla Add-ons. Store versions may differ.</p>
+    <p class="project-availability">Open-source under <strong>MPL-2.0</strong>. Available on VS Code Marketplace, Chrome Web Store, and Mozilla Add-ons.</p>
 </article>
 
 <article id="project-pocket-kiview" class="software-project-card doc-container p-4 border-l-4 border-l-themeBorder relative overflow-hidden bg-themeContainer">

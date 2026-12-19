@@ -1,0 +1,75 @@
+---
+layout: default
+title: "DACard-Basic | Open-Hardware STM32 Data Acquisition Board — Wayri"
+description: "DACard-Basic is an open-hardware STM32 data-acquisition prototype with analog inputs, current/voltage sensing, GPIO, and PWM interfaces for bench HIL and test rigs."
+image: /assets/images/projects/wayricad-trace-rlc.png
+permalink: /projects/dacard-basic/
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://wayri.github.io/projects/dacard-basic/#product",
+  "name": "DACard-Basic DAQ Prototype",
+  "description": "STM32-based open-hardware data-acquisition prototype with analog inputs, sensing, GPIO, and PWM interfaces.",
+  "image": "https://wayri.github.io/assets/images/projects/wayricad-trace-rlc.png",
+  "url": "https://wayri.github.io/projects/dacard-basic/",
+  "brand": {
+    "@type": "Brand",
+    "name": "Wayri"
+  },
+  "manufacturer": {
+    "@type": "Person",
+    "name": "Yawar Badri",
+    "url": "https://wayri.github.io/about/"
+  },
+  "category": "Bench Test Hardware"
+}
+</script>
+
+<nav aria-label="Breadcrumb" class="text-xs font-mono text-themeMuted mb-6">
+    <a href="{{ '/' | relative_url }}" class="hover:text-themeAccent">Home</a> / <a href="{{ '/projects/' | relative_url }}" class="hover:text-themeAccent">Projects</a> / <span class="text-themeText">DACard-Basic</span>
+</nav>
+
+<header class="mb-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+        <h1 class="text-3xl md:text-4xl font-bold text-themeText">DACard-Basic DAQ Prototype</h1>
+        <span class="text-xs font-mono uppercase bg-themeAccent/10 text-themeAccent border border-themeAccent/30 px-2.5 py-1">Personal Open Hardware · Prototype</span>
+    </div>
+    <p class="text-lg text-themeMuted max-w-3xl">
+        An STM32-based data-acquisition and HIL interface board combining multi-channel analog inputs, sensing front ends, GPIO, and PWM outputs in a compact lab-ready form factor.
+    </p>
+    <div class="mt-5 flex flex-wrap gap-3">
+        <a href="https://github.com/wayri/DACard-Basic" target="_blank" rel="noopener" class="px-4 py-2 bg-themeAccent text-themeBg text-sm font-semibold hover:opacity-90"><i class="fa-brands fa-github" aria-hidden="true"></i> View Hardware on GitHub ↗</a>
+        <a href="{{ '/projects/' | relative_url }}" class="px-4 py-2 border border-themeBorder text-sm text-themeText hover:border-themeAccent">← All Projects</a>
+        <a href="{{ '/kicad-online/' | relative_url }}" class="px-4 py-2 border border-themeBorder text-sm text-themeText hover:border-themeAccent">Inspect in KiCad Online ↗</a>
+    </div>
+</header>
+
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+    <div class="doc-container p-5 border-l-4 border-l-themeAccent">
+        <h2 class="text-lg font-bold text-themeText mb-3">Hardware Interfaces</h2>
+        <ul class="text-sm text-themeMuted space-y-2 list-disc pl-4">
+            <li><strong>Controller:</strong> STM32 microcontroller platform for deterministic sampling and PWM generation.</li>
+            <li><strong>Analog &amp; Sensing:</strong> Multi-channel analog inputs and sensing front ends for bench measurement and HIL rigs.</li>
+            <li><strong>Digital I/O:</strong> General-purpose I/O and PWM channels for actuator stimulation and automated test sequencing.</li>
+            <li><strong>Repository Scope:</strong> The public <a href="https://github.com/wayri/DACard-Basic" class="text-themeAccent hover:underline">DACard-Basic repository</a> publishes the hardware design files (firmware and host software are not included).</li>
+        </ul>
+    </div>
+    <div class="doc-container p-5 border-l-4 border-l-themeBorder">
+        <h2 class="text-lg font-bold text-themeText mb-3">Matching EDA &amp; Review Workflows</h2>
+        <ul class="text-sm text-themeMuted space-y-2 list-disc pl-4">
+            <li><a href="{{ '/kicad-online/' | relative_url }}" class="text-themeAccent hover:underline">KiCad Online</a> — open the GitHub repository directly in Chrome, Firefox, or VS Code to cross-probe nets and review revisions.</li>
+            <li><a href="{{ '/wayricad/trace-rlc/' | relative_url }}" class="text-themeAccent hover:underline">WayriCAD Trace RLC</a> — inspect analog/digital routing impedance and parasitics inside KiCad.</li>
+            <li><a href="{{ '/blog/2026/05/21/stm32-pwm/' | relative_url }}" class="text-themeAccent hover:underline">STM32 PWM Engineering Note</a> — related timer configuration notes from the engineering log.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="mb-12" aria-labelledby="dacard-viewer-heading">
+    <h2 id="dacard-viewer-heading" class="text-xl font-bold text-themeText mb-3">Interactive KiCad WebView Reference</h2>
+    <p class="text-sm text-themeMuted mb-4">Preview interactive browser 3D/PCB inspection powered by <a href="{{ '/kicad-webview/' | relative_url }}" class="text-themeAccent hover:underline">KiCad WebView</a> (public reference assembly shown; open <a href="https://github.com/wayri/DACard-Basic" class="text-themeAccent hover:underline">wayri/DACard-Basic</a> in KiCad Online to inspect the repository directly).</p>
+    <iframe title="Interactive KiCad WebView 3D reference board" src="{{ '/assets/demos/embed.html' | relative_url }}?src=%2Fassets%2Fdemos%2Fpublic-hardware%2Folimex-p4-project.json&amp;view=3d&amp;theme=dark" style="width:100%;height:460px;border:1px solid var(--border-color);border-radius:6px" loading="lazy"></iframe>
+</section>
+
+{% include reach-out.html %}

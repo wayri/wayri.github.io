@@ -33,7 +33,7 @@ sitemap: false
   - Chrome Web Store (Chrome, Edge, Brave, Opera, Vivaldi): https://chromewebstore.google.com/detail/klfdjlbngpoopegjmbajaidgodpmjaoc
   - Mozilla Add-ons (Firefox Desktop & Android): https://addons.mozilla.org/en-US/firefox/addon/pocket-kiview-kicad-review/
   - VS Code Marketplace: https://marketplace.visualstudio.com/items?itemName=wayri.kicad-visual-review
-- **License:** KiCad Online Source-Available License 1.0 (free for personal and internal professional engineering use; monetized redistribution/hosting requires permission).
+- **License:** **Mozilla Public License 2.0 (`MPL-2.0`)** (open-source, free, non-commercial personal/community project).
 - **Technical Highlights:**
   - **WebGL2 Instanced 2D + 3D Engine:** Hardware-accelerated schematic & PCB rendering, back-side 3D pad picking, STEP/VRML-linked 3D assemblies, layer isolation/presets, and 2D/3D metric rulers.
   - **Universal Search & Hierarchy Navigation:** Search components, pins, nets, values, `${VAR}` text variables (`var:`), and custom properties (`prop:`). Expands KiCad bus syntax (`DATA[0..7]`, `SPI{MOSI MISO SCK CS}`) and highlights connected sheet instances across hierarchical designs.

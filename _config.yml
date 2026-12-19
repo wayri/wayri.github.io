@@ -1,9 +1,14 @@
-title: Yawar Badri | Hardware engineering and product design
-description: Electrical engineering, power electronics, embedded systems, and engineering tools
+title: Yawar Badri | Wayri — Hardware Engineering & EDA Software
+description: Hardware engineering, satellite power systems, PCB analysis plugins, and browser CAD viewers by Yawar Badri (Wayri).
 author: Yawar Badri
 baseurl: ""
 url: "https://wayri.github.io"
 timezone: Asia/Kolkata
+social:
+  name: Yawar Badri
+  links:
+    - https://github.com/wayri
+    - https://linkedin.com/in/yawar-badri
 
 markdown: kramdown
 highlighter: rouge
@@ -17,8 +22,21 @@ permalink: /blog/:year/:month/:day/:title/
 
 exclude:
   - AGENTS.md
+  - README.md
   - docs/WAYRICAD_PUBLISHING.md
+  - docs/INSTALL.md
+  - docs/GITHUB_PROFILE_README.md
   - tools/preview-wayricad.cjs
+  - _commercialization
+  - _archive
+  - _repair_tools
+  - sigLib_repo
+  - codex-skill-candidates
+  - cleanup-records
+  - "*.tex"
+  - "*.aux"
+  - "*.log"
+  - "*.out"
   - Gemfile
   - Gemfile.lock
   - Dockerfile
