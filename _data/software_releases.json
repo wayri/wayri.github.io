@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-19",
   "wayricad": {
     "name": "WayriCAD",
     "version": "5.5.0",
@@ -32,28 +32,28 @@
   },
   "kicad_online": {
     "name": "KiCad Online",
-    "version": "0.68.20",
+    "version": "0.68.58",
     "android_preview": {
-      "version": "1.118",
-      "release": "0.60.1"
+      "version": "1.131",
+      "release": "0.68.58"
     },
     "channel": "GitHub release",
-    "released_on": "2026-12-10",
+    "released_on": "2026-12-19",
     "repo": "wayri/KiCad-Online",
-    "summary": "Monomorphic typed-array worker streaming for large boards, experimental OrCAD/Allegro (.DSN/.BRD) & PSpice support with embedded Cache vector symbols and direct Google Drive loading, sculpted 3D Fast DC Drop terrain and continuous Fast Interference Check overlays, collapsible context-aware status bar, and 2D/3D ruler center snapping.",
+    "summary": "Auto 2W/3W Fast Interference Check with Kirschning & Jansen FEXT/NEXT and full mixed-copper RLCG extraction, Fast DC Drop segmental bottleneck mode (mΩ/mm and mV/mm), and multi-layer SGMII differential pair & hierarchical sheet fixes.",
     "changes": [
-      "Monomorphic typed-array worker transfers measured at 2,547 ms cold ready, 5.7 ms wheel median, and 240.1 MiB sampled JS heap on the 42 MiB Berkeley Lab Marble PCB in Chrome 159 (5.4 ms wheel median and 4.3 MiB cold heap on KERO).",
-      "Added experimental OrCAD Capture .DSN (real embedded Cache vector symbols, pins, globals & off-page connectors across all sheets), Allegro .BRD layout cross-probing, and PSpice support locally or directly from Google Drive and GitHub without API setup.",
-      "Upgraded Fast DC Drop (harmonic zone heatmaps, directional current arrows, sculpted 3D mountain terrain with Marching-Squares contours & live hover probing) and Fast Interference Check (continuous Gaussian-falloff 3D halos & parameter-driven NEXT/FEXT/Total/TDR victim curtains), plus non-compressing ribbon marquee, collapsible context-aware status bar, and 2D/3D ruler center snapping."
+      "Fast Interference Check (SI): Auto-applies 2W (critical) and 3W (standard) spacing analysis with a manual Spacing Rule selector, upgraded Kirschning & Jansen (1984) modal permittivities, and full mixed-copper RLCG extraction across traces, zones, vias, and pads.",
+      "Fast DC Drop & Bottleneck Mode: Added segmental resistance and voltage-drop bottleneck heatmaps (mΩ/mm and mV/mm) in 2D and 3D contour views, smoother source/sink dragging across dense zones, and refined custom/through-hole pad handling.",
+      "Differential Pairs & Hierarchical Sheets: Fixed multi-layer SGMII and through-hole differential pair impedance calculation, root-sheet protocol detection via hierarchical sheet pins, and automatic subsheet net highlighting."
     ],
-    "note": "GitHub includes browser ZIPs for Chromium, Firefox and Safari, the Firefox source companion, and a VS Code VSIX. Store versions follow their own release schedules.",
-    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.68.20",
+    "note": "Open-source under MPL-2.0. GitHub includes browser ZIPs for Chromium, Firefox and Safari, a VS Code VSIX, and an Android 1.131 preview APK. Store versions follow their own release schedules.",
+    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.68.58",
     "distribution": {
-      "checked_on": "2026-12-10",
-      "github": "0.68.20 browser ZIPs, Firefox source companion and VS Code VSIX",
-      "vscode": "0.68.20 VSIX available on GitHub. See the Marketplace listing for the store version.",
-      "chrome": "0.68.20 Chromium ZIP available on GitHub. See the store listing for the extension version.",
-      "firefox": "0.68.20 Firefox ZIP and source companion available on GitHub. See Mozilla Add-ons for the store version."
+      "checked_on": "2026-12-19",
+      "github": "0.68.58 browser ZIPs, VS Code VSIX, Windows helper, and Android 1.131 preview APK",
+      "vscode": "0.68.58 VSIX available on GitHub. See the Marketplace listing for the store version.",
+      "chrome": "0.68.58 Chromium ZIP available on GitHub. See the store listing for the extension version.",
+      "firefox": "0.68.58 Firefox ZIP available on GitHub. See Mozilla Add-ons for the store version."
     }
   },
   "webview": {
