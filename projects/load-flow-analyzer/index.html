@@ -1,0 +1,120 @@
+---
+layout: default
+title: "Load Flow Analyzer | Portable C++17 AC Power-Flow Solver — Wayri"
+description: "Portable, zero-dependency C++17 console application for balanced steady-state AC load-flow studies using damped Newton-Raphson and Gauss-Seidel with CSV I/O, ASCII networks, and standalone SVG plots."
+image: /assets/images/projects/wayricad-quick-pi.png
+permalink: /projects/load-flow-analyzer/
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://wayri.github.io/projects/load-flow-analyzer/#software",
+      "name": "Load Flow Analyzer",
+      "url": "https://wayri.github.io/projects/load-flow-analyzer/",
+      "description": "Portable, zero-dependency C++17 console application for balanced steady-state AC load-flow studies using damped Newton-Raphson and Gauss-Seidel with CSV I/O, ASCII networks, and standalone SVG plots.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, Linux, macOS",
+      "image": "https://wayri.github.io/assets/images/projects/wayricad-quick-pi.png",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Damped Newton-Raphson and Gauss-Seidel AC power-flow solvers",
+        "SLACK, PQ, and PV buses with per-bus reactive power limits",
+        "Line charging, parallel branches, off-nominal transformer taps, and phase shifts",
+        "Automatic Y-bus construction with CSV input/output",
+        "Convergence history, ASCII network diagrams, and zero-dependency standalone SVG plots"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Yawar Badri",
+        "url": "https://wayri.github.io/about/"
+      },
+      "sameAs": [
+        "https://github.com/wayri/Load-flow-analyzer"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://wayri.github.io/projects/load-flow-analyzer/#source",
+      "name": "Load Flow Analyzer source code",
+      "codeRepository": "https://github.com/wayri/Load-flow-analyzer",
+      "programmingLanguage": "C++",
+      "targetProduct": {
+        "@id": "https://wayri.github.io/projects/load-flow-analyzer/#software"
+      }
+    }
+  ]
+}
+</script>
+
+<nav aria-label="Breadcrumb" class="text-xs font-mono text-themeMuted mb-6">
+    <a href="{{ '/' | relative_url }}" class="hover:text-themeAccent">Home</a> / <a href="{{ '/projects/' | relative_url }}" class="hover:text-themeAccent">Projects</a> / <span class="text-themeText">Load Flow Analyzer</span>
+</nav>
+
+<header class="mb-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+        <h1 class="text-3xl md:text-4xl font-bold text-themeText">Load Flow Analyzer</h1>
+        <span class="text-xs font-mono uppercase bg-themeAccent/10 text-themeAccent border border-themeAccent/30 px-2.5 py-1">C++17 · Power Systems</span>
+    </div>
+    <p class="text-lg text-themeMuted max-w-3xl">
+        A portable, zero-dependency C++17 console solver for balanced, steady-state AC load-flow studies — supporting damped Newton-Raphson and Gauss-Seidel, CSV case files, ASCII network diagrams, and standalone SVG plots.
+    </p>
+    <div class="mt-5 flex flex-wrap gap-3">
+        <a href="https://github.com/wayri/Load-flow-analyzer" target="_blank" rel="noopener" class="px-4 py-2 bg-themeAccent text-themeBg text-sm font-semibold hover:opacity-90"><i class="fa-brands fa-github" aria-hidden="true"></i> View Source on GitHub ↗</a>
+        <a href="{{ '/projects/' | relative_url }}" class="px-4 py-2 border border-themeBorder text-sm text-themeText hover:border-themeAccent">← All Projects</a>
+        <a href="{{ '/tools/' | relative_url }}" class="px-4 py-2 border border-themeBorder text-sm text-themeText hover:border-themeAccent">Wayri EE Tools ↗</a>
+    </div>
+</header>
+
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+    <div class="doc-container p-5 border-l-4 border-l-themeAccent">
+        <h2 class="text-lg font-bold text-themeText mb-3">Solver &amp; Modeling Capabilities</h2>
+        <ul class="text-sm text-themeMuted space-y-2 list-disc pl-4">
+            <li><strong>Two Solvers:</strong> Damped <strong>Newton-Raphson</strong> (<code>--method nr</code>) and <strong>Gauss-Seidel</strong> (<code>--method gs</code>) selectable on either branch.</li>
+            <li><strong>Bus &amp; Branch Models:</strong> <code>SLACK</code>, <code>PQ</code>, and <code>PV</code> buses with per-bus reactive limits, line charging susceptance, parallel branches, off-nominal transformer taps, and phase shifts.</li>
+            <li><strong>Automatic Y-Bus &amp; Exports:</strong> Builds the admittance matrix automatically from UTF-8 CSV inputs and exports solved bus powers, branch flows/losses, convergence history, ASCII diagrams, and standalone SVG plots.</li>
+            <li><strong>Zero Dependencies:</strong> Builds cleanly with any C++17 compiler (Visual Studio 2022, GCC, or Clang) and CMake 3.16+ — no external math or plotting libraries required.</li>
+        </ul>
+    </div>
+    <div class="doc-container p-5 border-l-4 border-l-themeBorder">
+        <h2 class="text-lg font-bold text-themeText mb-3">Build &amp; Quick Start</h2>
+        <pre class="text-xs font-mono bg-themeContainer border border-themeBorder/40 p-3 rounded overflow-x-auto text-themeText"><code>cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+
+./build/load_flow \
+  --buses examples/three_bus/buses.csv \
+  --branches examples/three_bus/branches.csv \
+  --method nr --out results</code></pre>
+        <p class="text-xs text-themeMuted mt-3">
+            Use <code>--template my_case</code> to generate editable CSV templates, or <code>--interactive</code> for guided prompts. Exit codes: <code>0</code> converged, <code>1</code> input/I/O/numerical error, <code>2</code> nonconverged (marked <code>converged=0</code>).
+        </p>
+    </div>
+</section>
+
+<section class="mb-12" aria-labelledby="lfa-notes-heading">
+    <h2 id="lfa-notes-heading" class="text-xl font-bold text-themeText mb-4">Scope &amp; Reference Notes</h2>
+    <div class="space-y-3">
+        <details class="doc-container p-4">
+            <summary class="font-semibold text-themeText cursor-pointer">What power-system studies does Load Flow Analyzer cover?</summary>
+            <p class="text-sm text-themeMuted mt-2">It solves balanced, steady-state AC power flow (per-unit bus voltages, phase angles, net injections, branch flows, and losses). Unbalanced three-phase networks, transient dynamics, and short-circuit fault studies are outside scope.</p>
+        </details>
+        <details class="doc-container p-4">
+            <summary class="font-semibold text-themeText cursor-pointer">How are nonconverged runs handled?</summary>
+            <p class="text-sm text-themeMuted mt-2">If the solver does not converge within the iteration limit, the process exits with status <code>2</code> and writes the final iterate explicitly marked <code>converged=0</code> so it cannot be mistaken for a valid operating point.</p>
+        </details>
+        <details class="doc-container p-4">
+            <summary class="font-semibold text-themeText cursor-pointer">Project history &amp; branches</summary>
+            <p class="text-sm text-themeMuted mt-2">Originally written in 2019 and modernized to portable C++17 with CMake and <code>ctest</code>. The <code>Newton_Raphson</code> default branch defaults to damped Newton-Raphson; <code>Gauss_Siedel_Load_Flow_Analyser</code> defaults to Gauss-Seidel, with both methods available via <code>--method</code>.</p>
+        </details>
+    </div>
+</section>
+
+{% include reach-out.html %}

@@ -60,7 +60,16 @@ test('dedicated static hardware project pages exist with Product JSON-LD, viewer
     for (const slug of slugs) {
         assert.ok(catalogue.includes(`/projects/${slug}/`), `project-catalogue missing link to /projects/${slug}/`);
     }
+    assert.ok(catalogue.includes('/projects/load-flow-analyzer/'), 'project-catalogue missing link to /projects/load-flow-analyzer/');
     assert.match(catalogue, /Career \/ Portfolio Reference Only/);
+
+    const lfa = read('projects/load-flow-analyzer/index.html');
+    assert.match(lfa, /permalink:\s*\/projects\/load-flow-analyzer\//);
+    assert.match(lfa, /^description:\s*"[^"\r\n]{60,220}"/m);
+    const lfaLd = JSON.parse(lfa.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/)[1]);
+    assert.ok(Array.isArray(lfaLd['@graph']));
+    assert.ok(lfaLd['@graph'].some(n => n['@type'] === 'SoftwareApplication' && n.name === 'Load Flow Analyzer'));
+    assert.ok(lfaLd['@graph'].some(n => n['@type'] === 'SoftwareSourceCode' && n.codeRepository === 'https://github.com/wayri/Load-flow-analyzer'));
 });
 
 test('config excludes internal drafts and profile README contains no RADBRO, commercial links, or student-era repos', () => {
