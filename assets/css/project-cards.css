@@ -5,15 +5,15 @@
     scroll-margin-top: 80px;
 }
 .software-project-card > .flex:first-child { flex-wrap: wrap; gap: 6px 12px; }
-.software-project-card > .flex:first-child h4 { margin: 0; font-size: 22px; line-height: 1.25; }
+.software-project-card > .flex:first-child h4 { margin: 0; font-size: 18px; line-height: 1.25; }
 .software-project-card > .flex:first-child > span { flex-shrink: 0; }
-.software-project-card > .software-release-compact { margin: 12px 0 16px; }
-.software-project-card > p { overflow-wrap: anywhere; }
-.software-project-card .project-links { gap: 8px 14px; }
-.software-project-card .project-availability { margin: 12px 0 0; color: var(--muted-text); font-size: 12px; line-height: 1.6; }
-.software-project-card .webview-card-controls { margin: 12px 0 16px; gap: 8px; }
-.software-project-card .webview-card-controls button { min-height: 40px; padding: 7px 10px; }
-.software-project-card .webview-card-board { height: 390px; margin: 0; }
+.software-project-card > .software-release-compact { margin: 8px 0 10px; }
+.software-project-card > p { overflow-wrap: anywhere; font-size: 13.5px; line-height: 1.5; }
+.software-project-card .project-links { gap: 6px 12px; margin-top: 10px; font-size: 12.5px; }
+.software-project-card .project-availability { margin: 8px 0 0; color: var(--muted-text); font-size: 11.5px; line-height: 1.5; }
+.software-project-card .webview-card-controls { margin: 10px 0 12px; gap: 6px; }
+.software-project-card .webview-card-controls button { min-height: 34px; padding: 5px 9px; font-size: 11.5px; }
+.software-project-card .webview-card-board { height: 320px; margin: 0; }
 .project-gallery.project-gallery-card { margin: 0; min-width: 0; }
 .project-gallery.project-gallery-card .project-gallery-stage { height: auto; }
 .project-gallery.project-gallery-card .project-gallery-stage figure { height: auto; }

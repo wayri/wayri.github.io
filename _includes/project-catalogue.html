@@ -53,123 +53,77 @@
 
             <!-- HARDWARE SECTION -->
             <h3 class="text-xl font-bold mb-4 text-themeAccent">Personal bench test hardware</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
 
-                <article id="project-irca-card" class="doc-container p-4 border-l-4 border-l-themeAccent">
-                    <img src="{{ '/assets/demos/irca/assembly-preview.png' | relative_url }}" alt="IRCA Thermal Camera 3D assembly" class="w-full h-48 object-cover rounded border border-themeBorder mb-4" loading="lazy">
+                <article id="project-irca-card" class="doc-container p-3.5 border-l-4 border-l-themeAccent">
+                    <img src="{{ '/assets/demos/irca/assembly-preview.png' | relative_url }}" alt="IRCA Thermal Camera 3D assembly" class="w-full h-36 object-cover rounded border border-themeBorder/40 mb-3" loading="lazy">
                     <div class="flex justify-between items-start mb-1">
-                        <h4 class="font-bold text-themeText text-lg"><a href="{{ '/projects/irca-thermal-camera/' | relative_url }}" class="hover:text-themeAccent">IRCA Thermal Camera →</a></h4>
-                        <span class="text-[10px] font-mono bg-themeAccent/10 text-themeAccent border border-themeAccent/20 px-2 py-0.5 uppercase">Personal Hardware</span>
+                        <h4 class="font-bold text-themeText text-base"><a href="{{ '/projects/irca-thermal-camera/' | relative_url }}" class="hover:text-themeAccent">IRCA Thermal Camera →</a></h4>
+                        <span class="text-[10px] font-mono bg-themeAccent/10 text-themeAccent border border-themeAccent/20 px-1.5 py-0.5 uppercase">Hardware</span>
                     </div>
-                    <p class="text-sm text-themeMuted mt-1">AA-powered thermal camera for PCB testing with local storage, USB, wireless access, and live 3D/schematic inspection.</p>
+                    <p class="text-xs text-themeMuted mt-1 leading-relaxed">AA-powered thermal camera for PCB debugging with local storage, USB, wireless access, and live 3D inspection.</p>
                 </article>
 
-                <article id="project-pcb-heater" class="doc-container p-4 border-l-4 border-l-themeAccent">
+                <article id="project-pcb-heater" class="doc-container p-3.5 border-l-4 border-l-themeAccent">
                     <div class="flex justify-between items-start mb-1">
-                        <h4 class="font-bold text-themeText text-lg">Precision PCB Heater</h4>
-                        <span class="text-[10px] font-mono bg-themeAccent/10 text-themeAccent border border-themeAccent/20 px-2 py-0.5 uppercase">Completed · Closed Source</span>
+                        <h4 class="font-bold text-themeText text-base">Precision PCB Heater</h4>
+                        <span class="text-[10px] font-mono bg-themeAccent/10 text-themeAccent border border-themeAccent/20 px-1.5 py-0.5 uppercase">Closed Source</span>
                     </div>
-                    <p class="text-sm text-themeMuted mt-1">Controlled PCB heater stage with thermistor feedback and PWM power regulation for repeatable bench thermal environments.</p>
+                    <p class="text-xs text-themeMuted mt-1 leading-relaxed">Controlled PCB thermal stage with thermistor closed-loop feedback and PWM power regulation.</p>
                 </article>
 
-                <article id="project-portable-power" class="doc-container p-4 border-l-4 border-l-themeAccent">
+                <article id="project-portable-power" class="doc-container p-3.5 border-l-4 border-l-themeAccent">
                     <div class="flex justify-between items-start mb-1">
-                        <h4 class="font-bold text-themeText text-lg"><a href="{{ '/projects/portable-power-supply/' | relative_url }}" class="hover:text-themeAccent">Portable Power Supply →</a></h4>
-                        <span class="text-[10px] font-mono bg-themeAccent/10 text-themeAccent border border-themeAccent/20 px-2 py-0.5 uppercase">Personal Hardware · R&amp;D</span>
+                        <h4 class="font-bold text-themeText text-base"><a href="{{ '/projects/portable-power-supply/' | relative_url }}" class="hover:text-themeAccent">Portable Power Supply →</a></h4>
+                        <span class="text-[10px] font-mono bg-themeAccent/10 text-themeAccent border border-themeAccent/20 px-1.5 py-0.5 uppercase">R&amp;D</span>
                     </div>
-                    <p class="text-sm text-themeMuted mt-1">Portable bench power supply with integrated battery management, compact converters, and inline electrical protection.</p>
+                    <p class="text-xs text-themeMuted mt-1 leading-relaxed">Compact portable bench supply with BMS, DC-DC converters, and inline electrical protection.</p>
                 </article>
 
-                <article id="project-dacard-basic" class="doc-container p-4 border-l-4 border-l-themeAccent">
+                <article id="project-dacard-basic" class="doc-container p-3.5 border-l-4 border-l-themeAccent">
                     <div class="flex justify-between items-start mb-1">
-                        <h4 class="font-bold text-themeText text-lg"><a href="{{ '/projects/dacard-basic/' | relative_url }}" class="hover:text-themeAccent">DACard-Basic DAQ Prototype →</a></h4>
-                        <span class="text-[10px] font-mono bg-themeAccent/10 text-themeAccent border border-themeAccent/20 px-2 py-0.5 uppercase">Open Hardware</span>
+                        <h4 class="font-bold text-themeText text-base"><a href="{{ '/projects/dacard-basic/' | relative_url }}" class="hover:text-themeAccent">DACard-Basic DAQ →</a></h4>
+                        <span class="text-[10px] font-mono bg-themeAccent/10 text-themeAccent border border-themeAccent/20 px-1.5 py-0.5 uppercase">Open Hardware</span>
                     </div>
-                    <p class="text-sm text-themeMuted mt-1">STM32-based data-acquisition prototype with analog inputs, sensing, GPIO, and PWM interfaces. <a href="https://github.com/wayri/DACard-Basic" target="_blank" rel="noopener" class="text-themeAccent hover:underline">GitHub repo ↗</a></p>
+                    <p class="text-xs text-themeMuted mt-1 leading-relaxed">STM32 data-acquisition prototype with analog inputs, sensing, GPIO, and PWM. <a href="https://github.com/wayri/DACard-Basic" target="_blank" rel="noopener" class="text-themeAccent hover:underline">GitHub ↗</a></p>
                 </article>
 
-                <div class="doc-container p-4 border-l-4 border-l-themeAccent">
-                    <img src="/assets/images/projects/power-logger.jpg" alt="Power Logger" class="w-full h-48 object-cover rounded border border-themeBorder mb-4" onerror="this.style.display='none'">
+                <article class="doc-container p-3.5 border-l-4 border-l-themeAccent">
                     <div class="flex justify-between items-start mb-1">
-                        <h4 class="font-bold text-themeText text-lg">Power Logger</h4>
-                        <span class="text-[10px] font-mono bg-themeAccent/10 text-themeAccent border border-themeAccent/20 px-2 py-0.5 uppercase">Software / Hardware</span>
+                        <h4 class="font-bold text-themeText text-base">10-Channel Power Logger</h4>
+                        <span class="text-[10px] font-mono bg-themeAccent/10 text-themeAccent border border-themeAccent/20 px-1.5 py-0.5 uppercase">Hardware / SW</span>
                     </div>
-                    <p class="text-sm text-themeMuted mt-1">Ten-channel bidirectional DC power logger rated to 100 V, with an analog front end and STM32 USB interface. The project includes firmware, calibration, and a desktop app for plotting and comparing channels.</p>
-                </div>
+                    <p class="text-xs text-themeMuted mt-1 leading-relaxed">Bidirectional 100 V DC logger with STM32 USB interface, firmware, calibration, and desktop plotting app.</p>
+                </article>
 
-                <a href="https://github.com/wayri/3-Phase-inverter-board" target="_blank" class="doc-container p-4 block hover:border-themeAccent transition-all duration-300 border-l-4 border-l-themeAccent group hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(var(--accent-color-rgb),0.15)] relative overflow-hidden bg-themeAccent/5">
-                    <i class="fa-brands fa-github absolute -bottom-10 -right-10 text-[12rem] text-themeAccent opacity-10 group-hover:opacity-30 transition-all duration-700 group-hover:-rotate-90 group-hover:scale-150 pointer-events-none"></i>
-                    <div class="relative z-10">
-                        <div class="overflow-hidden rounded border border-themeBorder mb-4 relative">
-                            <img src="/assets/images/projects/3-phase-grid-tied-inverter.jpg" alt="Three-phase inverter PCB" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-700" onerror="this.parentElement.style.display='none'">
-                        </div>
-                        <div class="flex justify-between items-start mb-1">
-                            <h4 class="font-bold text-themeText text-lg group-hover:text-themeAccent transition-colors">500 W Three-Phase Inverter Board<i class="fa-brands fa-github text-sm ml-2 text-themeAccent animate-[spin_4s_linear_infinite]"></i></h4>
-                            <span class="text-[10px] font-mono bg-themeAccent/10 text-themeAccent border border-themeAccent/20 px-2 py-0.5 uppercase">Open Hardware</span>
-                        </div>
-                        <p class="text-sm text-themeMuted mt-1">Three-phase inverter PCB tested at 500 W continuous power, with on-board output-filter and DC-link capacitor options.</p>
+                <a href="https://github.com/wayri/3-Phase-inverter-board" target="_blank" rel="noopener" class="doc-container p-3.5 block hover:border-themeAccent transition-colors border-l-4 border-l-themeAccent bg-themeAccent/5">
+                    <div class="flex justify-between items-start mb-1">
+                        <h4 class="font-bold text-themeText text-base hover:text-themeAccent">500 W 3-Phase Inverter ↗</h4>
+                        <span class="text-[10px] font-mono bg-themeAccent/10 text-themeAccent border border-themeAccent/20 px-1.5 py-0.5 uppercase">Open Hardware</span>
                     </div>
+                    <p class="text-xs text-themeMuted mt-1 leading-relaxed">Three-phase inverter PCB tested at 500 W continuous with output-filter and DC-link capacitor options.</p>
                 </a>
             </div>
 
             <!-- CAREER / PORTFOLIO REFERENCE ONLY SECTION (IP BOUNDARY) -->
-            <h3 class="text-xl font-bold mb-2 text-themeText">Aerospace, EGSE &amp; industrial systems <span class="text-xs font-mono font-normal text-themeMuted uppercase ml-2">Career / Portfolio Reference Only</span></h3>
-            <p class="text-xs text-themeMuted mb-4">High-level professional engineering write-ups for portfolio reference only. Not for sale, licensing, or commercial redistribution.</p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-                <div class="doc-container p-4 border-l-4 border-l-themeBorder">
-                    <img src="/assets/images/projects/satellite-eps-egse.jpg" alt="Satellite EPS & EGSE" class="w-full h-48 object-cover rounded border border-themeBorder mb-4" onerror="this.style.display='none'">
-                    <div class="flex justify-between items-start mb-1">
-                        <h4 class="font-bold text-themeText text-lg">Satellite EPS &amp; EGSE</h4>
-                        <span class="text-[10px] font-mono bg-themeMuted/20 text-themeMuted border border-themeBorder/30 px-2 py-0.5 uppercase">Career / Portfolio Reference Only</span>
-                    </div>
-                    <div class="mt-3 space-y-4">
-                        <p class="text-sm text-themeText leading-relaxed">
-                            Satellite power systems and the ground equipment built to test and support them.
-                        </p>
-                        <div class="grid grid-cols-1 gap-3 bg-themeContainer border border-themeBorder p-3 rounded-sm shadow-inner">
-                            <div class="flex items-start gap-3">
-                                <div class="bg-themeAccent/10 p-1.5 rounded-sm border border-themeAccent/30 text-themeAccent flex-shrink-0 mt-0.5"><i class="fa-solid fa-satellite text-xs"></i></div>
-                                <div>
-                                    <span class="block text-xs font-bold text-themeText uppercase tracking-wider mb-0.5">Flight Hardware</span>
-                                    <span class="text-xs text-themeMuted block">Worked on internal components, EPS architecture, and power systems.</span>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-3">
-                                <div class="bg-themeAccent/10 p-1.5 rounded-sm border border-themeAccent/30 text-themeAccent flex-shrink-0 mt-0.5"><i class="fa-solid fa-laptop-code text-xs"></i></div>
-                                <div>
-                                    <span class="block text-xs font-bold text-themeText uppercase tracking-wider mb-0.5">EGSE &amp; Instrumentation</span>
-                                    <span class="text-xs text-themeMuted block">Developed multi-channel power loggers, inline protection devices, and simulator setups.</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <h3 class="text-xl font-bold mb-1.5 text-themeText">Aerospace, EGSE &amp; industrial systems <span class="text-xs font-mono font-normal text-themeMuted uppercase ml-2">Career / Portfolio Reference Only</span></h3>
+            <p class="text-xs text-themeMuted mb-4">High-level professional engineering write-ups for portfolio reference only. Not for sale or licensing.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                <div class="doc-container p-3.5 border-l-4 border-l-themeBorder">
+                    <h4 class="font-bold text-themeText text-base mb-1">Satellite EPS &amp; EGSE</h4>
+                    <p class="text-xs text-themeMuted leading-relaxed">LEO satellite power architecture, flight hardware, solar string simulators, and inline protection EGSE.</p>
                 </div>
-
-                <div class="doc-container p-4 border-l-4 border-l-themeBorder">
-                    <img src="/assets/images/projects/power-conversion-suite.jpg" alt="Power conversion hardware" class="w-full h-48 object-cover rounded border border-themeBorder mb-4" onerror="this.style.display='none'">
-                    <div class="flex justify-between items-start mb-1">
-                        <h4 class="font-bold text-themeText text-lg">Power Conversion</h4>
-                        <span class="text-[10px] font-mono bg-themeMuted/20 text-themeMuted border border-themeBorder/30 px-2 py-0.5 uppercase">Career / Portfolio Reference Only</span>
-                    </div>
-                    <p class="text-sm text-themeMuted mt-1">Built a 100W linear power supply, a 100W two-quadrant power supply, and a 150W electronic load. Also worked on 10kW+ grid-integrated PV inverters and motor controllers.</p>
+                <div class="doc-container p-3.5 border-l-4 border-l-themeBorder">
+                    <h4 class="font-bold text-themeText text-base mb-1">Power Conversion</h4>
+                    <p class="text-xs text-themeMuted leading-relaxed">100 W linear &amp; 2-quadrant supplies, 150 W e-load, and 10 kW+ grid-tied PV inverters &amp; motor drives.</p>
                 </div>
-
-                <div class="doc-container p-4 border-l-4 border-l-themeBorder">
-                    <img src="/assets/images/projects/ground-energy-storage-bms.jpg" alt="Ground Energy Storage BMS" class="w-full h-48 object-cover rounded border border-themeBorder mb-4" onerror="this.style.display='none'">
-                    <div class="flex justify-between items-start mb-1">
-                        <h4 class="font-bold text-themeText text-lg">Ground Energy Storage BMS</h4>
-                        <span class="text-[10px] font-mono bg-themeMuted/20 text-themeMuted border border-themeBorder/30 px-2 py-0.5 uppercase">Career / Portfolio Reference Only</span>
-                    </div>
-                    <p class="text-sm text-themeMuted mt-1">Designed and deployed battery management systems (BMS) for ground energy storage.</p>
+                <div class="doc-container p-3.5 border-l-4 border-l-themeBorder">
+                    <h4 class="font-bold text-themeText text-base mb-1">Ground Energy BMS</h4>
+                    <p class="text-xs text-themeMuted leading-relaxed">Designed and deployed battery management systems for ground-based energy storage.</p>
                 </div>
-
-                <div class="doc-container p-4 border-l-4 border-l-themeBorder">
-                    <img src="/assets/images/projects/dfig-test-bench-hardware.jpg" alt="DFIG test bench hardware" class="w-full h-48 object-cover rounded border border-themeBorder mb-4" onerror="this.style.display='none'">
-                    <div class="flex justify-between items-start mb-1">
-                        <h4 class="font-bold text-themeText text-lg">DFIG Test Bench</h4>
-                        <span class="text-[10px] font-mono bg-themeMuted/20 text-themeMuted border border-themeBorder/30 px-2 py-0.5 uppercase">Career / Portfolio Reference Only</span>
-                    </div>
-                    <p class="text-sm text-themeMuted mt-1">Designed a Doubly Fed Induction Generator test bench through the PCB layout stage.</p>
+                <div class="doc-container p-3.5 border-l-4 border-l-themeBorder">
+                    <h4 class="font-bold text-themeText text-base mb-1">DFIG Test Bench</h4>
+                    <p class="text-xs text-themeMuted leading-relaxed">Doubly Fed Induction Generator research test bench designed through PCB layout.</p>
                 </div>
             </div>
 

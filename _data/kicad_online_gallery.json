@@ -1,6 +1,30 @@
 {
   "slides": [
     {
+      "image": "/assets/kicad-tour/rigid-flex.jpg",
+      "title": "3D rigid-flex fold & multi-ECAD inspector",
+      "description": "Preview 3D rigid-flex folds, cross-probe schematics and layouts, and run Fast DC Drop and Interference checks locally or on GitHub.",
+      "alt": "KiCad Online 3D rigid-flex PCB fold preview in dark workspace.",
+      "width": 1280,
+      "height": 720,
+      "source": "https://github.com/wayri/KiCad-Online/releases/latest",
+      "group": "latest",
+      "capture_version": "0.68.58",
+      "capture_context": "Dec 2026 capture · rigid-flex 3D fold"
+    },
+    {
+      "image": "/assets/kicad-tour/visual-diff.jpg",
+      "title": "Side-by-side visual Git diff & BoM compare",
+      "description": "Compare schematic, PCB, and BoM revisions side by side or with a slider to inspect placement and copper deltas.",
+      "alt": "KiCad Online visual Git diff comparing two PCB revisions.",
+      "width": 1280,
+      "height": 720,
+      "source": "https://github.com/wayri/KiCad-Online/releases/latest",
+      "group": "review",
+      "capture_version": "0.68.58",
+      "capture_context": "Dec 2026 capture · visual diff"
+    },
+    {
       "image": "/assets/images/projects/kicad-online/release-2026-11-30/pcb-neutral-dark.jpg",
       "title": "WebGL2 PCB viewer & O(1) project explorer",
       "description": "Neutral-graphite & mineral-sage dark workspace with 60–120 FPS WebGL2 pan/zoom, monochrome stroke icons, and sub-ms to 5 ms cross-selection.",
