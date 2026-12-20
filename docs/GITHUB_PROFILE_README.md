@@ -21,7 +21,7 @@
 ### 3. Bench Test Hardware
 
 - **[IRCA Thermal Camera](https://wayri.github.io/projects/irca-thermal-camera/)** — AA-powered handheld thermal camera for PCB hotspot debugging with interactive 3D/schematic/Fast PI browser inspection.
-- **[Precision PCB Heater](https://wayri.github.io/projects/precision-pcb-heater/)** — Controlled PCB thermal test stage with thermistor closed-loop feedback and PWM power regulation.
+- **Precision PCB Heater** — Controlled PCB thermal test stage with thermistor closed-loop feedback and PWM power regulation.
 - **[Portable Power Supply](https://wayri.github.io/projects/portable-power-supply/)** — Compact portable bench supply with integrated BMS, DC-DC conversion, and inline electrical protection *(Active R&D)*.
 - **[DACard-Basic](https://github.com/wayri/DACard-Basic)** — Open-hardware STM32 data-acquisition and HIL interface prototype with analog inputs, sensing, GPIO, and PWM channels. · [Project Page](https://wayri.github.io/projects/dacard-basic/)
 - **[500 W Three-Phase Inverter Board](https://github.com/wayri/3-Phase-inverter-board)** — Open-hardware 500 W continuous three-phase power stage PCB.

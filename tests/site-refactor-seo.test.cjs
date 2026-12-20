@@ -41,10 +41,10 @@ test('KiCad Online and KiCad WebView are both consistently MPL-2.0 and non-comme
 test('dedicated static hardware project pages exist with Product JSON-LD, viewer embeds, and clean IP boundaries', () => {
     const slugs = [
         'irca-thermal-camera',
-        'precision-pcb-heater',
         'portable-power-supply',
         'dacard-basic'
     ];
+    assert.ok(!fs.existsSync(path.join(root, 'projects/precision-pcb-heater/index.html')), 'closed-source precision-pcb-heater should not have a standalone page');
     for (const slug of slugs) {
         const html = read(`projects/${slug}/index.html`);
         assert.match(html, new RegExp(`permalink:\\s*/projects/${slug}/`));
