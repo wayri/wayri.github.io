@@ -80,6 +80,16 @@
     "url": "/spike/",
     "slides": [
       {
+        "image": "/assets/images/projects/spike-studio-workspace.png",
+        "title": "SPIKES Studio split schematic & transient plots",
+        "description": "Probe circuit nodes with live readouts and compare multi-run transient waveforms in one dark workbench.",
+        "alt": "SPIKES Studio dark workbench showing schematic probes and multi-run transient waveforms.",
+        "width": 1280,
+        "height": 800,
+        "context": "SPIKES Studio · Dec 2026",
+        "source": "https://github.com/wayri/SPIKE"
+      },
+      {
         "image": "/assets/images/projects/release-showcase-2026-12-04/spike-marble-assembly.png",
         "title": "Inspect Marble in the assembly workspace",
         "description": "Review the imported board in 3D alongside the project tree and study controls.",
