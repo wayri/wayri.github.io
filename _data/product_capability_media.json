@@ -4,54 +4,74 @@
     "url": "/wayricad/",
     "slides": [
       {
-        "image": "/assets/images/projects/capabilities-2026-11-19/wayricad-series-console.png",
-        "title": "Trace the source-to-load path",
-        "description": "Review an explicit series circuit beside its copper voltage-drop field, source/sink markers and retained console evidence.",
-        "alt": "Trace the source-to-load path — Review an explicit series circuit beside its copper voltage-drop field, source/sink markers and retained console evidence.",
-        "width": 1180,
-        "height": 800,
-        "context": "Documentation capture shipped with 4.8.6; example solve, convergence unverified",
-        "source": "https://github.com/wayri/WayriCAD/blob/v4.8.6/quick_pi_plugin/README.md"
+        "image": "/assets/images/projects/wc-unified-3d-transient.png",
+        "title": "Unified 3D & transient playback",
+        "description": "Iso-contours, beveled parts, AirSlice plume and live sparkline scrubbing in one dark HUD.",
+        "alt": "WayriCAD unified dark 3D transient thermal viewer with iso-contours, AirSlice plume and sparkline scrubber.",
+        "width": 1360,
+        "height": 820,
+        "context": "Unified 3D field & transient viewer · Dec 2026",
+        "source": "https://github.com/wayri/WayriCAD/tree/feat/unified-3d-hud-preset-ui"
+      },
+      {
+        "image": "/assets/images/projects/wayricad-550-air.png",
+        "title": "Enclosure airflow (AirSlice)",
+        "description": "Sealed-air convection (0.362 W), radiation (0.638 W) and vertical plume on a 2 mm grid.",
+        "alt": "QuickTherm Enclosure 3D view with vertical AirSlice thermal plume at 52.9 °C peak.",
+        "width": 1280,
+        "height": 860,
+        "context": "QuickTherm Enclosure · Dec 2026",
+        "source": "https://wayri.github.io/wayricad/quicktherm/#enclosure"
+      },
+      {
+        "image": "/assets/images/projects/wayricad-550-contact.png",
+        "title": "Vacuum chassis contacts",
+        "description": "Conduction through two chassis mounts (0.626 W) plus radiation (0.374 W).",
+        "alt": "QuickTherm Enclosure vacuum cooling through two chassis contacts at 48.5 °C peak.",
+        "width": 1280,
+        "height": 860,
+        "context": "QuickTherm Enclosure · vacuum mode",
+        "source": "https://wayri.github.io/wayricad/quicktherm/#enclosure"
+      },
+      {
+        "image": "/assets/images/projects/wayricad-5.4.0-therm-5.png",
+        "title": "3D exterior FEM temperature",
+        "description": "Orbit and pin surface temperatures (29.4–62.1 °C) with depth exaggeration.",
+        "alt": "QuickTherm 3D exterior FEM temperature mesh with pinned probe at 36.906 °C.",
+        "width": 1984,
+        "height": 1149,
+        "context": "QuickTherm 5.4.0 · Marble study",
+        "source": "https://wayri.github.io/wayricad/quicktherm/"
+      },
+      {
+        "image": "/assets/images/projects/wayricad-5.4.0-pi-4.png",
+        "title": "Quick PI 3D voltage drop",
+        "description": "Inspect DC drop across a copper path and via (0.99935–1 V, 3× depth).",
+        "alt": "Quick PI 3D voltage drop across copper path and via.",
+        "width": 1984,
+        "height": 1149,
+        "context": "Quick PI 5.4.0 · Marble VCCADC",
+        "source": "https://wayri.github.io/wayricad/quick-pi/"
+      },
+      {
+        "image": "/assets/images/projects/wayricad-5.4.0-mag-4-studio.png",
+        "title": "Quick Magnetics 3D stack",
+        "description": "200 W 5:4 forward transformer windings with Quick PI DC resistance breakdown.",
+        "alt": "Quick Magnetics exploded 3D forward transformer winding stack.",
+        "width": 2280,
+        "height": 1580,
+        "context": "Quick Magnetics 5.4.0 · detached coupon",
+        "source": "https://github.com/wayri/WayriCAD/blob/develop/planar_magnetics_plugin/ReadMe.md"
       },
       {
         "image": "/assets/images/projects/release-showcase-2026-12-04/wayricad-portable-3d.png",
-        "title": "Inspect a board in an offline 3D review",
-        "description": "An exported HTML viewer groups saved parts, the 3D scene and selection properties in one window.",
-        "alt": "WayriCAD Portable Web Export viewing a 3D PCB with GND selected and its properties visible.",
+        "title": "Offline 3D KiCad WebView",
+        "description": "Single-file HTML export with exploded 3D layers, GND highlight and BoM tracking.",
+        "alt": "WayriCAD Portable Web Export viewing a 3D PCB with GND selected.",
         "width": 1280,
         "height": 800,
-        "context": "Portable Web Export documentation shipped with 5.1.0",
+        "context": "Portable Web Export · offline review",
         "source": "https://github.com/wayri/WayriCAD/blob/v5.1.0/portable_web_export_plugin/README.md"
-      },
-      {
-        "image": "/assets/images/projects/release-showcase-2026-12-04/wayricad-portable-pcb.png",
-        "title": "Follow a net through saved copper",
-        "description": "Switch the same portable review to PCB layout and inspect the saved connections and properties.",
-        "alt": "WayriCAD Portable Web Export PCB layout with a selected ground net and its properties dock.",
-        "width": 1280,
-        "height": 800,
-        "context": "Portable Web Export documentation shipped with 5.1.0",
-        "source": "https://github.com/wayri/WayriCAD/blob/v5.1.0/portable_web_export_plugin/README.md"
-      },
-      {
-        "image": "/assets/images/projects/capabilities-2026-11-19/wayricad-power-path.png",
-        "title": "Look inside a power rail",
-        "description": "Inspect the Marble board’s saved inner-layer copper, mesh and voltage-drop gradient under a declared 1 V / 1 A example.",
-        "alt": "Look inside a power rail — Inspect the Marble board’s saved inner-layer copper, mesh and voltage-drop gradient under a declared 1 V / 1 A example.",
-        "width": 2360,
-        "height": 1600,
-        "context": "Documentation capture shipped with 4.8.6; not a new 4.8.6 validation run",
-        "source": "https://github.com/wayri/WayriCAD/blob/v4.8.6/docs/images/SHOWCASE_SOURCES.md"
-      },
-      {
-        "image": "/assets/images/projects/wayricad-quick-pi.png",
-        "title": "Saved copper, explicit terminals",
-        "description": "The existing native Quick PI view shows extracted public Marble copper with source and load controls.",
-        "context": "Earlier showcase capture retained for geometry context; no solved field",
-        "source": "https://github.com/wayri/WayriCAD/blob/v4.8.6/docs/images/SHOWCASE_SOURCES.md",
-        "alt": "Saved copper, explicit terminals — The existing native Quick PI view shows extracted public Marble copper with source and load controls.",
-        "width": 1344,
-        "height": 821
       }
     ]
   },
@@ -60,23 +80,13 @@
     "url": "/spike/",
     "slides": [
       {
-        "image": "/assets/images/projects/capabilities-2026-11-19/spike-pi-geometry.jpg",
-        "title": "Start a PI study from the board",
-        "description": "Choose the imported copper domain and an analysis path while keeping the PCB assembly in view.",
-        "alt": "Start a PI study from the board — Choose the imported copper domain and an analysis path while keeping the PCB assembly in view.",
-        "width": 1707,
-        "height": 960,
-        "context": "Development UI · 23 Oct 2026 · shipped in 0.4.3 docs; no solve",
-        "source": "https://github.com/wayri/SPIKE/blob/v0.4.3/app/public/help/guides-current/manifest.json"
-      },
-      {
         "image": "/assets/images/projects/release-showcase-2026-12-04/spike-marble-assembly.png",
         "title": "Inspect Marble in the assembly workspace",
         "description": "Review the imported board in 3D alongside the project tree and study controls.",
         "alt": "SPIKE workspace with a 3D view of the public Marble board and an analysis setup panel.",
         "width": 1440,
         "height": 920,
-        "context": "Source preview 0.4.3 documentation · geometry and setup",
+        "context": "Source preview 0.4.3 · geometry and setup",
         "source": "https://github.com/wayri/SPIKE/tree/v0.4.3/app/public/help"
       },
       {
@@ -86,8 +96,18 @@
         "alt": "SPIKE Marble board layout with individual layers and visibility controls at right.",
         "width": 1440,
         "height": 920,
-        "context": "Source preview 0.4.3 documentation · saved geometry",
+        "context": "Source preview 0.4.3 · saved geometry",
         "source": "https://github.com/wayri/SPIKE/tree/v0.4.3/app/public/help"
+      },
+      {
+        "image": "/assets/images/projects/capabilities-2026-11-19/spike-pi-geometry.jpg",
+        "title": "Start a PI study from the board",
+        "description": "Choose the imported copper domain and an analysis path while keeping the PCB assembly in view.",
+        "alt": "Start a PI study from the board — Choose the imported copper domain and an analysis path while keeping the PCB assembly in view.",
+        "width": 1707,
+        "height": 960,
+        "context": "Development UI · setup only",
+        "source": "https://github.com/wayri/SPIKE/blob/v0.4.3/app/public/help/guides-current/manifest.json"
       },
       {
         "image": "/assets/images/projects/capabilities-2026-11-19/spike-pi-terminals.jpg",
@@ -126,55 +146,55 @@
     "url": "/kicad-webview/",
     "slides": [
       {
-        "image": "/assets/images/benchmark-webview-summary.svg",
-        "title": "PCB Layout performance across four viewers",
-        "description": "36 trials on KERO, OLIMEX and Marble. On Marble, WebView reached Layout in 3.02 s and retained 82.5 MiB of JS heap. Its final redraw took 30 ms against the fastest 21 ms.",
-        "alt": "Median load, heap, peak browser RAM, wheel response, redraw and selection for WebView, KiCanvas, Huaqiu and Prism.",
-        "width": 1120,
-        "height": 650,
-        "context": "WebView 2.0.5 · measured renderer 2.0.4 · Chrome 159 · Intel Arc 140T",
-        "source": "https://wayri.github.io/kicad-webview/docs/performance/#layout-comparison"
+        "image": "/assets/images/projects/capabilities-2026-11-19/webview-photoreal.jpg",
+        "title": "Photoreal Fast, on a real board",
+        "description": "Inspect the public OLIMEX ESP32-P4 DevKit with supplied 3D models and studio materials.",
+        "alt": "Photoreal Fast render of the public OLIMEX ESP32-P4 DevKit in KiCad WebView.",
+        "width": 1425,
+        "height": 891,
+        "context": "WebView rendering preview",
+        "source": "https://wayri.github.io/assets/demos/photoreal-fast.html"
       },
       {
         "image": "/assets/images/projects/release-showcase-2026-12-04/webview-live-oscillator.jpg",
-        "title": "Watch a PCB take shape in the browser",
-        "description": "The recording follows a small relaxation oscillator as edits stream into the PCB, schematic and 3D views.",
+        "title": "Watch a PCB take shape live",
+        "description": "Edits stream into PCB, schematic and 3D views in the browser.",
         "alt": "KiCad WebView live preview showing a 10 mm relaxation oscillator board in 3D.",
         "width": 960,
         "height": 570,
-        "context": "Live-preview recording included in SDK 1.2.5 documentation",
+        "context": "Live-preview recording · SDK 1.2.5",
         "source": "https://github.com/wayri/kicad-webview/blob/v1.2.5/docs/images/agentic-relax-osc-demo.gif",
         "recording": "/assets/images/projects/release-showcase-2026-12-04/webview-live-oscillator.gif"
       },
       {
-        "image": "/assets/images/projects/capabilities-2026-11-19/webview-photoreal.jpg",
-        "title": "Photoreal Fast, on a real board",
-        "description": "Inspect the public OLIMEX ESP32-P4 DevKit with supplied component models and studio materials.",
-        "alt": "Photoreal Fast, on a real board — Inspect the public OLIMEX ESP32-P4 DevKit with supplied component models and studio materials.",
-        "width": 1425,
-        "height": 891,
-        "context": "Live site capture · 19 Nov 2026 · rendering preview",
-        "source": "https://wayri.github.io/assets/demos/photoreal-fast.html"
-      },
-      {
         "image": "/assets/images/projects/capabilities-2026-11-19/webview-expanded.jpg",
-        "title": "Separate the assembly and copper",
-        "description": "Expand components and saved copper layers to see the structure beneath them. Spacing is for inspection.",
-        "alt": "Separate the assembly and copper — Expand components and saved copper layers to see the structure beneath them. Spacing is for inspection.",
+        "title": "Separate assembly and copper",
+        "description": "Expand components and copper layers for display-only structural inspection.",
+        "alt": "Exploded PCB assembly and copper layers in KiCad WebView.",
         "width": 1265,
         "height": 712,
-        "context": "Live site capture · 19 Nov 2026 · display-only expansion",
+        "context": "Display-only layer expansion",
         "source": "https://wayri.github.io/assets/demos/photoreal-fast.html"
       },
       {
         "image": "/assets/images/projects/capabilities-2026-11-19/webview-linked-net.jpg",
         "title": "One selection across three views",
-        "description": "Follow VBAT across KERO’s schematic, PCB and 3D copper while each view keeps its own camera.",
-        "alt": "One selection across three views — Follow VBAT across KERO’s schematic, PCB and 3D copper while each view keeps its own camera.",
+        "description": "Follow VBAT across schematic, PCB and 3D copper with independent cameras.",
+        "alt": "Cross-probing VBAT across schematic, PCB and 3D views in KiCad WebView.",
         "width": 1425,
         "height": 891,
-        "context": "WebView 1.0.0 live demo · 19 Nov 2026 · labelled model stand-ins",
+        "context": "Linked multi-view inspection",
         "source": "https://wayri.github.io/assets/demos/kero-linked.html"
+      },
+      {
+        "image": "/assets/images/benchmark-webview-summary.svg",
+        "title": "PCB Layout performance benchmark",
+        "description": "36 trials on KERO, OLIMEX and Marble — 3.02 s load and 82.5 MiB JS heap on Marble.",
+        "alt": "Median load, heap, peak browser RAM, wheel response, redraw and selection for WebView, KiCanvas, Huaqiu and Prism.",
+        "width": 1120,
+        "height": 650,
+        "context": "WebView 2.0.5 · Chrome 159 · Intel Arc 140T",
+        "source": "https://wayri.github.io/kicad-webview/docs/performance/#layout-comparison"
       },
       {
         "image": "/assets/demos/irca/assembly-preview.png",

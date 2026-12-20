@@ -151,14 +151,21 @@
 @media(max-width:760px) { .lab-project-links a { min-height:44px; } }
 
 .lab-home .lab-main { padding-top:clamp(84px,7vw,110px); }
-.lab-home .lab-project, .lab-home .irca-demo, .lab-home .lab-after-hours { border-radius:14px; border:1px solid var(--border-color); box-shadow:none; }
+.lab-project-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+@media(max-width:1100px) { .lab-project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.lab-home .lab-project, .lab-home .irca-demo, .lab-home .lab-after-hours { border-radius:12px; border:1px solid var(--border-color); box-shadow:none; }
+.lab-project { transition:border-color .18s ease, transform .18s ease; }
+.lab-project:hover { border-color:var(--accent-color); transform:translateY(-2px); }
 .lab-home .lab-section-heading h2, .lab-home .lab-reach h2 { letter-spacing:-.04em; font-weight:600; }
-.lab-project .lab-project-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 14px; padding:18px 20px; }
-.lab-project .lab-project-heading h3 { order:-1; margin:0; font-size:1.45rem; }
-.lab-project .lab-project-heading .lab-eyebrow { margin:0; color:var(--muted-text); font:13px/1.5 system-ui,sans-serif; }
+.lab-project .lab-project-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px 10px; padding:12px 14px; }
+.lab-project .lab-project-heading h3 { order:-1; margin:0; font-size:1.12rem; }
+.lab-project .lab-project-heading .lab-eyebrow { margin:0; color:var(--muted-text); font:11.5px/1.4 system-ui,sans-serif; }
 .lab-project .lab-project-heading i { color:var(--accent-color); }
 .lab-project .lab-project-heading a:hover { color:var(--accent-color); }
-.lab-project .lab-project-body { padding:18px 20px; }
-.lab-home .lab-project-links { gap:4px 16px; font:500 14px/1.5 system-ui,sans-serif; }
+.lab-project .lab-project-body { padding:12px 14px; }
+.lab-project .lab-project-body>p:not(.lab-eyebrow):not(.lab-caption) { font-size:13px; line-height:1.5; margin:6px 0 8px; }
+.lab-project-media img { aspect-ratio:16 / 9; object-fit:cover; background:#0b131e; }
+.lab-home .lab-project-links { gap:2px 12px; padding-top:8px; font:500 12.5px/1.4 system-ui,sans-serif; }
+.lab-home .lab-project-links a { min-height:30px; }
 .lab-home .lab-reach #contact { border:0; padding:0; margin:12px 0 0; }
 .lab-home .lab-reach #contact > div { border:0; background:none; padding:0; }
