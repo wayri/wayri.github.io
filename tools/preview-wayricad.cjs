@@ -57,11 +57,14 @@ function preview() {
             const example = `<figure class="wc-tip"><figcaption><strong>${escape(feature.title)}</strong> ${escape(feature.tip)}</figcaption>
                 <a href="${asset}.webp" data-alt="${escape(feature.alt)}"${feature.animated ? ' data-motion="'+asset+'.gif"' : ''}><span>Open full image ↗</span></a>
                 ${feature.animated ? '<button hidden type="button">Play demo</button><noscript><a href="'+asset+'.gif">Open GIF</a></noscript>' : ''}</figure>`;
-            const search = [group.title, tool.name, feature.title, feature.tip, tool.description, review?.native, review?.adds].filter(Boolean).join(' ');
+            const search = [group.title, tool.name, feature.title, feature.tip, tool.description, review?.native, review?.adds, review ? 'planned for retirement kicad 11 conflict' : 'active'].filter(Boolean).join(' ');
             const details = review ? '<br><strong>Native KiCad workflow.</strong> ' +
                 escape(review.native) + ' <a href="' + escape(review.reference) + '">KiCad reference</a><br><strong>What this plugin adds.</strong> ' +
                 escape(review.adds) : '';
-            return `<div class="wayricad-tool" data-search="${escape(search)}"><dt><a href="https://github.com/wayri/WayriCAD/blob/develop/${tool.guide}"><img width="30" height="30" alt="" loading="lazy" src="${pathToFileURL(path.join(root,'assets/images/projects/wayricad-icons',tool.guide.split('/')[0]+'.png')).href}">${escape(tool.name)}</a></dt><dd><details><summary>${review?'Under consideration':feature.animated?'See demo':'See example'}</summary>${example}${escape(tool.description)}${details}</details></dd></div>`;
+            const statusBadge = review
+                ? '<span class="wc-status wc-status-retire">Planned for retirement · KiCad 11</span>'
+                : '<span class="wc-status wc-status-active">Active</span>';
+            return `<div class="wayricad-tool" data-search="${escape(search)}"><dt><a href="https://github.com/wayri/WayriCAD/blob/develop/${tool.guide}"><img width="30" height="30" alt="" loading="lazy" src="${pathToFileURL(path.join(root,'assets/images/projects/wayricad-icons',tool.guide.split('/')[0]+'.png')).href}">${escape(tool.name)}</a>${statusBadge}</dt><dd><details><summary>${review?'KiCad 11 conflict':feature.animated?'See demo':'See example'}</summary>${example}${escape(tool.description)}${details}</details></dd></div>`;
         }).join('');
         return `<section class="wayricad-tool-group" aria-labelledby="group-${group.id}"><h3 id="group-${group.id}">${escape(group.title)}</h3><dl>${cards}</dl></section>`;
     }).join('');

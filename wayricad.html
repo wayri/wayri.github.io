@@ -138,9 +138,9 @@ lang: en
                 <dl>{% for tool in group.tools %}
                   {% assign example_id = tool.guide | split: '_plugin/' | first %}
                   {% assign example_path = '/assets/images/projects/wayricad-tips/' | append: example_id | relative_url %}
-                  <div class="wayricad-tool" data-search="{{ group.title | append: ' ' | append: tool.name | append: ' ' | append: tool.feature.title | append: ' ' | append: tool.feature.tip | append: ' ' | append: tool.description | append: ' ' | append: tool.maintenance_review.native | append: ' ' | append: tool.maintenance_review.adds | escape }}">
-                    <dt><a href="https://github.com/wayri/WayriCAD/blob/develop/{{ tool.guide }}"><img width="30" height="30" alt="" loading="lazy" src="/assets/images/projects/wayricad-icons/{{ tool.guide | split: '/' | first }}.png">{{ tool.name | escape }}</a></dt>
-                    <dd><details><summary>{% if tool.maintenance_review %}Under consideration{% elsif tool.feature.animated %}See demo{% else %}See example{% endif %}</summary>
+                  <div class="wayricad-tool" data-search="{{ group.title | append: ' ' | append: tool.name | append: ' ' | append: tool.feature.title | append: ' ' | append: tool.feature.tip | append: ' ' | append: tool.description | append: ' ' | append: tool.maintenance_review.native | append: ' ' | append: tool.maintenance_review.adds | escape }}{% if tool.maintenance_review %} planned for retirement kicad 11 conflict{% else %} active{% endif %}">
+                    <dt><a href="https://github.com/wayri/WayriCAD/blob/develop/{{ tool.guide }}"><img width="30" height="30" alt="" loading="lazy" src="/assets/images/projects/wayricad-icons/{{ tool.guide | split: '/' | first }}.png">{{ tool.name | escape }}</a><span class="wc-status {% if tool.maintenance_review %}wc-status-retire{% else %}wc-status-active{% endif %}">{% if tool.maintenance_review %}Planned for retirement · KiCad 11{% else %}Active{% endif %}</span></dt>
+                    <dd><details><summary>{% if tool.maintenance_review %}KiCad 11 conflict{% elsif tool.feature.animated %}See demo{% else %}See example{% endif %}</summary>
                         <figure class="wc-tip">
                             <figcaption><strong>{{ tool.feature.title | escape }}</strong> {{ tool.feature.tip | escape }}{% if example_id == 'quick_emerge' %} <a href="/wayricad/antenna/">Open interactive antenna lab →</a>{% endif %}</figcaption>
                             <a href="{{ example_path }}.webp" data-alt="{{ tool.feature.alt | escape }}"{% if tool.feature.animated %} data-motion="{{ example_path }}.gif"{% endif %}><span>Open full image ↗</span></a>
@@ -155,7 +155,7 @@ lang: en
         <p id="plugin-empty" hidden>No matching tools. Try a broader task, or <a href="https://github.com/wayri/WayriCAD/issues">describe your workflow on GitHub</a>.</p>
         <noscript><p>The complete directory is visible without JavaScript. Use your browser’s Find command to search it.</p></noscript>
 
-        <details id="kicad-11-maintenance"><summary>KiCad 11 maintenance review</summary><p>All eight tools under consideration remain supported. Changes depend on verified workflow parity in stable KiCad 11, including automation and migration. <a href="https://github.com/wayri/WayriCAD/blob/develop/docs/KICAD11_FEATURE_PARITY.md">Review the checklist</a>.</p></details>
+        <details id="kicad-11-maintenance"><summary>KiCad 11 retirement plan (8 plugins)</summary><p>19 plugins are marked <strong>Active</strong>. Eight plugins are marked <strong>Planned for retirement · KiCad 11</strong> due to native feature conflict/overlap in KiCad 11; they remain supported until verified workflow parity in stable KiCad 11, including automation and migration. <a href="https://github.com/wayri/WayriCAD/blob/develop/docs/KICAD11_FEATURE_PARITY.md">Review the checklist</a>.</p></details>
     </section>
     <section class="wc-more" aria-labelledby="questions">
         <h2 id="questions">Guides &amp; questions</h2>
