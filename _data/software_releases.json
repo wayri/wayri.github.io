@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-19",
+  "checked_on": "2026-12-20",
   "wayricad": {
     "name": "WayriCAD",
     "version": "5.5.0",
@@ -32,28 +32,28 @@
   },
   "kicad_online": {
     "name": "KiCad Online",
-    "version": "0.68.58",
+    "version": "0.68.59",
     "android_preview": {
-      "version": "1.131",
-      "release": "0.68.58"
+      "version": "1.132",
+      "release": "0.68.59"
     },
     "channel": "GitHub release",
-    "released_on": "2026-12-19",
+    "released_on": "2026-12-20",
     "repo": "wayri/KiCad-Online",
-    "summary": "Auto 2W/3W Fast Interference Check with Kirschning & Jansen FEXT/NEXT and full mixed-copper RLCG extraction, Fast DC Drop segmental bottleneck mode (mΩ/mm and mV/mm), and multi-layer SGMII differential pair & hierarchical sheet fixes.",
+    "summary": "Complete multi-layer trace & differential pair metrics (delay, lane time skew, DC/trace/via resistance, via length), bracketed design bounds under range badges, improved Schematic/Layout/3D net cross-highlighting, and view-first universal search ranking.",
     "changes": [
-      "Fast Interference Check (SI): Auto-applies 2W (critical) and 3W (standard) spacing analysis with a manual Spacing Rule selector, upgraded Kirschning & Jansen (1984) modal permittivities, and full mixed-copper RLCG extraction across traces, zones, vias, and pads.",
-      "Fast DC Drop & Bottleneck Mode: Added segmental resistance and voltage-drop bottleneck heatmaps (mΩ/mm and mV/mm) in 2D and 3D contour views, smoother source/sink dragging across dense zones, and refined custom/through-hole pad handling.",
-      "Differential Pairs & Hierarchical Sheets: Fixed multi-layer SGMII and through-hole differential pair impedance calculation, root-sheet protocol detection via hierarchical sheet pins, and automatic subsheet net highlighting."
+      "Complete Trace & Differential Pair Metrics: Recovered end-to-end delay, lane time skew, DC route resistance, trace resistance, via resistance, and via length for multi-layer routed chains with vias, and displayed explicit design bounds in small brackets under every In range / Outside range badge.",
+      "Reliable Schematic, Layout & 3D Cross-Highlighting: Fixed PCB-to-schematic global/hierarchical net matching, prevented single-terminal UUID mismatches from blocking unique named net highlights, and fixed Layout ↔ 3D net matching.",
+      "View-First Universal Search & Fast SI/PI: Ranked universal search by active view first (Parts → Nets → Pins/Labels → Files) with quick view-jump buttons, alongside auto/manual 2W/3W Fast Interference Check, mixed-copper RLCG, and Fast DC Drop bottleneck mode."
     ],
-    "note": "Open-source under MPL-2.0. GitHub includes browser ZIPs for Chromium, Firefox and Safari, a VS Code VSIX, and an Android 1.131 preview APK. Store versions follow their own release schedules.",
-    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.68.58",
+    "note": "Open-source under MPL-2.0. GitHub includes browser ZIPs for Chromium, Firefox and Safari, a VS Code VSIX, and an Android 1.132 preview APK. Store versions follow their own release schedules.",
+    "guide": "https://github.com/wayri/KiCad-Online/releases/tag/v0.68.59",
     "distribution": {
-      "checked_on": "2026-12-19",
-      "github": "0.68.58 browser ZIPs, VS Code VSIX, Windows helper, and Android 1.131 preview APK",
-      "vscode": "0.68.58 VSIX available on GitHub. See the Marketplace listing for the store version.",
-      "chrome": "0.68.58 Chromium ZIP available on GitHub. See the store listing for the extension version.",
-      "firefox": "0.68.58 Firefox ZIP available on GitHub. See Mozilla Add-ons for the store version."
+      "checked_on": "2026-12-20",
+      "github": "0.68.59 browser ZIPs, VS Code VSIX, Windows helper, and Android 1.132 preview APK",
+      "vscode": "0.68.59 VSIX available on GitHub. See the Marketplace listing for the store version.",
+      "chrome": "0.68.59 Chromium ZIP available on GitHub. See the store listing for the extension version.",
+      "firefox": "0.68.59 Firefox ZIP and source companion available on GitHub. See Mozilla Add-ons for the store version."
     }
   },
   "webview": {
