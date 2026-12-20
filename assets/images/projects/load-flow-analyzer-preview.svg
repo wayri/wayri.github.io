@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#0b1220"/>
+  <rect x="24" y="24" width="1232" height="672" rx="12" fill="#111827" stroke="#263248" stroke-width="2"/>
+  <!-- Top bar -->
+  <rect x="24" y="24" width="1232" height="44" rx="12" fill="#162033"/>
+  <circle cx="52" cy="46" r="6" fill="#ef4444"/>
+  <circle cx="72" cy="46" r="6" fill="#f59e0b"/>
+  <circle cx="92" cy="46" r="6" fill="#22c55e"/>
+  <text x="120" y="51" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#cbd5e1">load_flow --buses examples/three_bus/buses.csv --branches examples/three_bus/branches.csv --method nr</text>
+
+  <!-- Left panel: Real solver output -->
+  <rect x="44" y="88" width="600" height="588" rx="8" fill="#0d1526" stroke="#1f2d45"/>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#e2e8f0">
+    <text x="66" y="124" fill="#dfbf48" font-weight="bold">LOAD FLOW NETWORK · CONVERGED</text>
+    <text x="66" y="156" fill="#94a3b8" font-size="14">Method: Newton-Raphson (nr)  |  Iterations: 3</text>
+    <text x="66" y="178" fill="#94a3b8" font-size="14">Max mismatch: 8.96044e-10 pu</text>
+
+    <text x="66" y="224" fill="#38bdf8" font-size="14" font-weight="bold">TOPOLOGY (3-BUS EXAMPLE)</text>
+    <text x="66" y="254" font-size="14">[1]----{L12}----[2]  Z=0.02+j0.06  B=0.030 pu</text>
+    <text x="66" y="280" font-size="14">[1]----{L13}----[3]  Z=0.08+j0.24  B=0.025 pu</text>
+    <text x="66" y="306" font-size="14">[2]----{L23}----[3]  Z=0.06+j0.18  B=0.020 pu</text>
+
+    <text x="66" y="356" fill="#38bdf8" font-size="14" font-weight="bold">SOLVED BUSES (NET INJECTIONS)</text>
+    <text x="66" y="388" font-size="14" fill="#4ade80">[1] SLACK  V=1.0400 pu /  0.000 deg</text>
+    <text x="96" y="410" font-size="13" fill="#94a3b8">P = +0.3231 pu   Q = +0.5098 pu</text>
+    <text x="66" y="446" font-size="14" fill="#60a5fa">[2] PV     V=1.0200 pu / +0.342 deg</text>
+    <text x="96" y="468" font-size="13" fill="#94a3b8">P = +0.4000 pu   Q = -0.2176 pu</text>
+    <text x="66" y="504" font-size="14" fill="#facc15">[3] PQ     V=0.9724 pu / -3.386 deg</text>
+    <text x="96" y="526" font-size="13" fill="#94a3b8">P = -0.7000 pu   Q = -0.3000 pu</text>
+
+    <text x="66" y="582" fill="#94a3b8" font-size="13">Exports: buses.csv · branches.csv · summary.csv</text>
+    <text x="66" y="604" fill="#94a3b8" font-size="13">         convergence.svg · voltage.svg · angles.svg</text>
+    <text x="66" y="646" fill="#64748b" font-size="13">C++17 · Zero third-party dependencies · CMake / ctest</text>
+  </g>
+
+  <!-- Right panel: Native convergence & bus voltage SVG plots -->
+  <rect x="664" y="88" width="572" height="284" rx="8" fill="#0d1526" stroke="#1f2d45"/>
+  <text x="688" y="122" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#f1f5f9">Power mismatch convergence (pu)</text>
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="720" y1="150" x2="1200" y2="150"/>
+    <line x1="720" y1="205" x2="1200" y2="205"/>
+    <line x1="720" y1="260" x2="1200" y2="260"/>
+    <line x1="720" y1="315" x2="1200" y2="315"/>
+  </g>
+  <g font-family="ui-monospace, monospace" font-size="12" fill="#94a3b8">
+    <text x="676" y="154">0.68</text>
+    <text x="676" y="209">0.45</text>
+    <text x="676" y="264">0.23</text>
+    <text x="684" y="319">0.0</text>
+    <text x="760" y="346">Iter 0</text>
+    <text x="895" y="346">Iter 1</text>
+    <text x="1030" y="346">Iter 2</text>
+    <text x="1155" y="346">Iter 3</text>
+  </g>
+  <polyline fill="none" stroke="#38bdf8" stroke-width="3.5" points="780,162 915,307 1050,315 1175,315"/>
+  <circle cx="780" cy="162" r="5.5" fill="#38bdf8"/>
+  <circle cx="915" cy="307" r="5.5" fill="#38bdf8"/>
+  <circle cx="1050" cy="315" r="5.5" fill="#38bdf8"/>
+  <circle cx="1175" cy="315" r="5.5" fill="#4ade80"/>
+
+  <!-- Bottom right: Bus voltage magnitude -->
+  <rect x="664" y="392" width="572" height="284" rx="8" fill="#0d1526" stroke="#1f2d45"/>
+  <text x="688" y="426" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#f1f5f9">Bus voltage magnitude (pu)</text>
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="720" y1="454" x2="1200" y2="454"/>
+    <line x1="720" y1="509" x2="1200" y2="509"/>
+    <line x1="720" y1="564" x2="1200" y2="564"/>
+    <line x1="720" y1="619" x2="1200" y2="619"/>
+  </g>
+  <g font-family="ui-monospace, monospace" font-size="12" fill="#94a3b8">
+    <text x="676" y="458">1.05</text>
+    <text x="676" y="513">1.00</text>
+    <text x="676" y="568">0.95</text>
+    <text x="676" y="623">0.90</text>
+    <text x="790" y="650">Bus 1 (SLACK)</text>
+    <text x="950" y="650">Bus 2 (PV)</text>
+    <text x="1100" y="650">Bus 3 (PQ)</text>
+  </g>
+  <polyline fill="none" stroke="#dfbf48" stroke-width="3.5" points="830,465 985,487 1135,540"/>
+  <circle cx="830" cy="465" r="6" fill="#4ade80"/>
+  <circle cx="985" cy="487" r="6" fill="#60a5fa"/>
+  <circle cx="1135" cy="540" r="6" fill="#facc15"/>
+  <g font-family="ui-monospace, monospace" font-size="13" fill="#e2e8f0">
+    <text x="808" y="451">1.040 pu</text>
+    <text x="962" y="473">1.020 pu</text>
+    <text x="1108" y="526">0.972 pu</text>
+  </g>
+</svg>

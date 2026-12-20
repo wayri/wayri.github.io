@@ -2,7 +2,7 @@
 layout: default
 title: "Load Flow Analyzer | Portable C++17 AC Power-Flow Solver — Wayri"
 description: "Portable, zero-dependency C++17 console application for balanced steady-state AC load-flow studies using damped Newton-Raphson and Gauss-Seidel with CSV I/O, ASCII networks, and standalone SVG plots."
-image: /assets/images/projects/wayricad-quick-pi.png
+image: /assets/images/projects/load-flow-analyzer-preview.svg
 permalink: /projects/load-flow-analyzer/
 ---
 <script type="application/ld+json">
@@ -17,7 +17,7 @@ permalink: /projects/load-flow-analyzer/
       "description": "Portable, zero-dependency C++17 console application for balanced steady-state AC load-flow studies using damped Newton-Raphson and Gauss-Seidel with CSV I/O, ASCII networks, and standalone SVG plots.",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Windows, Linux, macOS",
-      "image": "https://wayri.github.io/assets/images/projects/wayricad-quick-pi.png",
+      "image": "https://wayri.github.io/assets/images/projects/load-flow-analyzer-preview.svg",
       "isAccessibleForFree": true,
       "offers": {
         "@type": "Offer",
@@ -72,6 +72,14 @@ permalink: /projects/load-flow-analyzer/
         <a href="{{ '/tools/' | relative_url }}" class="px-4 py-2 border border-themeBorder text-sm text-themeText hover:border-themeAccent">Wayri EE Tools ↗</a>
     </div>
 </header>
+
+<section class="mb-10" aria-labelledby="lfa-output-heading">
+    <h2 id="lfa-output-heading" class="text-xl font-bold text-themeText mb-3">Example 3-Bus Newton-Raphson Output</h2>
+    <figure class="doc-container p-3">
+        <img src="{{ '/assets/images/projects/load-flow-analyzer-preview.svg' | relative_url }}" alt="Load Flow Analyzer 3-bus Newton-Raphson solver output and SVG convergence plots" width="1280" height="720" loading="lazy" class="w-full h-auto rounded border border-themeBorder/30">
+        <figcaption class="text-xs text-themeMuted mt-2">Real solver output from <code>examples/three_bus</code> (3 iterations, max mismatch <code>8.96e-10 pu</code>).</figcaption>
+    </figure>
+</section>
 
 <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
     <div class="doc-container p-5 border-l-4 border-l-themeAccent">
