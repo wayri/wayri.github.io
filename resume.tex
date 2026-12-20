@@ -1,70 +1,81 @@
-\documentclass[11pt, a4paper]{article}
+\documentclass[10.5pt, a4paper]{article}
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
 \usepackage{geometry}
-\geometry{margin=0.68in}
+\geometry{left=0.62in, right=0.62in, top=0.58in, bottom=0.62in}
 \usepackage{enumitem}
 \usepackage{hyperref}
 \usepackage{titlesec}
 \usepackage{parskip}
 \usepackage{xcolor}
 \usepackage{tabularx}
+\usepackage{fancyhdr}
 
-% Colors
-\definecolor{primary}{HTML}{2B2B2B}
-\definecolor{accent}{HTML}{2563EB} % Modern blue accent
-\definecolor{muted}{HTML}{555555}
+% Palette
+\definecolor{primary}{HTML}{1F2937}
+\definecolor{accent}{HTML}{1D4ED8}
+\definecolor{muted}{HTML}{4B5563}
+\definecolor{rulegray}{HTML}{CBD5E1}
 
 \hypersetup{
     colorlinks=true,
     linkcolor=accent,
-    filecolor=accent,      
+    filecolor=accent,
     urlcolor=accent,
+    pdftitle={Yawar Badri - Senior Electrical Engineer Resume},
+    pdfauthor={Yawar Badri}
 }
 
-% Section formatting
-\titleformat{\section}{\large\bfseries\color{primary}}{}{0em}{}[\vspace{-0.6ex}\color{accent}\titlerule\vspace{0.6ex}]
-\titlespacing*{\section}{0pt}{1.5ex}{0.6ex}
+% Header & Footer
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\color{muted} Yawar Badri \textperiodcentered\ \href{https://wayri.github.io}{wayri.github.io} \textperiodcentered\ Page \thepage\ of 2}
 
-% Custom commands
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{primary}}{}{0em}{}[\vspace{-0.55ex}{\color{accent}\titlerule[0.8pt]}\vspace{0.45ex}]
+\titlespacing*{\section}{0pt}{1.35ex}{0.45ex}
+
+% Custom helpers
 \newcommand{\resumeItem}[1]{\item\small{#1}}
 \newcommand{\resumeSubheading}[4]{
-  \vspace{0.5ex}\item[]
+  \vspace{0.35ex}\item[]
     \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{\color{primary}#1} & \textbf{\color{primary}\small #2} \\
-      \textit{\color{muted}\small#3} & \textit{\color{muted}\small #4} \\
-    \end{tabular*}\vspace{-0.8ex}
+      \textit{\color{muted}\small #3} & \textit{\color{muted}\small #4} \\
+    \end{tabular*}\vspace{-0.85ex}
 }
 \newcommand{\projectItem}[2]{
     \item \textbf{\color{primary}#1:} \small{#2}
 }
 
 \begin{document}
-\pagestyle{plain}
-\renewcommand{\thepage}{\arabic{page}/2}
 
 % HEADER
 \begin{center}
-    {\LARGE \textbf{\color{primary}Yawar Badri}} \\
-    \vspace{0.25em}
-    {\normalsize \color{muted} Systems Engineering $|$ Hardware Architecture $|$ Power Electronics} \\
-    \vspace{0.25em}
-    \href{https://linkedin.com/in/yawar-badri}{linkedin.com/in/yawar-badri} $|$ 
-    \href{https://github.com/wayri}{github.com/wayri} $|$ 
-    \href{https://wayri.github.io}{wayri.github.io}
+    {\LARGE \textbf{\color{primary}Yawar Badri}} \\[0.25em]
+    {\normalsize \color{muted} Senior Electrical Engineer \textbar\ Hardware Architecture \textbar\ Power Electronics \& EDA Tools} \\[0.25em]
+    \small
+    \href{https://wayri.github.io}{wayri.github.io} \textbar\
+    \href{https://github.com/wayri}{github.com/wayri} \textbar\
+    \href{https://linkedin.com/in/yawar-badri}{linkedin.com/in/yawar-badri}
 \end{center}
 
-\vspace{0.2em}
+\vspace{-0.2em}
 
 % SUMMARY
 \section*{Professional Summary}
-\small{Electrical engineer and systems architect with experience in power electronics, embedded systems, hardware design, and engineering tools for space and terrestrial applications. Work spans system architecture, PCB design, firmware, verification, and commissioning, including satellite power systems, grid-connected converters, energy storage, and test equipment.}
+\small{Senior electrical engineer and hardware systems architect working across satellite electrical power systems (EPS), electrical ground support equipment (EGSE), power electronics, embedded systems, and open-source EDA software. Experienced in leading small R\&D teams from system architecture, schematic/PCB design, and firmware through thermal/electrical verification, manufacturing preparation, and commissioning.}
 
 % COMPETENCIES
 \section*{Core Competencies}
-\begin{itemize}[leftmargin=1.5em, rightmargin=0em, parsep=0pt, itemsep=2pt, topsep=0pt]
-    \item \textbf{Design \& analysis:} KiCad, Altium, Cadence, PCB layout, MATLAB/Simulink, LTspice, Qspice, FMECA, WCCA
-    \item \textbf{Firmware \& software:} C, C++, C\#, Python, JavaScript, STM32, ARM Cortex, embedded DSP
-    \item \textbf{Verification:} EGSE, hardware-in-the-loop (HIL), oscilloscopes, logic analyzers, LCR, DMM, power quality analysis
+\begin{itemize}[leftmargin=1.4em, rightmargin=0em, parsep=0pt, itemsep=1.5pt, topsep=0pt]
+    \item \small{\textbf{Hardware \& Analysis:} KiCad, Altium, Cadence, high-speed \& power PCB layout, LTspice, Qspice, MATLAB/Simulink, NX, Ansys, FMECA, FDIR, WCCA}
+    \item \small{\textbf{Standards \& Reliability:} MIL-STD-431G, ISRO PAX, IPC Class 2/3, ECSS-informed design, COTS evaluation, DFM/DFA, root-cause fault analysis}
+    \item \small{\textbf{Firmware \& Software:} C, C++17, C\#, Python, JavaScript/TypeScript, WebGL2, STM32, ARM Cortex, embedded DSP, CMake}
+    \item \small{\textbf{Verification \& Test:} EGSE, hardware-in-the-loop (HIL), bed-of-nails fixtures, oscilloscopes, logic analyzers, LCR, DMM, power quality analysis}
 \end{itemize}
 
 % EXPERIENCE
@@ -73,64 +84,61 @@
     \resumeSubheading
       {Pixxel Space}{2022 -- Present}
       {Senior Electrical Engineer}{Space / High-Rel Electronics}
-      \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=1pt]
-        \resumeItem{Architected end-to-end electrical power systems (EPS) for LEO satellites, from sizing and component selection through assembly. Designed buck power tiles for up to 100 V, achieving approximately 800 W/in$^3$ power density.}
-        \resumeItem{Led small teams through design, test, and commissioning of Firefly satellites, coordinating with thermal, mechanical, AOCS, and AIT teams.}
-        \resumeItem{Built local component search tools and databases for COTS part selection; contributed to a wider sourcing effort that reduced selected lead times from over six months to one to four weeks.}
-        \resumeItem{Developed electrical ground support equipment (EGSE), including a modular 500 W solar string simulator and multichannel power loggers.}
+      \begin{itemize}[leftmargin=1.4em, itemsep=1.5pt, topsep=1.5pt]
+        \resumeItem{Architected end-to-end LEO satellite electrical power systems (EPS) from sizing and parts selection through assembly; conducted power-system sizing studies from 200\,W to kilowatt-scale constellations and higher-orbit missions.}
+        \resumeItem{Designed buck converter power tiles ($>$200\,W each, up to 100\,V, $\approx$800\,W/in$^3$ power density, $>$93\% efficiency), current limiters, and latch-up protection circuits.}
+        \resumeItem{Led and coordinated small teams across design, test, and commissioning of the Firefly satellite constellation alongside thermal, mechanical, AOCS, and AIT teams; contributed to FMECA, FDIR, and firmware requirements.}
+        \resumeItem{Built internal EPS sizing software (solar arrays and batteries) and local COTS component search databases that helped reduce selected part lead times from over six months to 1--4 weeks.}
+        \resumeItem{Developed EGSE hardware and tooling, including a modular 500\,W solar string simulator, inline protection devices, and multichannel power loggers.}
       \end{itemize}
 
     \resumeSubheading
       {Kashmir University}{2021 -- 2025}
       {Technical Advisor \& Mentor}{Hardware Startups \& Prototyping}
-      \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=1pt]
-        \resumeItem{Advised students and early-stage hardware teams on system architecture, prototyping, and embedded integration.}
-        \resumeItem{Mentored PhD students in hardware design and conducted embedded systems workshops.}
+      \begin{itemize}[leftmargin=1.4em, itemsep=1.5pt, topsep=1.5pt]
+        \resumeItem{Advised hardware startups and early-stage teams on system architecture, prototyping, production planning, component sourcing, and embedded integration.}
+        \resumeItem{Mentored students and PhD candidates in hardware design and ran hands-on embedded systems workshops.}
       \end{itemize}
 
     \resumeSubheading
       {NIT Srinagar}{2022}
-      {Project Associate \& Mentor}{Power Systems}
-      \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=1pt]
-        \resumeItem{Led hardware architecture and systems integration for an experimental 10 kW grid-tied inverter testbed.}
-        \resumeItem{Mentored students in hardware and power electronics.}
+      {Project Associate (R\&D Architecture) \& Mentor}{Power Systems}
+      \begin{itemize}[leftmargin=1.4em, itemsep=1.5pt, topsep=1.5pt]
+        \resumeItem{Coordinated a small team developing a 10\,kW grid-tied inverter testbed and contributed to a DFIG test bench, building custom PCBs, signal isolation, and DAQ pathways.}
+        \resumeItem{Bridged high-level MATLAB/Simulink control models to bare-metal PWM hardware and mentored students and PhD researchers in system-level hardware architecture.}
       \end{itemize}
 
     \resumeSubheading
       {University of Kashmir (Sponsored by J\&K Govt.)}{2021}
-      {Research Analyst / Associate}{EV Infrastructure Analysis}
-      \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=1pt]
-        \resumeItem{Analyzed distribution constraints for EV infrastructure and translated technical findings into state policy recommendations.}
+      {Research Analyst / Associate \& Technical Advisor}{EV Infrastructure Analysis}
+      \begin{itemize}[leftmargin=1.4em, itemsep=1.5pt, topsep=1.5pt]
+        \resumeItem{Analyzed distribution-grid constraints for EV charging infrastructure and translated technical findings into policy recommendations for the state electricity regulator.}
       \end{itemize}
 \end{itemize}
 
-% HARDWARE PROJECTS
 \newpage
+
+% HARDWARE PROJECTS
 \section*{Selected Hardware Projects}
-\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=0pt]
-    \projectItem{10-channel power logger}{Designed a bidirectional DC logger rated up to 100 V, including analog front end, STM32 USB interface, firmware, calibration, and desktop plotting application.}
-    \projectItem{DACard-Basic HIL interface}{Built hardware, embedded firmware, host software, and Python libraries for a hardware-in-the-loop test platform.}
-    \projectItem{Three-phase grid-tied inverter}{Designed the board layout for power conversion supporting active and reactive power control research.}
-    \projectItem{Ground energy storage BMS}{Designed and deployed battery management systems for ground-based energy storage.}
+\begin{itemize}[leftmargin=1.4em, itemsep=1.8pt, topsep=0pt]
+    \projectItem{\href{https://wayri.github.io/projects/irca-thermal-camera/}{IRCA Thermal Camera}}{Compact AA-powered handheld thermal camera for PCB hotspot debugging, featuring local capture storage, USB, wireless access, and interactive 3D/schematic inspection.}
+    \projectItem{\href{https://wayri.github.io/projects/precision-pcb-heater/}{Precision PCB Heater}}{Controlled bench thermal stage with thermistor closed-loop feedback and PWM power regulation for repeatable soak and characterization testing.}
+    \projectItem{10-Channel Power Logger}{Bidirectional DC power logger rated up to 100\,V with analog front end, STM32 USB interface, firmware, calibration, and desktop plotting application.}
+    \projectItem{\href{https://wayri.github.io/projects/dacard-basic/}{DACard-Basic DAQ Prototype}}{Open-hardware STM32 data-acquisition and HIL interface board with analog inputs, sensing front ends, GPIO, and PWM outputs (\href{https://github.com/wayri/DACard-Basic}{github.com/wayri/DACard-Basic}).}
+    \projectItem{\href{https://github.com/wayri/3-Phase-inverter-board}{500\,W Three-Phase Inverter Board}}{Open-hardware three-phase inverter PCB tested at 500\,W continuous power with on-board output-filter and DC-link capacitor options.}
+    \projectItem{Ground Energy Storage BMS}{Designed and deployed battery management systems (BMS) for ground-based energy storage applications.}
 \end{itemize}
 
 % SOFTWARE PROJECTS
-\section*{Software \& Engineering Tools}
-\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=0pt]
-    \projectItem{\href{https://github.com/wayri/WayriCAD}{WayriCAD} (formerly KiWay)}{Developing independently installable KiCad tools for PCB design and review, including Quick PI for DC voltage drop and copper losses, Quick SI for signal and return-path screening, and QuickTherm for board thermal studies.}
-    \projectItem{\href{https://github.com/wayri/SPIKE}{SPIKE}}{Developing a local PCB and assembly simulation workbench combining geometry, materials, study setup, and results, with 2D/3D inspection and reporting. Experimental workflows include power and signal integrity, circuits, thermal studies, and selected EM/RF and mechanical analyses.}
-    \projectItem{\href{https://github.com/wayri/KiCad-Online}{KiCad Online} (formerly KiView)}{Built KiCad review tools for VS Code and browsers, with schematic and PCB viewing, net and layer inspection, cross-probing, assembly data, and visual revision comparisons. Companion workflows support GitHub/GitLab review and an Android preview.}
-    \projectItem{\href{https://wayri.github.io/kicad-webview/}{KiCad WebView}}{Developing an embeddable, read-only browser viewer for KiCad schematics, PCB layouts, 3D boards, Gerber layers, and Excellon drills, with saved part and pad inspection and manufacturing ZIP exploration.}
-    \projectItem{CATS}{CAN-based automated hardware testing with a command, read, verify, and record workflow through PCAN hardware.}
-    \projectItem{\href{https://github.com/wayri/sigLib}{sigLib}}{C++ DSP library for real-time waveform conditioning, smoothing, and analysis on embedded targets.}
-    \projectItem{Custom engineering applications}{Developed transformer design, data acquisition, load-profile, and billing applications.}
-\end{itemize}
-
-% ENGINEERING UTILITIES
-\section*{Interactive Engineering Utilities}
-\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=0pt]
-    \item \small{Built browser-based calculators for SMPS topologies, loop compensation, motor dynamics, PV yield, battery configuration, filters, trace sizing, and magnetics.}
-    \item \small{Developed a Web Serial interface for live hardware data monitoring and plotting.}
+\section*{Open-Source EDA \& Engineering Software}
+\begin{itemize}[leftmargin=1.4em, itemsep=1.8pt, topsep=0pt]
+    \projectItem{\href{https://wayri.github.io/wayricad/}{WayriCAD} (GPL-3.0)}{27 installable KiCad 10 plugins and Python CLI/jobsets for PCB voltage drop (Quick PI), signal integrity screening (Quick SI), thermal studies (QuickTherm), trace RLC impedance, fanout, via stitching, and BOM workflows.}
+    \projectItem{\href{https://wayri.github.io/kicad-online/}{KiCad Online} (MPL-2.0)}{Zero-server client-side browser and VS Code multi-ECAD inspector for KiCad (plus experimental Altium, EAGLE, and OrCAD/Allegro support) on local projects, GitHub, GitLab, and Google Drive, with Fast DC Drop and Fast Interference Check.}
+    \projectItem{\href{https://wayri.github.io/kicad-webview/}{KiCad WebView} (MPL-2.0)}{Embeddable client-side WebGL2 JavaScript SDK (\texttt{@wayrisignals/kicad-webview}) for interactive KiCad schematics, PCB layouts, 3D assemblies, Gerbers, BoMs, and single-file offline HTML exports.}
+    \projectItem{\href{https://github.com/wayri/step3-cad}{step3 CAD} (MPL-2.0)}{Local-first offline STEP 3D assembly and engineering drawing viewer with movable cross-sections, measurements, and DXF face export.}
+    \projectItem{\href{https://wayri.github.io/spike/}{SPIKE}}{Experimental multiphysics simulation workbench focused on circuits, power trees, and PCBs.}
+    \projectItem{\href{https://wayri.github.io/projects/load-flow-analyzer/}{Load Flow Analyzer}}{Portable, zero-dependency C++17 AC power-flow solver (damped Newton-Raphson and Gauss-Seidel) with CSV I/O, automatic Y-bus construction, ASCII networks, and standalone SVG plots.}
+    \projectItem{\href{https://wayri.github.io/tools/}{Wayri EE Tools}, CATS \& \href{https://github.com/wayri/sigLib}{sigLib}}{Browser-based SMPS, battery, solar PV, and RF Smith-chart calculators; CAN automated hardware test software (PCAN); and a C++ embedded DSP library.}
 \end{itemize}
 
 % EDUCATION
@@ -138,7 +146,7 @@
 \begin{itemize}[leftmargin=0em, label={}]
     \resumeSubheading
       {Lovely Professional University (LPU)}{2022}
-      {Master of Technology (M.Tech) in Electrical Engineering (Power \& Renewable Energy)}{Grade: A}
+      {Master of Technology (M.Tech) in Electrical Engineering (Power Systems \& Renewable Energy)}{Grade: A}
     \resumeSubheading
       {University of Kashmir}{2019}
       {Bachelor of Technology (B.Tech) in Electrical Engineering}{Grade: A}
@@ -146,11 +154,11 @@
 
 % PUBLICATIONS
 \section*{Selected Publications}
-\begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=0pt]
-    \item \small{\textit{Ultracapacitor as selectable energy buffer in electric vehicle application} (ScienceDirect/Elsevier, 2023)}
-    \item \small{\textit{Experimental Implementation of Optimally Tuned Multifunctional RLMLS Driven VSc Tied to Single Phase Voltage Weak Distribution Grid} (Springer, 2023)}
-    \item \small{\textit{Application of V2V Energy Sharing in Electric Vehicles with Source Switching} (IEEE Xplore, 2022)}
-    \item \small{\textit{A New Modular Multilevel Converter Topology Using Flying Ultra-capacitor and Cascaded H-bridges} (Springer, 2021)}
+\begin{itemize}[leftmargin=1.4em, itemsep=1.8pt, topsep=0pt]
+    \item \small{\href{https://www.sciencedirect.com/science/article/abs/pii/S2352152X23025987?via\%3Dihub}{\textit{Ultracapacitor as selectable energy buffer in electric vehicle application}} --- ScienceDirect / Elsevier, 2023 (DOI:~10.1016/\allowbreak j.est.2023.109200)}
+    \item \small{\href{https://link.springer.com/article/10.1007/s12652-023-04578-w}{\textit{Experimental Implementation of Optimally Tuned Multifunctional RLMLS Driven VSc Tied to Single Phase Voltage Weak Distribution Grid}} --- Springer, 2023 (DOI: 10.1007/s12652-023-04578-w)}
+    \item \small{\href{https://ieeexplore.ieee.org/document/9851081}{\textit{Application of V2V Energy Sharing in Electric Vehicles with Source Switching}} --- IEEE Xplore, 2022 (Doc: 9851081)}
+    \item \small{\href{https://link.springer.com/chapter/10.1007/978-981-16-1186-5_8}{\textit{A New Modular Multilevel Converter Topology Using Flying Ultra-capacitor and Cascaded H-bridges}} --- Springer Book Chapter, 2021 (DOI: 10.1007/978-981-16-1186-5\_8)}
 \end{itemize}
 
 \end{document}
