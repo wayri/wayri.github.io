@@ -17,18 +17,18 @@
   },
   "spike": {
     "name": "SPIKE",
-    "version": "0.4.3",
-    "channel": "Source-only experimental preview",
-    "released_on": "2026-10-27",
+    "version": "0.5.3",
+    "channel": "Engineering preview",
+    "released_on": "2026-12-20",
     "repo": "wayri/SPIKE",
-    "summary": "A clearer power-tree overview and a Geometry → basic PI handoff to the existing PCB resistive-network solver.",
+    "summary": "Cross-platform engineering preview featuring Elmer FEM, Gmsh 5.0.0/4.15.2, EMerge 3.0.10, Optycal 0.2.0, upgraded 3D viewport, Multi-Board Auto-Link, and 5 curated Apache-2.0 benchmarks.",
     "changes": [
-      "Power-tree branches have direction, collapse, fit and zoom, with selection and evidence details. Inferred electrical paths still need review.",
-      "Geometry → basic PI passes normalized PCB copper to the existing routed DC solver and returns geometry-linked fields; it does not infer electrical properties from arbitrary STEP solids.",
-      "Saved thermal studies reopen in thermal setup. Workspace search, board-net controls and axis rotation rings have been refined."
+      "Bundled offline probes for Elmer FEM (spike.elmer-suite) and pure-Python Gmsh (gmsh-probe-v2) across Windows, Linux, and macOS.",
+      "Carries the full 0.5.0–0.5.3 preview set: EMerge 3.0.10, Optycal 0.2.0, upgraded 3D viewport, Multi-Board Auto-Link, and 5 curated Apache-2.0 examples.",
+      "Includes SPIKES Studio split schematic/waveform workbench and layered thermal/copper-coverage validation studies."
     ],
-    "note": "This source-only hotfix adds no installer or numerical kernel. Numerical review remains incomplete and the full Python suite does not pass; use the release record for the exact limits.",
-    "guide": "https://github.com/wayri/SPIKE/blob/v0.4.3/docs/GEOMETRY_PI_HANDOFF.md"
+    "note": "Unsigned engineering preview; not production or physics-signoff qualified. Human numerical and firmware review remains pending.",
+    "guide": "https://github.com/wayri/SPIKE/blob/v0.5.3/RELEASE_NOTES.md"
   },
   "kicad_online": {
     "name": "KiCad Online",
