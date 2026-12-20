@@ -1,10 +1,32 @@
 ---
 layout: default
-title: "Power Runner | Hardware Lab Mini-Game by Wayri"
-description: "An interactive browser mini-game built for the Wayri engineering lab: dodge PCB components and collect batteries in an endless lab runner."
+title: "Play | Power Runner & Rocket Pong — Wayri"
+description: "Two interactive browser mini-games built for the Wayri engineering lab: Power Runner and Rocket Pong."
 image: /assets/demos/irca/assembly-preview.png
 permalink: /play/
 ---
-<header class="page-heading"><h1>Power Runner</h1><a href="{{ '/pong/' | relative_url }}">Rocket Pong →</a></header>
-{% include endless-lab-runner.html %}
-<p><a href="{{ '/' | relative_url }}" class="text-themeAccent">← Home</a></p>
+<header class="page-heading">
+    <h1>Play</h1>
+    <a href="{{ '/' | relative_url }}">← Home</a>
+</header>
+
+<section class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8" aria-label="Choose a game">
+    <a href="#power-runner" class="doc-container p-4 border-l-4 border-l-themeAccent hover:border-themeAccent transition-colors block">
+        <div class="flex items-center justify-between gap-2 mb-1">
+            <h2 class="font-bold text-themeText text-lg m-0"><i class="fa-solid fa-bolt text-themeAccent mr-2" aria-hidden="true"></i>Power Runner</h2>
+            <span class="text-[10px] font-mono uppercase text-themeAccent">Playing below</span>
+        </div>
+        <p class="text-xs text-themeMuted m-0">Endless lab runner — dodge PCB components and collect batteries.</p>
+    </a>
+    <a href="{{ '/pong/' | relative_url }}" class="doc-container p-4 border-l-4 border-l-themeBorder hover:border-themeAccent transition-colors block">
+        <div class="flex items-center justify-between gap-2 mb-1">
+            <h2 class="font-bold text-themeText text-lg m-0"><i class="fa-solid fa-rocket text-themeAccent mr-2" aria-hidden="true"></i>Rocket Pong</h2>
+            <span class="text-[10px] font-mono uppercase text-themeMuted">Launch →</span>
+        </div>
+        <p class="text-xs text-themeMuted m-0">Arcade pong with rocket physics and keyboard/touch controls.</p>
+    </a>
+</section>
+
+<div id="power-runner">
+    {% include endless-lab-runner.html %}
+</div>
