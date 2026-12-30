@@ -1,5 +1,5 @@
-title: Yawar Badri | Wayri — Hardware Engineering & EDA Software
-description: Hardware engineering, satellite power systems, PCB analysis plugins, and browser CAD viewers by Yawar Badri (Wayri).
+title: Yawar Badri
+description: Hardware engineering, satellite power systems, PCB multiphysics plugins, and browser CAD viewers by Yawar Badri (Wayri).
 author: Yawar Badri
 baseurl: ""
 url: "https://wayri.github.io"
@@ -9,6 +9,7 @@ social:
   links:
     - https://github.com/wayri
     - https://linkedin.com/in/yawar-badri
+    - https://scholar.google.com/citations?user=s_0A8yEAAAAJ&hl=en
 
 markdown: kramdown
 highlighter: rouge
@@ -26,6 +27,7 @@ exclude:
   - docs/WAYRICAD_PUBLISHING.md
   - docs/INSTALL.md
   - docs/GITHUB_PROFILE_README.md
+  - docs/REPO_HYGIENE_REVIEW.md
   - tools/preview-wayricad.cjs
   - _commercialization
   - _archive

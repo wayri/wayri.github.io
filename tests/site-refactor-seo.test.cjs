@@ -72,15 +72,20 @@ test('dedicated static hardware project pages exist with Product JSON-LD, viewer
     assert.ok(lfaLd['@graph'].some(n => n['@type'] === 'SoftwareSourceCode' && n.codeRepository === 'https://github.com/wayri/Load-flow-analyzer'));
 });
 
-test('config excludes internal drafts and profile README contains no RADBRO, commercial links, or student-era repos', () => {
+test('config excludes internal drafts and profile README contains 3 tracks, Scholar link, and no RADBRO or commercial links', () => {
     const config = read('_config.yml');
-    for (const entry of ['_commercialization', 'sigLib_repo', 'docs/GITHUB_PROFILE_README.md']) {
+    for (const entry of ['_commercialization', 'sigLib_repo', 'docs/GITHUB_PROFILE_README.md', 'docs/REPO_HYGIENE_REVIEW.md']) {
         assert.ok(config.includes(entry), `_config.yml should exclude ${entry}`);
     }
     const profileReadme = read('docs/GITHUB_PROFILE_README.md');
-    assert.match(profileReadme, /PCB Physics & EDA Tools/);
-    assert.match(profileReadme, /Web CAD Viewers & SDK/);
-    assert.match(profileReadme, /Bench Test Hardware/);
-    assert.match(profileReadme, /KiCad Online.*MPL-2\.0/);
-    assert.doesNotMatch(profileReadme, /radbro|Load-flow-analyzer|Arduino-Oscilloscope|\/commercial\//i);
+    assert.match(profileReadme, /Multiphysics & Solvers/);
+    assert.match(profileReadme, /KiCad & EDA Tooling/);
+    assert.match(profileReadme, /Publications/);
+    assert.match(profileReadme, /scholar\.google\.com\/citations\?user=s_0A8yEAAAAJ/);
+    assert.match(profileReadme, /KiCad-Online.*MPL-2\.0/);
+    assert.doesNotMatch(profileReadme, /radbro|\/commercial\//i);
+
+    const header = read('_includes/site-header.html');
+    assert.match(header, /rel="me noopener"/);
+    assert.match(header, /scholar\.google\.com\/citations\?user=s_0A8yEAAAAJ/);
 });

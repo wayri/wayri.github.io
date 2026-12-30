@@ -1,27 +1,25 @@
 # Yawar Badri (`wayri`)
 
-**Senior Electrical Engineer** working across satellite electrical power systems (EPS), electrical ground support equipment (EGSE), high-speed mixed-signal hardware, and power electronics — and creator of **Wayri** open-source EDA & web CAD tools.
+Senior Electrical Engineer working across satellite electrical power systems (EPS), electrical ground support equipment (EGSE), power electronics, and open-source PCB multiphysics / EDA tooling.
 
-🌐 [wayri.github.io](https://wayri.github.io/) · 💼 [LinkedIn](https://linkedin.com/in/yawar-badri)
+[wayri.github.io](https://wayri.github.io/) · [Google Scholar](https://scholar.google.com/citations?user=s_0A8yEAAAAJ&hl=en) · [LinkedIn](https://linkedin.com/in/yawar-badri)
 
 ---
 
-### 1. PCB Physics & EDA Tools
+### 1. Multiphysics & Solvers
 
-- **[WayriCAD](https://github.com/wayri/WayriCAD)** (`GPL-3.0`) — 27 installable KiCad 10 plugins and Python CLI/jobsets for PCB voltage drop (**Quick PI**), signal integrity screening (**Quick SI**), thermal studies (**QuickTherm**), trace RLC impedance, fanout, via stitching, and BOM workflows. · [Product Page](https://wayri.github.io/wayricad/)
-- **[SPIKE](https://github.com/wayri/SPIKE)** — Experimental multiphysics simulation workspace focused on circuits, power trees, and PCBs. · [Overview](https://wayri.github.io/spike/)
-- **[Wayri EE Tools](https://wayri.github.io/tools/)** — Browser-based electrical engineering calculators (SMPS output networks, battery discharge analysis, solar PV yield, RF Smith chart, and high-speed interface references).
+- **[SPIKE](https://github.com/wayri/SPIKE)** — Open-source PCB and circuit multiphysics simulation workbench (PI/PDN, SI, thermal, EMerge/Optycal, Gmsh, Elmer FEM, CLI, and MCP server). · [Overview](https://wayri.github.io/spike/)
+- **[Load-flow-analyzer](https://github.com/wayri/Load-flow-analyzer)** — Portable, zero-dependency C++17 AC power-flow solver (damped Newton-Raphson & Gauss-Seidel) with CSV I/O, ASCII network diagrams, and standalone SVG plots. · [Overview](https://wayri.github.io/projects/load-flow-analyzer/)
 
-### 2. Web CAD Viewers & SDK
+### 2. KiCad & EDA Tooling
 
-- **[KiCad WebView](https://github.com/wayri/kicad-webview)** (`MPL-2.0` · `@wayrisignals/kicad-webview`) — Embeddable client-side WebGL2 JavaScript SDK for interactive KiCad schematics, PCB layouts, 3D assemblies, Gerbers, BoMs, and single-file offline HTML exports with zero rendering server. · [Docs & Live Demo](https://wayri.github.io/kicad-webview/)
-- **[KiCad Online](https://github.com/wayri/KiCad-Online)** (`MPL-2.0`) — Zero-server browser and VS Code multi-ECAD inspector for KiCad (plus experimental Altium, EAGLE, and OrCAD/Allegro support) on local folders, GitHub, GitLab, and Google Drive. · [Chrome](https://chromewebstore.google.com/detail/klfdjlbngpoopegjmbajaidgodpmjaoc) · [VS Code](https://marketplace.visualstudio.com/items?itemName=wayri.kicad-visual-review) · [Firefox](https://addons.mozilla.org/en-US/firefox/addon/pocket-kiview-kicad-review/)
-- **[step3 CAD](https://github.com/wayri/step3-cad)** (`MPL-2.0`) — Local-first offline STEP 3D assembly and engineering drawing viewer with section cuts, measurements, and DXF face export.
+- **[WayriCAD](https://github.com/wayri/WayriCAD)** (`GPL-3.0`) — KiCad 10 plugins and Python CLI/jobsets for PCB DC voltage drop (**Quick PI**), signal integrity screening (**Quick SI**), 3D thermal/enclosure cooling (**QuickTherm**), trace RLC impedance (**QuickRLCG**), planar magnetics, fanout, and BOM workflows. · [Product Page](https://wayri.github.io/wayricad/)
+- **[KiCad-Online](https://github.com/wayri/KiCad-Online)** (`MPL-2.0`) — Zero-server browser and VS Code multi-ECAD inspector for KiCad (plus experimental Altium, EAGLE, and OrCAD/Allegro support) on local folders, GitHub, GitLab, and Google Drive. · [Product Page](https://wayri.github.io/kicad-online/)
+- **[kicad-webview](https://github.com/wayri/kicad-webview)** (`MPL-2.0` · `@wayrisignals/kicad-webview`) — Embeddable client-side WebGL2 JavaScript SDK for interactive KiCad schematics, PCB layouts, 3D boards, Gerbers, BoMs, and single-file offline HTML exports. · [Docs & Demo](https://wayri.github.io/kicad-webview/)
 
-### 3. Bench Test Hardware
+### 3. Publications
 
-- **[IRCA Thermal Camera](https://wayri.github.io/projects/irca-thermal-camera/)** — AA-powered handheld thermal camera for PCB hotspot debugging with interactive 3D/schematic/Fast PI browser inspection.
-- **Precision PCB Heater** — Controlled PCB thermal test stage with thermistor closed-loop feedback and PWM power regulation.
-- **[Portable Power Supply](https://wayri.github.io/projects/portable-power-supply/)** — Compact portable bench supply with integrated BMS, DC-DC conversion, and inline electrical protection *(Active R&D)*.
-- **[DACard-Basic](https://github.com/wayri/DACard-Basic)** — Open-hardware STM32 data-acquisition and HIL interface prototype with analog inputs, sensing, GPIO, and PWM channels. · [Project Page](https://wayri.github.io/projects/dacard-basic/)
-- **[500 W Three-Phase Inverter Board](https://github.com/wayri/3-Phase-inverter-board)** — Open-hardware 500 W continuous three-phase power stage PCB.
+- [Ultracapacitor as selectable energy buffer in electric vehicle application](https://www.sciencedirect.com/science/article/abs/pii/S2352152X23025987?via%3Dihub) — *Journal of Energy Storage* (Elsevier), 2023 · `DOI: 10.1016/j.est.2023.109200`
+- [Experimental Implementation of Optimally Tuned Multifunctional RLMLS Driven VSc Tied to Single Phase Voltage Weak Distribution Grid](https://link.springer.com/article/10.1007/s12652-023-04578-w) — *Springer*, 2023 · `DOI: 10.1007/s12652-023-04578-w`
+- [Application of V2V Energy Sharing in Electric Vehicles with Source Switching](https://ieeexplore.ieee.org/document/9851081) — *IEEE Xplore*, 2022 · `Doc: 9851081`
+- [A New Modular Multilevel Converter Topology Using Flying Ultra-capacitor and Cascaded H-bridges](https://link.springer.com/chapter/10.1007/978-981-16-1186-5_8) — *Springer Book Chapter*, 2021 · `DOI: 10.1007/978-981-16-1186-5_8`
